@@ -1,0 +1,378 @@
+[S1       ] designs with n95 measured / inside Theorem-2 interval (+-10%)      | 13 / 13
+[S1       ] log-log slope of n95 vs H2min, skewed layouts (paper -0.96)        | -0.96
+[Table 1  ] n=400 recovery by m (3,4,6,8,12) for 'regular uniform'             | 0.183, 0.233, 0.083, 0.100, 0.017
+[Table 1  ] n=400 recovery by m (3,4,6,8,12) for 'irregular geometry'          | 1.000, 1.000, 1.000, 1.000, 0.950
+[Table 1  ] n=400 recovery by m (3,4,6,8,12) for 'regular + freq skew 0.3'     | 1.000, 1.000, 1.000, 0.933, 0.733
+[Table 1  ] regular uniform: recovery / chance 1/(2m), m=3,4,6,8,12            | 1.10, 1.86, 1.00, 1.60, 0.41
+[S6       ] label-free, regular uniform (8) (labels/day=0): mean / median err / catastrophic | 1.868 / 1.994 / 0.93
+[S6       ] label-free, irregular geometry (8) (labels/day=0): mean / median err / catastrophic | 0.164 / 0.070 / 0.04
+[S6       ] label-free, regular + freq skew 0.3 (8) (labels/day=0): mean / median err / catastrophic | 0.754 / 0.082 / 0.34
+[S6       ] second-order only (labels/day=0): mean / median err / catastrophic | 1.832 / 1.997 / 0.95
+[S6       ] supervised daily recal (labels/day=10): mean / median err / catastrophic | 0.092 / 0.093 / 0.00
+[S6       ] supervised daily recal (labels/day=20): mean / median err / catastrophic | 0.051 / 0.051 / 0.00
+[S6       ] supervised daily recal (labels/day=50): mean / median err / catastrophic | 0.030 / 0.030 / 0.00
+[S6       ] supervised daily recal (labels/day=100): mean / median err / catastrophic | 0.020 / 0.019 / 0.00
+[S6       ] supervised daily recal (labels/day=200): mean / median err / catastrophic | 0.014 / 0.014 / 0.00
+[S1/Sec4  ] letters: n_necessary range / n_sufficient range / A_G range        | 17-20 / 144-164 / 0.33-0.44
+[S4       ] H2min ratio optimized/golden (4 budgets)                           | 2.61, 2.57, 2.43, 1.91
+[S4       ] n_sufficient ratio optimized/golden (4 budgets)                    | 0.38, 0.39, 0.41, 0.51
+[S2       ] C8 ratio H2min/A_G at A_G=1e-4 (paper 0.574 vs 0.571)              | 0.5735
+[S7(b)    ] irregular geometry recovery at sigma=0.25 / 0.5 / 1.0              | 0.785 / 0.390 / 0.175
+[Table 3  ] norecal (released-score pairs) <=30                                | 0.70 [0.50, 0.82] n=210
+[Table 3  ] norecal (released-score pairs) 31-90                               | 0.46 [0.26, 0.61] n=240
+[Table 3  ] norecal (released-score pairs) >90                                 | 0.04 [0.00, 0.18] n=2106
+[Table 3  ] meanrecal (released-score pairs) <=30                              | 0.71 [0.52, 0.84] n=210
+[Table 3  ] meanrecal (released-score pairs) 31-90                             | 0.50 [0.30, 0.64] n=240
+[Table 3  ] meanrecal (released-score pairs) >90                               | 0.05 [0.00, 0.21] n=2106
+[Table 3  ] whiten_only (all pairs) <=30                                       | 0.71 [0.50, 0.84] n=210
+[Table 3  ] whiten_only (all pairs) 31-90                                      | 0.48 [0.30, 0.64] n=242
+[Table 3  ] whiten_only (all pairs) >90                                        | 0.05 [0.00, 0.21] n=2176
+[Table 3  ] whiten_only 2021 project                                           | 0.64 [0.47, 0.77] n=171
+[Table 3  ] align_global (all pairs) <=30                                      | 0.01 [0.00, 0.29] n=210
+[Table 3  ] align_global (all pairs) 31-90                                     | 0.00 [0.00, 0.19] n=242
+[Table 3  ] align_global (all pairs) >90                                       | 0.00 [0.00, 0.12] n=2176
+[Table 3  ] align_global 2021 project                                          | 0.00 [0.00, 0.26] n=171
+[Table 3  ] align_continuity (all pairs) <=30                                  | 0.68 [0.50, 0.80] n=210
+[Table 3  ] align_continuity (all pairs) 31-90                                 | 0.47 [0.28, 0.63] n=242
+[Table 3  ] align_continuity (all pairs) >90                                   | 0.05 [0.00, 0.20] n=2176
+[Table 3  ] align_continuity 2021 project                                      | 0.63 [0.45, 0.74] n=171
+[Table 3  ] oracle_rotation (all pairs) <=30                                   | 0.74 [0.59, 0.86] n=210
+[Table 3  ] oracle_rotation (all pairs) 31-90                                  | 0.51 [0.35, 0.68] n=242
+[Table 3  ] oracle_rotation (all pairs) >90                                    | 0.27 [0.18, 0.37] n=2176
+[Table 3  ] oracle_rotation 2021 project                                       | 0.67 [0.52, 0.79] n=171
+[Sec 5.1  ] global search selects a reflection: all pairs / <=30 d             | 0.503 / 0.448
+[Sec 5.1  ] within 0.3 (Frobenius) of oracle: all pairs / <=30 d               | 0.034 / 0.071
+[Sec 5.1  ] continuity beats mean recalibration, <=30 d                        | 0.295
+[Sec 5.1  ] oracle - mean recal, median paired gain (Pearson), <=30 d          | 0.0032
+[Sec 5.1  ] median oracle angle: <=30 d / >400 d                               | 11.1 / 85.7
+[S2.4     ] k=4 label-fitted orthogonal map minus HMM+stabilizer, <=30 d       | median -0.011, better in 0.41
+[S2.4     ] k=4 continuity improves unmapped plane, <=30 d                     | 0.157
+[S2.4     ] k=6 label-fitted orthogonal map minus HMM+stabilizer, <=30 d       | median +0.011, better in 0.64
+[S2.4     ] k=6 continuity improves unmapped plane, <=30 d                     | 0.167
+[S12      ] k=4 temporal: plane within tolerance, <=30 d / 31-90 d             | 0.062 / 0.017
+[S12      ] k=4 temporal: median smallest principal cosine, <=30 d / 31-90 d   | 0.742 / 0.548
+[S12      ] k=4 combined: plane within tolerance, <=30 d / 31-90 d             | 0.038 / 0.017
+[S12      ] k=4 combined: median smallest principal cosine, <=30 d / 31-90 d   | 0.742 / 0.499
+[S2.4     ] k=4 temporal cos > density cos, all pairs                          | 0.770
+[S2.4     ] k=4 temporal plane + labelled orientation minus mean recal, <=30 d | median 0.043, better in 0.63
+[S2.4     ] k=4 misfit, all pairs: temporal / label-fitted                     | 0.0022 / 0.0209
+[S12      ] k=6 temporal: plane within tolerance, <=30 d / 31-90 d             | 0.014 / 0.004
+[S12      ] k=6 temporal: median smallest principal cosine, <=30 d / 31-90 d   | 0.707 / 0.534
+[S12      ] k=6 combined: plane within tolerance, <=30 d / 31-90 d             | 0.024 / 0.012
+[S12      ] k=6 combined: median smallest principal cosine, <=30 d / 31-90 d   | 0.686 / 0.469
+[S2.4     ] k=6 temporal cos > density cos, all pairs                          | 0.768
+[S2.4     ] k=6 temporal plane + labelled orientation minus mean recal, <=30 d | median 0.033, better in 0.64
+[S2.4     ] k=6 misfit, all pairs: temporal / label-fitted                     | 0.0008 / 0.0200
+[S2.4     ] orientation given plane, all (<=91 d): n, within 22.5deg (k4,k6), reflection (k4,k6) | 453, 0.128,0.163, 0.492,0.501
+[S2.4     ] orientation given plane, <=30 d: n, within 22.5deg (k4,k6), reflection (k4,k6) | 210, 0.162,0.214, 0.476,0.505
+[S15      ] k=4 temporal irregular: beats mean recal, <=30 d (n=199)           | 0.246
+[S15      ] k=4 combined irregular: beats mean recal, <=30 d (n=199)           | 0.317
+[S15      ] k=6 temporal irregular: beats mean recal, <=30 d (n=199)           | 0.347
+[S15      ] k=6 combined irregular: beats mean recal, <=30 d (n=199)           | 0.377
+[S2.6     ] k=4 combined irregular vs symmetric, paired Wilcoxon p (2-sided), n=199 | 7.20e-09
+[S2.6     ] k=6 combined irregular vs symmetric, paired Wilcoxon p (2-sided), n=199 | 4.34e-12
+[S2.6     ] best variant beats mean recal (<=30 d)                             | 0.377
+[S2.8     ] k=4 orientation within 22.5deg irregular/symmetric (of 32); median error; p(angle), p(decoding) | 13/11; 38/46 deg; 0.427, 0.290
+[S2.8     ] k=6 orientation within 22.5deg irregular/symmetric (of 32); median error; p(angle), p(decoding) | 16/8; 24/46 deg; 0.016, 0.013
+[S16      ] natural (all targets, empirical fr: recovery, median angle err, mean R2 (unaligned, label-free) | 0.033, 153, -0.52, -2.58
+[S16      ] uniform over all targets: recovery, median angle err, mean R2 (unaligned, label-free) | 0.000, 127, -0.54, -2.56
+[S16      ] frequency skew eps=0.4: recovery, median angle err, mean R2 (unaligned, label-free) | 0.033, 160, -0.43, -2.54
+[S16      ] frequency skew eps=0.8: recovery, median angle err, mean R2 (unaligned, label-free) | 0.033, 145, -0.33, -2.38
+
+[extension] e14_cap
+ m1  m2  beta_deg  rot_margin  refl_margin      cap  cap_delta_deg
+  3   4    0.0000    0.095659     0.000003 0.065184         15.000
+  3   4    3.7500    0.095651     0.009126 0.065184         15.000
+  3   4    7.5000    0.095643     0.035795 0.065184         15.000
+  3   5    0.0000    0.078541     0.000001 0.035471         12.000
+  3   5    3.0000    0.078539     0.005369 0.035471         12.000
+  3   5    6.0000    0.078534     0.021042 0.035471         12.000
+  4   5    0.0000    0.045225     0.000002 0.020796          9.000
+  4   5    2.2500    0.045224     0.002968 0.020796          9.000
+  4   5    4.5000    0.045223     0.011733 0.020796          9.000
+  5   8    0.0000    0.004033     0.000001 0.001303          4.500
+  5   8    1.1250    0.004033     0.000276 0.001303          4.500
+  5   8    2.2500    0.004034     0.001080 0.001303          4.500
+  7   8    0.0000    0.001769     0.000001 0.000591          3.214
+  7   8    0.8036    0.001769     0.000116 0.000591          3.214
+  7   8    1.6071    0.001769     0.000452 0.000591          3.214
+  4   8    0.0000    0.000008     0.000003 0.013498         22.500
+  4   8    5.6250    0.000009     0.006146 0.013498         22.500
+  4   8   11.2500    0.000008     0.013656 0.013498         22.500
+
+[extension] e14_recovery
+                  condition    n  trials  recovered  handedness_correct
+            regular 8 alone  100     200      0.095               0.530
+            regular 8 alone  200     200      0.035               0.470
+            regular 8 alone  400     200      0.050               0.505
+            regular 8 alone  800     200      0.060               0.475
+            regular 8 alone 1600     200      0.060               0.535
+            regular 3 alone  100     200      0.130               0.500
+            regular 3 alone  200     200      0.190               0.465
+            regular 3 alone  400     200      0.195               0.525
+            regular 3 alone  800     200      0.160               0.495
+            regular 3 alone 1600     200      0.140               0.505
+                  3+4 joint  100     200      0.995               0.995
+                  3+4 joint  200     200      1.000               1.000
+                  3+4 joint  400     200      1.000               1.000
+                  3+4 joint  800     200      1.000               1.000
+                  3+4 joint 1600     200      1.000               1.000
+                  5+8 joint  100     200      0.380               0.515
+                  5+8 joint  200     200      0.515               0.585
+                  5+8 joint  400     200      0.655               0.660
+                  5+8 joint  800     200      0.775               0.775
+                  5+8 joint 1600     200      0.935               0.935
+        3+4 context unknown  100     200      0.960               0.960
+        3+4 context unknown  200     200      0.995               0.995
+        3+4 context unknown  400     200      1.000               1.000
+        3+4 context unknown  800     200      1.000               1.000
+        3+4 context unknown 1600     200      1.000               1.000
+            regular 5 alone  100     200      0.120               0.580
+            regular 5 alone  200     200      0.090               0.530
+            regular 5 alone  400     200      0.120               0.490
+            regular 5 alone  800     200      0.075               0.500
+            regular 5 alone 1600     200      0.135               0.520
+            regular 4 alone  100     200      0.160               0.545
+            regular 4 alone  200     200      0.190               0.505
+            regular 4 alone  400     200      0.165               0.455
+            regular 4 alone  800     200      0.150               0.500
+            regular 4 alone 1600     200      0.175               0.490
+                  4+5 joint  100     200      0.840               0.840
+                  4+5 joint  200     200      0.975               0.975
+                  4+5 joint  400     200      1.000               1.000
+                  4+5 joint  800     200      1.000               1.000
+                  4+5 joint 1600     200      1.000               1.000
+                  4+8 joint  100     200      0.335               0.975
+                  4+8 joint  200     200      0.275               0.985
+                  4+8 joint  400     200      0.300               0.995
+                  4+8 joint  800     200      0.275               1.000
+                  4+8 joint 1600     200      0.290               1.000
+irregular 8 (single layout)  100     200      0.985               0.985
+irregular 8 (single layout)  200     200      1.000               1.000
+irregular 8 (single layout)  400     200      1.000               1.000
+irregular 8 (single layout)  800     200      1.000               1.000
+irregular 8 (single layout) 1600     200      1.000               1.000
+
+[extension] e14_reference
+     design  rot_margin  refl_margin
+irregular 8    0.024265     0.024044
+   skew 0.3    0.012322     0.006999
+
+[extension] e15_simulate
+                     design  sigma  mean  ci_lo  ci_hi  draws
+                    regular   0.00 0.100  0.100  0.100      1
+                    regular   0.25 0.050  0.020  0.085     20
+                    regular   0.50 0.042  0.000  0.115     20
+                    regular   1.00 0.008  0.000  0.020     20
+          irregular (paper)   0.00 1.000  1.000  1.000      1
+          irregular (paper)   0.25 0.758  0.610  0.885     20
+          irregular (paper)   0.50 0.335  0.175  0.493     20
+          irregular (paper)   1.00 0.190  0.065  0.350     20
+   optimized: nominal H2min   0.00 1.000  1.000  1.000      1
+   optimized: nominal H2min   0.25 0.725  0.527  0.905     20
+   optimized: nominal H2min   0.50 0.365  0.190  0.557     20
+   optimized: nominal H2min   1.00 0.170  0.040  0.335     20
+optimized: worst-case H2min   0.00 1.000  1.000  1.000      1
+optimized: worst-case H2min   0.25 0.825  0.688  0.942     20
+optimized: worst-case H2min   0.50 0.342  0.175  0.532     20
+optimized: worst-case H2min   1.00 0.200  0.050  0.370     20
+ optimized: mismatch margin   0.00 1.000  1.000  1.000      1
+ optimized: mismatch margin   0.25 0.800  0.637  0.933     20
+ optimized: mismatch margin   0.50 0.410  0.235  0.610     20
+ optimized: mismatch margin   1.00 0.113  0.013  0.245     20
+
+[extension] e15_paired
+                     design  sigma  minus_irregular_paper  ci_lo  ci_hi
+                    regular   0.25                 -0.708 -0.838 -0.570
+                    regular   0.50                 -0.293 -0.482 -0.113
+                    regular   1.00                 -0.182 -0.340 -0.055
+   optimized: nominal H2min   0.25                 -0.033 -0.275  0.182
+   optimized: nominal H2min   0.50                  0.030 -0.140  0.215
+   optimized: nominal H2min   1.00                 -0.020 -0.233  0.178
+optimized: worst-case H2min   0.25                  0.067 -0.163  0.283
+optimized: worst-case H2min   0.50                  0.008 -0.215  0.235
+optimized: worst-case H2min   1.00                  0.010 -0.177  0.200
+ optimized: mismatch margin   0.25                  0.043 -0.063  0.172
+ optimized: mismatch margin   0.50                  0.075 -0.100  0.260
+ optimized: mismatch margin   1.00                 -0.078 -0.220  0.048
+
+[extension] e15_population
+                     design  sigma  frac_recoverable  H2min_nominal  target_error  min_gap_deg
+                    regular   0.25              0.14        0.00011        0.0849        45.00
+                    regular   0.50              0.11        0.00011        0.0849        45.00
+                    regular   1.00              0.04        0.00011        0.0849        45.00
+          irregular (paper)   0.25              0.85        0.02764        0.1077        33.56
+          irregular (paper)   0.50              0.43        0.02764        0.1077        33.56
+          irregular (paper)   1.00              0.21        0.02764        0.1077        33.56
+   optimized: nominal H2min   0.25              0.90        0.03369        0.1096        34.31
+   optimized: nominal H2min   0.50              0.39        0.03369        0.1096        34.31
+   optimized: nominal H2min   1.00              0.11        0.03369        0.1096        34.31
+optimized: worst-case H2min   0.25              0.87        0.02023        0.1057        34.45
+optimized: worst-case H2min   0.50              0.48        0.02023        0.1057        34.45
+optimized: worst-case H2min   1.00              0.19        0.02023        0.1057        34.45
+ optimized: mismatch margin   0.25              0.88        0.02994        0.1092        33.97
+ optimized: mismatch margin   0.50              0.50        0.02994        0.1092        33.97
+ optimized: mismatch margin   1.00              0.25        0.02994        0.1092        33.97
+                   random 0   0.25              0.79        0.00642        0.0974        34.35
+                   random 0   0.50              0.37        0.00642        0.0974        34.35
+                   random 0   1.00              0.07        0.00642        0.0974        34.35
+                   random 1   0.25              0.70        0.00819        0.0957        34.72
+                   random 1   0.50              0.38        0.00819        0.0957        34.72
+                   random 1   1.00              0.10        0.00819        0.0957        34.72
+                   random 2   0.25              0.75        0.00984        0.1061        33.79
+                   random 2   0.50              0.46        0.00984        0.1061        33.79
+                   random 2   1.00              0.15        0.00984        0.1061        33.79
+                   random 3   0.25              0.85        0.00636        0.1012        34.90
+                   random 3   0.50              0.40        0.00636        0.1012        34.90
+                   random 3   1.00              0.12        0.00636        0.1012        34.90
+                   random 4   0.25              0.50        0.00498        0.0954        35.33
+                   random 4   0.50              0.24        0.00498        0.0954        35.33
+                   random 4   1.00              0.12        0.00498        0.0954        35.33
+                   random 5   0.25              0.72        0.01273        0.0976        33.85
+                   random 5   0.50              0.32        0.01273        0.0976        33.85
+                   random 5   1.00              0.13        0.01273        0.0976        33.85
+                   random 6   0.25              0.89        0.00794        0.0964        34.25
+                   random 6   0.50              0.39        0.00794        0.0964        34.25
+                   random 6   1.00              0.09        0.00794        0.0964        34.25
+                   random 7   0.25              0.87        0.00480        0.1002        36.44
+                   random 7   0.50              0.45        0.00480        0.1002        36.44
+                   random 7   1.00              0.17        0.00480        0.1002        36.44
+                   random 8   0.25              0.81        0.01265        0.0981        34.62
+                   random 8   0.50              0.36        0.01265        0.0981        34.62
+                   random 8   1.00              0.07        0.01265        0.0981        34.62
+                   random 9   0.25              0.82        0.01741        0.1018        34.30
+                   random 9   0.50              0.36        0.01741        0.1018        34.30
+                   random 9   1.00              0.18        0.01741        0.1018        34.30
+                  random 10   0.25              0.79        0.00850        0.0946        35.39
+                  random 10   0.50              0.31        0.00850        0.0946        35.39
+                  random 10   1.00              0.12        0.00850        0.0946        35.39
+                  random 11   0.25              0.82        0.01772        0.1012        35.18
+                  random 11   0.50              0.41        0.01772        0.1012        35.18
+                  random 11   1.00              0.18        0.01772        0.1012        35.18
+                  random 12   0.25              0.84        0.00719        0.0993        35.26
+                  random 12   0.50              0.38        0.00719        0.0993        35.26
+                  random 12   1.00              0.11        0.00719        0.0993        35.26
+                  random 13   0.25              0.72        0.00961        0.0965        34.45
+                  random 13   0.50              0.35        0.00961        0.0965        34.45
+                  random 13   1.00              0.11        0.00961        0.0965        34.45
+                  random 14   0.25              0.81        0.01530        0.1065        34.61
+                  random 14   0.50              0.42        0.01530        0.1065        34.61
+                  random 14   1.00              0.20        0.01530        0.1065        34.61
+                  random 15   0.25              0.84        0.00710        0.1085        35.94
+                  random 15   0.50              0.48        0.00710        0.1085        35.94
+                  random 15   1.00              0.17        0.00710        0.1085        35.94
+                  random 16   0.25              0.73        0.01220        0.0915        36.90
+                  random 16   0.50              0.36        0.01220        0.0915        36.90
+                  random 16   1.00              0.08        0.01220        0.0915        36.90
+                  random 17   0.25              0.64        0.00908        0.0959        35.38
+                  random 17   0.50              0.41        0.00908        0.0959        35.38
+                  random 17   1.00              0.14        0.00908        0.0959        35.38
+                  random 18   0.25              0.91        0.00965        0.1028        33.97
+                  random 18   0.50              0.45        0.00965        0.1028        33.97
+                  random 18   1.00              0.17        0.00965        0.1028        33.97
+                  random 19   0.25              0.85        0.01946        0.1041        33.66
+                  random 19   0.50              0.38        0.01946        0.1041        33.66
+                  random 19   1.00              0.22        0.01946        0.1041        33.66
+                  random 20   0.25              0.79        0.00924        0.1007        35.96
+                  random 20   0.50              0.36        0.00924        0.1007        35.96
+                  random 20   1.00              0.17        0.00924        0.1007        35.96
+                  random 21   0.25              0.84        0.01268        0.0985        34.40
+                  random 21   0.50              0.36        0.01268        0.0985        34.40
+                  random 21   1.00              0.13        0.01268        0.0985        34.40
+                  random 22   0.25              0.83        0.01814        0.1029        33.64
+                  random 22   0.50              0.47        0.01814        0.1029        33.64
+                  random 22   1.00              0.14        0.01814        0.1029        33.64
+                  random 23   0.25              0.80        0.00606        0.0966        33.95
+                  random 23   0.50              0.28        0.00606        0.0966        33.95
+                  random 23   1.00              0.15        0.00606        0.0966        33.95
+                  random 24   0.25              0.71        0.01170        0.0917        37.85
+                  random 24   0.50              0.25        0.01170        0.0917        37.85
+                  random 24   1.00              0.14        0.01170        0.0917        37.85
+                  random 25   0.25              0.66        0.00967        0.0937        34.70
+                  random 25   0.50              0.28        0.00967        0.0937        34.70
+                  random 25   1.00              0.12        0.00967        0.0937        34.70
+                  random 26   0.25              0.84        0.00471        0.0942        34.40
+                  random 26   0.50              0.37        0.00471        0.0942        34.40
+                  random 26   1.00              0.13        0.00471        0.0942        34.40
+                  random 27   0.25              0.76        0.00500        0.1001        35.21
+                  random 27   0.50              0.39        0.00500        0.1001        35.21
+                  random 27   1.00              0.13        0.00500        0.1001        35.21
+                  random 28   0.25              0.86        0.00765        0.1005        36.47
+                  random 28   0.50              0.42        0.00765        0.1005        36.47
+                  random 28   1.00              0.10        0.00765        0.1005        36.47
+                  random 29   0.25              0.60        0.00405        0.0915        37.43
+                  random 29   0.50              0.26        0.00405        0.0915        37.43
+                  random 29   1.00              0.11        0.00405        0.0915        37.43
+
+[extension] e16_composite_freq
+design  sigma  mean  ci_lo  ci_hi  draws
+   3+4   0.00 1.000  1.000  1.000      1
+   3+4   0.25 1.000  1.000  1.000     20
+   3+4   0.50 0.927  0.835  0.993     20
+   3+4   1.00 0.383  0.202  0.568     20
+   4+5   0.00 0.990  0.990  0.990      1
+   4+5   0.25 0.985  0.972  0.995     20
+   4+5   0.50 0.828  0.710  0.918     20
+   4+5   1.00 0.392  0.240  0.547     20
+
+[extension] e16b_fewtarget_control
+ m  layout_seed  sigma  mean  draws
+ 3            5   0.00 1.000      1
+ 3            5   0.25 0.635     20
+ 3            5   0.50 0.282     20
+ 3            5   1.00 0.235     20
+ 3            1   0.00 0.650      1
+ 3            1   0.25 0.560     20
+ 3            1   0.50 0.470     20
+ 3            1   1.00 0.338     20
+ 3            2   0.00 1.000      1
+ 3            2   0.25 0.853     20
+ 3            2   0.50 0.660     20
+ 3            2   1.00 0.145     20
+ 4            5   0.00 1.000      1
+ 4            5   0.25 0.842     20
+ 4            5   0.50 0.625     20
+ 4            5   1.00 0.200     20
+ 4            1   0.00 1.000      1
+ 4            1   0.25 0.970     20
+ 4            1   0.50 0.752     20
+ 4            1   1.00 0.330     20
+ 4            2   0.00 1.000      1
+ 4            2   0.25 0.897     20
+ 4            2   0.50 0.767     20
+ 4            2   1.00 0.330     20
+ 5            5   0.00 1.000      1
+ 5            5   0.25 0.790     20
+ 5            5   0.50 0.545     20
+ 5            5   1.00 0.200     20
+ 5            1   0.00 1.000      1
+ 5            1   0.25 0.905     20
+ 5            1   0.50 0.745     20
+ 5            1   1.00 0.293     20
+ 5            2   0.00 1.000      1
+ 5            2   0.25 0.950     20
+ 5            2   0.50 0.605     20
+ 5            2   1.00 0.310     20
+
+[extension] e17_test
+                   design  sigma  mean  ci_lo  ci_hi  minus_regular  diff_lo  diff_hi  entropy_bits  target_error
+              regular 3+4   0.00 1.000  1.000  1.000          0.000    0.000    0.000         1.792        0.0004
+              regular 3+4   0.25 1.000  1.000  1.000          0.000    0.000    0.000         1.792        0.0004
+              regular 3+4   0.50 0.910  0.822  0.976          0.000    0.000    0.000         1.792        0.0004
+              regular 3+4   1.00 0.483  0.345  0.615          0.000    0.000    0.000         1.792        0.0004
+alt-irregular, best of 30   0.00 1.000  1.000  1.000          0.000    0.000    0.000         1.792        0.0030
+alt-irregular, best of 30   0.25 1.000  1.000  1.000          0.000    0.000    0.000         1.792        0.0030
+alt-irregular, best of 30   0.50 0.959  0.895  1.000          0.049   -0.002    0.121         1.792        0.0030
+alt-irregular, best of 30   1.00 0.716  0.579  0.840          0.234    0.076    0.394         1.792        0.0030
+    alt-irregular, median   0.00 1.000  1.000  1.000          0.000    0.000    0.000         1.792        0.0031
+    alt-irregular, median   0.25 1.000  1.000  1.000          0.000    0.000    0.000         1.792        0.0031
+    alt-irregular, median   0.50 0.961  0.900  1.000          0.051   -0.009    0.129         1.792        0.0031
+    alt-irregular, median   1.00 0.670  0.539  0.795          0.188    0.061    0.320         1.792        0.0031
+single-skewed, best of 30   0.00 1.000  1.000  1.000          0.000    0.000    0.000         1.792        0.0082
+single-skewed, best of 30   0.25 0.986  0.961  1.000         -0.014   -0.039    0.000         1.792        0.0082
+single-skewed, best of 30   0.50 0.788  0.649  0.901         -0.123   -0.236   -0.025         1.792        0.0082
+single-skewed, best of 30   1.00 0.236  0.113  0.372         -0.246   -0.390   -0.116         1.792        0.0082
+    single-skewed, median   0.00 1.000  1.000  1.000          0.000    0.000    0.000         1.792        0.0034
+    single-skewed, median   0.25 0.979  0.945  1.000         -0.021   -0.055    0.000         1.792        0.0034
+    single-skewed, median   0.50 0.714  0.579  0.834         -0.196   -0.329   -0.072         1.792        0.0034
+    single-skewed, median   1.00 0.369  0.234  0.509         -0.114   -0.278    0.055         1.792        0.0034

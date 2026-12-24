@@ -1,0 +1,182 @@
+[cell 1] running (0s elapsed)
+[cell 2] running (3s elapsed)
+Loading HMM data.... 
+
+HMM  results loaded.
+Loading Stabilizer data.... 
+
+Stabilizer  results loaded.
+Loading HMM-Stabilizer data.... 
+
+HMM-Stabilizer  results loaded.
+Loading ADAN data.... 
+
+ADAN  results loaded.
+[cell 3] running (26s elapsed)
+[cell 4] running (26s elapsed)
+[cell 5] running (26s elapsed)
+233 replicates tested:
+                  median       q25       q75
+Method                                      
+ADAN            0.889080  0.792385  0.968418
+HMM             0.904500  0.849654  0.955467
+HMM-Stabilizer  0.960692  0.926610  0.992105
+Stabilizer      0.910020  0.834301  0.957756
+meanrecal       0.773696  0.702726  0.865963
+Stabilizer vs meanrecal: p=1.18e-19
+ADAN vs meanrecal: p=9.88e-12
+ADAN vs Stabilizer: p=0.167
+HMM vs meanrecal: p=3.93e-32
+HMM vs Stabilizer: p=0.153
+HMM vs ADAN: p=0.0091
+HMM-Stabilizer vs meanrecal: p=1.22e-37
+HMM-Stabilizer vs Stabilizer: p=2.06e-32
+HMM-Stabilizer vs ADAN: p=4.77e-18
+HMM-Stabilizer vs HMM: p=1.17e-24
+<cell 4>:35: FutureWarning: Passing `palette` without assigning `hue` is deprecated.
+Saving to: /content/drive/MyDrive/Research/Physics/BCI/results/wilson_baseline/figures//comparisons/Fig4_pearson_r_plots
+[cell 6] running (30s elapsed)
+[cell 8] running (32s elapsed)
+[cell 9] running (32s elapsed)
+Pearson r
+<cell 8>:4: MatplotlibDeprecationWarning: Auto-removal of overlapping axes is deprecated since 3.6 and will be removed two minor releases later; explicitly call ax.remove() as needed.
+Saving to: /content/drive/MyDrive/Research/Physics/BCI/results/wilson_baseline/figures/comparisons/scatters_pearson_r
+R2 score
+Saving to: /content/drive/MyDrive/Research/Physics/BCI/results/wilson_baseline/figures/comparisons/scatters_R2_score
+<cell 8>:33: UserWarning: Tight layout not applied. tight_layout cannot make axes width small enough to accommodate all axes decorations
+[cell 10] running (34s elapsed)
+--------------- norecal_pearson_r ----------------
+norecal_pearson_r vs meanrecal_pearson_r :
+Difference (mean +- SD):  -0.022 +- 0.036
+Number of instances worse than meanrecal_pearson_r : 170 / 233
+
+
+norecal_pearson_r vs Stabilizer_pearson_r :
+Difference (mean +- SD):  -0.076 +- 0.103
+Number of instances worse than Stabilizer_pearson_r : 190 / 233
+
+
+norecal_pearson_r vs HMM_pearson_r :
+Difference (mean +- SD):  -0.098 +- 0.076
+Number of instances worse than HMM_pearson_r : 213 / 233
+
+
+norecal_pearson_r vs ADAN_pearson_r :
+Difference (mean +- SD):  -0.063 +- 0.112
+Number of instances worse than ADAN_pearson_r : 179 / 233
+
+
+norecal_pearson_r vs HMM-Stabilizer_pearson_r :
+Difference (mean +- SD):  -0.127 +- 0.074
+Number of instances worse than HMM-Stabilizer_pearson_r : 227 / 233
+
+
+norecal_pearson_r vs suprecal_pearson_r :
+Difference (mean +- SD):  -0.161 +- 0.096
+Number of instances worse than suprecal_pearson_r : 221 / 233
+
+
+--------------- meanrecal_pearson_r ----------------
+meanrecal_pearson_r vs Stabilizer_pearson_r :
+Difference (mean +- SD):  -0.054 +- 0.1
+Number of instances worse than Stabilizer_pearson_r : 177 / 233
+
+
+meanrecal_pearson_r vs HMM_pearson_r :
+Difference (mean +- SD):  -0.076 +- 0.064
+Number of instances worse than HMM_pearson_r : 209 / 233
+
+
+meanrecal_pearson_r vs ADAN_pearson_r :
+Difference (mean +- SD):  -0.042 +- 0.112
+Number of instances worse than ADAN_pearson_r : 174 / 233
+
+
+meanrecal_pearson_r vs HMM-Stabilizer_pearson_r :
+Difference (mean +- SD):  -0.106 +- 0.064
+Number of instances worse than HMM-Stabilizer_pearson_r : 226 / 233
+
+
+meanrecal_pearson_r vs suprecal_pearson_r :
+Difference (mean +- SD):  -0.139 +- 0.086
+Number of instances worse than suprecal_pearson_r : 219 / 233
+
+
+--------------- Stabilizer_pearson_r ----------------
+Stabilizer_pearson_r vs HMM_pearson_r :
+Difference (mean +- SD):  -0.022 +- 0.104
+Number of instances worse than HMM_pearson_r : 122 / 233
+
+
+Stabilizer_pearson_r vs ADAN_pearson_r :
+Difference (mean +- SD):  0.012 +- 0.118
+Number of instances worse than ADAN_pearson_r : 110 / 233
+
+
+Stabilizer_pearson_r vs HMM-Stabilizer_pearson_r :
+Difference (mean +- SD):  -0.052 +- 0.069
+Number of instances worse than HMM-Stabilizer_pearson_r : 207 / 233
+
+
+Stabilizer_pearson_r vs suprecal_pearson_r :
+Difference (mean +- SD):  -0.086 +- 0.122
+Number of instances worse than suprecal_pearson_r : 209 / 233
+
+
+--------------- HMM_pearson_r ----------------
+HMM_pearson_r vs ADAN_pearson_r :
+Difference (mean +- SD):  0.034 +- 0.119
+Number of instances worse than ADAN_pearson_r : 107 / 233
+
+
+HMM_pearson_r vs HMM-Stabilizer_pearson_r :
+Difference (mean +- SD):  -0.03 +- 0.046
+Number of instances worse than HMM-Stabilizer_pearson_r : 199 / 233
+
+
+HMM_pearson_r vs suprecal_pearson_r :
+Difference (mean +- SD):  -0.064 +- 0.052
+Number of instances worse than suprecal_pearson_r : 220 / 233
+
+
+--------------- ADAN_pearson_r ----------------
+ADAN_pearson_r vs HMM-Stabilizer_pearson_r :
+Difference (mean +- SD):  -0.064 +- 0.108
+Number of instances worse than HMM-Stabilizer_pearson_r : 170 / 233
+
+
+ADAN_pearson_r vs suprecal_pearson_r :
+Difference (mean +- SD):  -0.098 +- 0.133
+Number of instances worse than suprecal_pearson_r : 195 / 233
+
+
+--------------- HMM-Stabilizer_pearson_r ----------------
+HMM-Stabilizer_pearson_r vs suprecal_pearson_r :
+Difference (mean +- SD):  -0.034 +- 0.061
+Number of instances worse than suprecal_pearson_r : 187 / 233
+
+
+--------------- suprecal_pearson_r ----------------
+[cell 12] running (34s elapsed)
+[cell 13] running (112s elapsed)
+10/73
+20/73
+30/73
+40/73
+50/73
+60/73
+70/73
+[cell 14] running (113s elapsed)
+[cell 15] running (137s elapsed)
+[cell 16] running (137s elapsed)
+[cell 16] ERROR IsADirectoryError: [Errno 21] Is a directory: '/content/drive/MyDrive/Research/Physics/BCI/results/wilson_baseline/figures/comparisons/performance_with_decoder_angle'
+Traceback (most recent call last):
+  File "/content/work/bci_symbreak/colab/exec_notebook.py", line 22, in <module>
+    try: exec(compile("\n".join(lines), f"<cell {i}>", "exec"), g)
+  File "<cell 16>", line 38, in <module>
+  File "/content/wil39/lib/python3.9/site-packages/matplotlib/pyplot.py", line 954, in savefig
+    res = fig.savefig(*args, **kwargs)
+  File "/content/wil39/lib/python3.9/site-packages/matplotlib/figure.py", line 3274, in savefig
+    self.canvas.print_figure(fname, **kwargs)
+IsADirectoryError: [Errno 21] Is a directory: '/content/drive/MyDrive/Research/Physics/BCI/results/wilson_baseline/figures/comparisons/performance_with_decoder_angle'
+FINISHED Fig_3_and_Supp_Figs_3_4.ipynb: 1 cell errors in 137s

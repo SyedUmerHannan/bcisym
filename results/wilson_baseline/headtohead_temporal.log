@@ -1,0 +1,119 @@
+453 pairs (historical folder present: True)
+  pair 1/453 2016.09.26 -> 2016.09.28  own4_global r -0.18  own4_oracle r 0.45  shared4_continuity r 0.27  (22s)
+  pair 26/453 2016.09.28 -> 2016.10.19  own4_global r 0.28  own4_oracle r 0.67  shared4_continuity r 0.15  (608s)
+  pair 51/453 2016.10.03 -> 2016.12.21  own4_global r 0.27  own4_oracle r 0.55  shared4_continuity r 0.15  (1171s)
+  pair 76/453 2016.10.07 -> 2016.12.08  own4_global r -0.16  own4_oracle r 0.72  shared4_continuity r -0.12  (1743s)
+  pair 101/453 2016.10.12 -> 2016.10.31  own4_global r 0.35  own4_oracle r 0.66  shared4_continuity r 0.16  (2306s)
+  pair 126/453 2016.10.17 -> 2016.12.08  own4_global r 0.22  own4_oracle r 0.71  shared4_continuity r 0.14  (2844s)
+  pair 151/453 2016.10.26 -> 2016.10.31  own4_global r 0.17  own4_oracle r 0.66  shared4_continuity r 0.61  (3342s)
+  pair 176/453 2016.12.08 -> 2016.12.16  own4_global r 0.41  own4_oracle r 0.69  shared4_continuity r 0.58  (3816s)
+  pair 201/453 2016.12.21 -> 2017.01.04  own4_global r 0.20  own4_oracle r 0.59  shared4_continuity r 0.30  (4278s)
+  pair 226/453 2017.05.24 -> 2017.07.31  own4_global r 0.14  own4_oracle r 0.55  shared4_continuity r -0.26  (4760s)
+  pair 251/453 2018.07.25 -> 2018.08.22  own4_global r 0.29  own4_oracle r 0.49  shared4_continuity r 0.42  (5262s)
+  pair 276/453 2019.06.19 -> 2019.07.01  own4_global r -0.21  own4_oracle r 0.41  shared4_continuity r 0.24  (5816s)
+  pair 301/453 2021.04.28 -> 2021.05.05  own4_global r 0.19  own4_oracle r 0.52  shared4_continuity r 0.29  (6279s)
+  pair 326/453 2021.05.05 -> 2021.06.28  own4_global r -0.15  own4_oracle r 0.55  shared4_continuity r 0.50  (6738s)
+  pair 351/453 2021.05.19 -> 2021.06.02  own4_global r -0.24  own4_oracle r 0.55  shared4_continuity r 0.19  (7281s)
+  pair 376/453 2021.05.26 -> 2021.06.02  own4_global r -0.16  own4_oracle r 0.57  shared4_continuity r 0.34  (7785s)
+  pair 401/453 2021.06.04 -> 2021.06.28  own4_global r -0.02  own4_oracle r 0.57  shared4_continuity r 0.33  (8270s)
+  pair 426/453 2021.06.28 -> 2021.06.30  own4_global r -0.02  own4_oracle r 0.50  shared4_continuity r 0.27  (8719s)
+  pair 451/453 2021.07.14 -> 2021.07.19  own4_global r 0.15  own4_oracle r 0.45  shared4_continuity r 0.31  (9177s)
+
+Fraction of supervised recalibration (pearson_r, median):
+group                      2021 project  31-90 days  <= 30 days
+method                                                         
+norecal                            0.61        0.47        0.70
+meanrecal                          0.64        0.50        0.71
+own4_global                        0.04        0.01        0.06
+own4_planeorient                   0.46        0.58        0.55
+shared4_nomap                      0.64        0.52        0.71
+shared4_continuity                 0.48        0.42        0.56
+own4_oracle                        0.88        0.92        0.93
+shared4_oracle                     0.72        0.62        0.78
+own4_temporal                      0.00        0.00        0.00
+own4_temporal_planeorient          0.64        0.70        0.79
+own4_combined                      0.00        0.00        0.00
+own4_combined_planeorient          0.64        0.67        0.80
+own6_global                        0.02        0.00        0.00
+own6_planeorient                   0.47        0.50        0.53
+shared6_nomap                      0.70        0.48        0.74
+shared6_continuity                 0.47        0.36        0.54
+own6_oracle                        0.96        0.96        0.96
+shared6_oracle                     0.82        0.74        0.86
+own6_temporal                      0.00        0.00        0.01
+own6_temporal_planeorient          0.67        0.69        0.79
+own6_combined                      0.00        0.00        0.05
+own6_combined_planeorient          0.66        0.67        0.79
+HMM                                0.80        0.73        0.86
+Stabilizer                         0.83        0.66        0.89
+HMM-Stabilizer                     0.90        0.77        0.95
+ADAN                               0.79        0.75        0.84
+
+Fraction of supervised recalibration (R2_score, median):
+group                      2021 project  31-90 days  <= 30 days
+method                                                         
+norecal                            0.00        0.00        0.28
+meanrecal                          0.22        0.11        0.47
+own4_global                        0.00        0.00        0.00
+own4_planeorient                   0.00        0.21        0.10
+shared4_nomap                      0.23        0.02        0.42
+shared4_continuity                 0.00        0.00        0.13
+own4_oracle                        0.79        0.82        0.84
+shared4_oracle                     0.41        0.27        0.55
+own4_temporal                      0.00        0.00        0.00
+own4_temporal_planeorient          0.39        0.40        0.63
+own4_combined                      0.00        0.00        0.00
+own4_combined_planeorient          0.39        0.41        0.63
+own6_global                        0.00        0.00        0.00
+own6_planeorient                   0.00        0.06        0.10
+shared6_nomap                      0.29        0.00        0.44
+shared6_continuity                 0.00        0.00        0.03
+own6_oracle                        0.93        0.91        0.90
+shared6_oracle                     0.60        0.45        0.68
+own6_temporal                      0.00        0.00        0.00
+own6_temporal_planeorient          0.38        0.42        0.63
+own6_combined                      0.00        0.00        0.00
+own6_combined_planeorient          0.33        0.36        0.62
+HMM                                0.55        0.46        0.70
+Stabilizer                         0.60        0.25        0.76
+HMM-Stabilizer                     0.80        0.56        0.88
+ADAN                               0.60        0.48        0.69
+
+Intent-plane recovery and principal cosine:
+        group                                    method  median_fraction_of_supervised
+  <= 30 days  own4_temporal plane within 0.6 of oracle                          0.062
+  <= 30 days own4_temporal median min principal cosine                          0.742
+  <= 30 days  own4_combined plane within 0.6 of oracle                          0.038
+  <= 30 days own4_combined median min principal cosine                          0.742
+  <= 30 days    own4_global plane within 0.6 of oracle                          0.010
+  <= 30 days   own4_global median min principal cosine                          0.235
+  <= 30 days  own6_temporal plane within 0.6 of oracle                          0.014
+  <= 30 days own6_temporal median min principal cosine                          0.707
+  <= 30 days  own6_combined plane within 0.6 of oracle                          0.024
+  <= 30 days own6_combined median min principal cosine                          0.686
+  <= 30 days    own6_global plane within 0.6 of oracle                          0.005
+  <= 30 days   own6_global median min principal cosine                          0.230
+  31-90 days  own4_temporal plane within 0.6 of oracle                          0.017
+  31-90 days own4_temporal median min principal cosine                          0.548
+  31-90 days  own4_combined plane within 0.6 of oracle                          0.017
+  31-90 days own4_combined median min principal cosine                          0.499
+  31-90 days    own4_global plane within 0.6 of oracle                          0.000
+  31-90 days   own4_global median min principal cosine                          0.255
+  31-90 days  own6_temporal plane within 0.6 of oracle                          0.004
+  31-90 days own6_temporal median min principal cosine                          0.534
+  31-90 days  own6_combined plane within 0.6 of oracle                          0.012
+  31-90 days own6_combined median min principal cosine                          0.469
+  31-90 days    own6_global plane within 0.6 of oracle                          0.000
+  31-90 days   own6_global median min principal cosine                          0.166
+2021 project  own4_temporal plane within 0.6 of oracle                          0.012
+2021 project own4_temporal median min principal cosine                          0.598
+2021 project  own4_combined plane within 0.6 of oracle                          0.018
+2021 project own4_combined median min principal cosine                          0.583
+2021 project    own4_global plane within 0.6 of oracle                          0.000
+2021 project   own4_global median min principal cosine                          0.204
+2021 project  own6_temporal plane within 0.6 of oracle                          0.018
+2021 project own6_temporal median min principal cosine                          0.553
+2021 project  own6_combined plane within 0.6 of oracle                          0.012
+2021 project own6_combined median min principal cosine                          0.535
+2021 project    own6_global plane within 0.6 of oracle                          0.000
+2021 project   own6_global median min principal cosine                          0.141

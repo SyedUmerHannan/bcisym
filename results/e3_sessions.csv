@@ -1,0 +1,10 @@
+method,labels_per_day,mean_err,median_err,frac_catastrophic_gt_0.5,days
+"label-free, regular uniform (8)",0,1.8684,1.9942,0.933,150
+"label-free, irregular geometry (8)",0,0.1636,0.0695,0.040,150
+"label-free, regular + freq skew 0.3 (8)",0,0.7539,0.0822,0.340,150
+second-order only,0,1.8320,1.9970,0.953,150
+supervised daily recal,10,0.0923,0.0927,0.000,150
+supervised daily recal,20,0.0512,0.0508,0.000,150
+supervised daily recal,50,0.0304,0.0300,0.000,150
+supervised daily recal,100,0.0200,0.0193,0.000,150
+supervised daily recal,200,0.0144,0.0141,0.000,150

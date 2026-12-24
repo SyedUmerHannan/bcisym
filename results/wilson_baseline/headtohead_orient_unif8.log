@@ -1,0 +1,53 @@
+453 pairs (historical folder present: True)
+  pair 1/453 2016.09.26 -> 2016.09.28  own4_oracleplane_density r 0.36  own4_oracle r 0.52  own6_oracleplane_density r -0.08  (4s)
+  pair 26/453 2016.09.28 -> 2016.10.19  own4_oracleplane_density r -0.11  own4_oracle r 0.70  own6_oracleplane_density r -0.08  (88s)
+  pair 51/453 2016.10.03 -> 2016.12.21  own4_oracleplane_density r 0.38  own4_oracle r 0.57  own6_oracleplane_density r -0.65  (168s)
+  pair 76/453 2016.10.07 -> 2016.12.08  own4_oracleplane_density r 0.73  own4_oracle r 0.72  own6_oracleplane_density r -0.02  (256s)
+  pair 101/453 2016.10.12 -> 2016.10.31  own4_oracleplane_density r 0.64  own4_oracle r 0.68  own6_oracleplane_density r 0.67  (363s)
+  pair 126/453 2016.10.17 -> 2016.12.08  own4_oracleplane_density r 0.26  own4_oracle r 0.74  own6_oracleplane_density r -0.02  (441s)
+  pair 151/453 2016.10.26 -> 2016.10.31  own4_oracleplane_density r 0.68  own4_oracle r 0.69  own6_oracleplane_density r 0.68  (499s)
+  pair 176/453 2016.12.08 -> 2016.12.16  own4_oracleplane_density r 0.01  own4_oracle r 0.71  own6_oracleplane_density r 0.14  (560s)
+  pair 201/453 2016.12.21 -> 2017.01.04  own4_oracleplane_density r 0.01  own4_oracle r 0.65  own6_oracleplane_density r -0.08  (611s)
+  pair 226/453 2017.05.24 -> 2017.07.31  own4_oracleplane_density r -0.16  own4_oracle r 0.64  own6_oracleplane_density r -0.18  (676s)
+  pair 251/453 2018.07.25 -> 2018.08.22  own4_oracleplane_density r 0.43  own4_oracle r 0.55  own6_oracleplane_density r 0.13  (751s)
+  pair 276/453 2019.06.19 -> 2019.07.01  own4_oracleplane_density r -0.44  own4_oracle r 0.49  own6_oracleplane_density r -0.27  (864s)
+  pair 301/453 2021.04.28 -> 2021.05.05  own4_oracleplane_density r 0.02  own4_oracle r 0.61  own6_oracleplane_density r 0.03  (924s)
+  pair 326/453 2021.05.05 -> 2021.06.28  own4_oracleplane_density r 0.34  own4_oracle r 0.61  own6_oracleplane_density r 0.20  (975s)
+  pair 351/453 2021.05.19 -> 2021.06.02  own4_oracleplane_density r 0.03  own4_oracle r 0.63  own6_oracleplane_density r 0.58  (1025s)
+  pair 376/453 2021.05.26 -> 2021.06.02  own4_oracleplane_density r 0.48  own4_oracle r 0.62  own6_oracleplane_density r 0.04  (1077s)
+  pair 401/453 2021.06.04 -> 2021.06.28  own4_oracleplane_density r -0.21  own4_oracle r 0.64  own6_oracleplane_density r 0.02  (1134s)
+  pair 426/453 2021.06.28 -> 2021.06.30  own4_oracleplane_density r 0.56  own4_oracle r 0.57  own6_oracleplane_density r 0.58  (1199s)
+  pair 451/453 2021.07.14 -> 2021.07.19  own4_oracleplane_density r 0.48  own4_oracle r 0.49  own6_oracleplane_density r 0.49  (1258s)
+
+Fraction of supervised recalibration (pearson_r, median):
+group                     2021 project  31-90 days  <= 30 days
+method                                                        
+meanrecal                         0.65        0.49        0.71
+own4_oracle                       0.98        0.97        0.98
+own4_oracleplane_density          0.03        0.00        0.05
+own6_oracle                       1.01        1.00        1.00
+own6_oracleplane_density          0.03        0.01        0.07
+
+Fraction of supervised recalibration (R2_score, median):
+group                     2021 project  31-90 days  <= 30 days
+method                                                        
+meanrecal                         0.18        0.06        0.40
+own4_oracle                       0.97        0.92        0.95
+own4_oracleplane_density          0.00        0.00        0.00
+own6_oracle                       1.04        1.00        0.99
+own6_oracleplane_density          0.00        0.00        0.00
+
+Intent-plane recovery, principal cosine and orientation:
+        group                                          method  median_fraction_of_supervised
+  <= 30 days own4 orientation within 22.5 deg, no reflection                          0.133
+  <= 30 days                own4 orientation reflection rate                          0.471
+  <= 30 days own6 orientation within 22.5 deg, no reflection                          0.205
+  <= 30 days                own6 orientation reflection rate                          0.467
+  31-90 days own4 orientation within 22.5 deg, no reflection                          0.074
+  31-90 days                own4 orientation reflection rate                          0.488
+  31-90 days own6 orientation within 22.5 deg, no reflection                          0.091
+  31-90 days                own6 orientation reflection rate                          0.450
+2021 project own4 orientation within 22.5 deg, no reflection                          0.058
+2021 project                own4 orientation reflection rate                          0.462
+2021 project own6 orientation within 22.5 deg, no reflection                          0.111
+2021 project                own6 orientation reflection rate                          0.497

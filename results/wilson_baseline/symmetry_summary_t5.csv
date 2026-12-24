@@ -1,0 +1,7 @@
+symmetry,median_tv,frac_sessions_not_rejected_at_0_05
+rot180,0.064,1.0
+rot90,0.068,0.973
+reflect_x_axis,0.053,1.0
+reflect_y_axis,0.055,0.986
+reflect_diag,0.054,0.973
+reflect_antidiag,0.057,0.973

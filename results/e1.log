@@ -1,0 +1,9 @@
+regular uniform A_G 0.00084 H2_G 0.00084
+regular skew eps=0.03 A_G 0.00715 H2_G 0.00568
+regular skew eps=0.06 A_G 0.01432 H2_G 0.01319
+regular skew eps=0.1 A_G 0.02469 H2_G 0.02311
+regular skew eps=0.2 A_G 0.05437 H2_G 0.05132
+regular skew eps=0.4 A_G 0.12658 H2_G 0.11873
+regular skew eps=0.8 A_G 0.33175 H2_G 0.2884
+irregular uniform A_G 0.17308 H2_G 0.15136
+E1 done

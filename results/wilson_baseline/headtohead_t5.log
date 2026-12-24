@@ -1,0 +1,25 @@
+73 sessions
+  1/73 2016.09.26 n=524 consistent with rot180,rot90,reflect_x_axis,reflect_y_axis,reflect_diag,reflect_antidiag
+  11/73 2016.10.24 n=989 consistent with rot180,rot90,reflect_x_axis,reflect_y_axis,reflect_diag,reflect_antidiag
+  21/73 2017.01.30 n=360 consistent with rot180,rot90,reflect_x_axis,reflect_y_axis,reflect_diag,reflect_antidiag
+  31/73 2017.08.07 n=329 consistent with rot180,rot90,reflect_x_axis,reflect_y_axis,reflect_diag,reflect_antidiag
+  41/73 2018.10.24 n=818 consistent with rot180,rot90,reflect_x_axis,reflect_y_axis,reflect_diag,reflect_antidiag
+  51/73 2019.10.28 n=860 consistent with rot180,rot90,reflect_x_axis,reflect_y_axis,reflect_diag,reflect_antidiag
+  61/73 2021.05.26 n=480 consistent with rot180,rot90,reflect_x_axis,reflect_y_axis,reflect_antidiag
+  71/73 2021.07.14 n=479 consistent with rot180,rot90,reflect_x_axis,reflect_y_axis,reflect_diag,reflect_antidiag
+
+73 sessions, median trials/reaches per session 480 (min 115); a high fraction not rejected with large n means the layout is (close to) symmetric:
+         symmetry  median_tv  frac_sessions_not_rejected_at_0_05
+          rot180      0.064                               1.000
+           rot90      0.068                               0.973
+  reflect_x_axis      0.053                               1.000
+  reflect_y_axis      0.055                               0.986
+    reflect_diag      0.054                               0.973
+reflect_antidiag      0.057                               0.973
+
+most common set of symmetries consistent with the data:
+ rot180,rot90,reflect_x_axis,reflect_y_axis,reflect_diag,reflect_antidiag    69
+rot180,reflect_x_axis,reflect_antidiag                                       1
+rot180,rot90,reflect_x_axis,reflect_y_axis,reflect_diag                      1
+rot180,rot90,reflect_x_axis,reflect_y_axis,reflect_antidiag                  1
+rot180,reflect_x_axis,reflect_y_axis,reflect_diag                            1

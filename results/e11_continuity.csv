@@ -1,0 +1,28 @@
+rotation_deg,design,global_search,continuity_search
+5,"Regular, uniform",0.11,1.0
+5,Irregular geometry,1.0,1.0
+5,"Regular, skew eps=0.8",1.0,1.0
+10,"Regular, uniform",0.05,1.0
+10,Irregular geometry,1.0,1.0
+10,"Regular, skew eps=0.8",1.0,1.0
+15,"Regular, uniform",0.09,1.0
+15,Irregular geometry,1.0,1.0
+15,"Regular, skew eps=0.8",1.0,1.0
+20,"Regular, uniform",0.03,0.93
+20,Irregular geometry,1.0,1.0
+20,"Regular, skew eps=0.8",1.0,1.0
+25,"Regular, uniform",0.05,0.05
+25,Irregular geometry,1.0,1.0
+25,"Regular, skew eps=0.8",1.0,1.0
+30,"Regular, uniform",0.04,0.0
+30,Irregular geometry,1.0,1.0
+30,"Regular, skew eps=0.8",1.0,1.0
+45,"Regular, uniform",0.08,0.0
+45,Irregular geometry,1.0,0.0
+45,"Regular, skew eps=0.8",1.0,0.0
+90,"Regular, uniform",0.04,0.0
+90,Irregular geometry,1.0,0.0
+90,"Regular, skew eps=0.8",1.0,0.0
+180,"Regular, uniform",0.06,0.0
+180,Irregular geometry,1.0,0.0
+180,"Regular, skew eps=0.8",1.0,0.0

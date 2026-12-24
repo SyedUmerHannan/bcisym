@@ -1,0 +1,43 @@
+group,n,metric,method,median_fraction_of_supervised,q25,q75
+<= 30 days,210,pearson_r,meanrecal,0.686,0.468,0.838
+<= 30 days,210,pearson_r,own4_oracle,0.977,0.95,1.043
+<= 30 days,210,pearson_r,own4_oracleplane_density,0.921,0.173,0.981
+<= 30 days,210,pearson_r,own6_oracle,1.001,0.968,1.057
+<= 30 days,210,pearson_r,own6_oracleplane_density,0.968,0.817,1.009
+<= 30 days,210,R2_score,meanrecal,0.167,0.0,0.54
+<= 30 days,210,R2_score,own4_oracle,0.933,0.798,1.117
+<= 30 days,210,R2_score,own4_oracleplane_density,0.777,0.0,0.964
+<= 30 days,210,R2_score,own6_oracle,0.984,0.892,1.177
+<= 30 days,210,R2_score,own6_oracleplane_density,0.908,0.383,1.046
+<= 30 days,210,orientation,"own4 orientation within 22.5 deg, no reflection",0.605,,
+<= 30 days,210,orientation,own4 orientation reflection rate,0.286,,
+<= 30 days,210,orientation,"own6 orientation within 22.5 deg, no reflection",0.7,,
+<= 30 days,210,orientation,own6 orientation reflection rate,0.195,,
+31-90 days,242,pearson_r,meanrecal,0.484,0.314,0.67
+31-90 days,242,pearson_r,own4_oracle,0.979,0.944,1.033
+31-90 days,242,pearson_r,own4_oracleplane_density,0.939,0.232,0.995
+31-90 days,242,pearson_r,own6_oracle,1.007,0.971,1.06
+31-90 days,242,pearson_r,own6_oracleplane_density,0.963,0.69,1.015
+31-90 days,242,R2_score,meanrecal,0.0,0.0,0.222
+31-90 days,242,R2_score,own4_oracle,0.906,0.643,1.067
+31-90 days,242,R2_score,own4_oracleplane_density,0.824,0.0,0.973
+31-90 days,242,R2_score,own6_oracle,0.987,0.889,1.167
+31-90 days,242,R2_score,own6_oracleplane_density,0.898,0.0,1.014
+31-90 days,242,orientation,"own4 orientation within 22.5 deg, no reflection",0.653,,
+31-90 days,242,orientation,own4 orientation reflection rate,0.248,,
+31-90 days,242,orientation,"own6 orientation within 22.5 deg, no reflection",0.682,,
+31-90 days,242,orientation,own6 orientation reflection rate,0.227,,
+2021 project,171,pearson_r,meanrecal,0.626,0.465,0.764
+2021 project,171,pearson_r,own4_oracle,0.983,0.948,1.043
+2021 project,171,pearson_r,own4_oracleplane_density,0.713,0.012,0.957
+2021 project,171,pearson_r,own6_oracle,1.029,0.979,1.072
+2021 project,171,pearson_r,own6_oracleplane_density,0.869,0.084,0.992
+2021 project,171,R2_score,meanrecal,0.0,0.0,0.36
+2021 project,171,R2_score,own4_oracle,0.981,0.332,1.204
+2021 project,171,R2_score,own4_oracleplane_density,0.0,0.0,0.887
+2021 project,171,R2_score,own6_oracle,1.109,0.941,1.311
+2021 project,171,R2_score,own6_oracleplane_density,0.742,0.0,1.058
+2021 project,171,orientation,"own4 orientation within 22.5 deg, no reflection",0.404,,
+2021 project,171,orientation,own4 orientation reflection rate,0.421,,
+2021 project,171,orientation,"own6 orientation within 22.5 deg, no reflection",0.444,,
+2021 project,171,orientation,own6 orientation reflection rate,0.357,,

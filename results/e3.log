@@ -1,0 +1,9 @@
+label-free, regular uniform (8) 0 1.868 1.994 0.933
+label-free, irregular geometry (8) 0 0.164 0.069 0.04
+label-free, regular + freq skew 0.3 (8) 0 0.754 0.082 0.34
+second-order only 0 1.832 1.997 0.953
+supervised daily recal 10 0.092 0.093 0.0
+supervised daily recal 20 0.051 0.051 0.0
+supervised daily recal 50 0.03 0.03 0.0
+supervised daily recal 100 0.02 0.019 0.0
+supervised daily recal 200 0.014 0.014 0.0

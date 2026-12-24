@@ -1,0 +1,9 @@
+design,H2_min,H2_max,n_necessary,n_sufficient,n95_measured
+regular uniform,0.00000,0.00000,3836756.4,26354685.2,
+regular skew eps=0.03,0.00008,0.00027,10643.3,73108.9,
+regular skew eps=0.06,0.00032,0.00106,2614.7,17960.7,
+regular skew eps=0.1,0.00080,0.00308,1040.4,7146.5,3200
+regular skew eps=0.2,0.00318,0.01238,260.8,1791.2,800
+regular skew eps=0.4,0.01295,0.05099,63.7,437.6,200
+regular skew eps=0.8,0.05868,0.19700,13.7,94.3,50
+irregular uniform,0.02299,0.07524,35.7,245.3,200

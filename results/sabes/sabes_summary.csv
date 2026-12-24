@@ -1,0 +1,501 @@
+design,group,n,metric,method,median_fraction_of_supervised,q25,q75
+natural,same day,1,pearson_r,meanrecal,0.973,0.973,0.973
+natural,same day,1,pearson_r,own4_global,0.709,0.709,0.709
+natural,same day,1,pearson_r,own4_planeorient,0.696,0.696,0.696
+natural,same day,1,pearson_r,own4_temporal,0.682,0.682,0.682
+natural,same day,1,pearson_r,own4_temporal_planeorient,0.673,0.673,0.673
+natural,same day,1,pearson_r,own4_combined,0.079,0.079,0.079
+natural,same day,1,pearson_r,own4_combined_planeorient,0.578,0.578,0.578
+natural,same day,1,pearson_r,own4_oracle,0.762,0.762,0.762
+natural,same day,1,pearson_r,own4_oracleplane_density,0.753,0.753,0.753
+natural,same day,1,pearson_r,own6_global,0.715,0.715,0.715
+natural,same day,1,pearson_r,own6_planeorient,0.713,0.713,0.713
+natural,same day,1,pearson_r,own6_temporal,0.0,0.0,0.0
+natural,same day,1,pearson_r,own6_temporal_planeorient,0.745,0.745,0.745
+natural,same day,1,pearson_r,own6_combined,0.0,0.0,0.0
+natural,same day,1,pearson_r,own6_combined_planeorient,0.495,0.495,0.495
+natural,same day,1,pearson_r,own6_oracle,0.883,0.883,0.883
+natural,same day,1,pearson_r,own6_oracleplane_density,0.0,0.0,0.0
+natural,same day,1,R2_score,meanrecal,0.94,0.94,0.94
+natural,same day,1,R2_score,own4_global,0.489,0.489,0.489
+natural,same day,1,R2_score,own4_planeorient,0.472,0.472,0.472
+natural,same day,1,R2_score,own4_temporal,0.469,0.469,0.469
+natural,same day,1,R2_score,own4_temporal_planeorient,0.461,0.461,0.461
+natural,same day,1,R2_score,own4_combined,0.0,0.0,0.0
+natural,same day,1,R2_score,own4_combined_planeorient,0.232,0.232,0.232
+natural,same day,1,R2_score,own4_oracle,0.546,0.546,0.546
+natural,same day,1,R2_score,own4_oracleplane_density,0.532,0.532,0.532
+natural,same day,1,R2_score,own6_global,0.303,0.303,0.303
+natural,same day,1,R2_score,own6_planeorient,0.287,0.287,0.287
+natural,same day,1,R2_score,own6_temporal,0.0,0.0,0.0
+natural,same day,1,R2_score,own6_temporal_planeorient,0.395,0.395,0.395
+natural,same day,1,R2_score,own6_combined,0.0,0.0,0.0
+natural,same day,1,R2_score,own6_combined_planeorient,0.073,0.073,0.073
+natural,same day,1,R2_score,own6_oracle,0.679,0.679,0.679
+natural,same day,1,R2_score,own6_oracleplane_density,0.0,0.0,0.0
+natural,same day,1,recovery,own4_global plane within 0.6 of oracle,0.0,,
+natural,same day,1,planecos,own4_global median min principal cosine,0.73,,
+natural,same day,1,recovery,own4_temporal plane within 0.6 of oracle,0.0,,
+natural,same day,1,planecos,own4_temporal median min principal cosine,0.566,,
+natural,same day,1,recovery,own4_combined plane within 0.6 of oracle,0.0,,
+natural,same day,1,planecos,own4_combined median min principal cosine,0.477,,
+natural,same day,1,orientation,"own4 orientation within 22.5 deg, no reflection",1.0,,
+natural,same day,1,orientation,own4 orientation reflection rate,0.0,,
+natural,same day,1,recovery,own6_global plane within 0.6 of oracle,0.0,,
+natural,same day,1,planecos,own6_global median min principal cosine,0.029,,
+natural,same day,1,recovery,own6_temporal plane within 0.6 of oracle,0.0,,
+natural,same day,1,planecos,own6_temporal median min principal cosine,0.247,,
+natural,same day,1,recovery,own6_combined plane within 0.6 of oracle,0.0,,
+natural,same day,1,planecos,own6_combined median min principal cosine,0.295,,
+natural,same day,1,orientation,"own6 orientation within 22.5 deg, no reflection",0.0,,
+natural,same day,1,orientation,own6 orientation reflection rate,1.0,,
+natural,1-30 days,26,pearson_r,meanrecal,0.862,0.823,0.905
+natural,1-30 days,26,pearson_r,own4_global,0.101,0.0,0.586
+natural,1-30 days,26,pearson_r,own4_planeorient,0.608,0.388,0.666
+natural,1-30 days,26,pearson_r,own4_temporal,0.201,0.0,0.417
+natural,1-30 days,26,pearson_r,own4_temporal_planeorient,0.565,0.418,0.649
+natural,1-30 days,26,pearson_r,own4_combined,0.336,0.0,0.483
+natural,1-30 days,26,pearson_r,own4_combined_planeorient,0.522,0.408,0.671
+natural,1-30 days,26,pearson_r,own4_oracle,0.786,0.732,0.816
+natural,1-30 days,26,pearson_r,own4_oracleplane_density,0.769,0.189,0.812
+natural,1-30 days,26,pearson_r,own6_global,0.176,0.0,0.481
+natural,1-30 days,26,pearson_r,own6_planeorient,0.533,0.43,0.597
+natural,1-30 days,26,pearson_r,own6_temporal,0.0,0.0,0.237
+natural,1-30 days,26,pearson_r,own6_temporal_planeorient,0.504,0.375,0.64
+natural,1-30 days,26,pearson_r,own6_combined,0.116,0.0,0.378
+natural,1-30 days,26,pearson_r,own6_combined_planeorient,0.435,0.364,0.587
+natural,1-30 days,26,pearson_r,own6_oracle,0.851,0.808,0.866
+natural,1-30 days,26,pearson_r,own6_oracleplane_density,0.711,0.0,0.857
+natural,1-30 days,26,R2_score,meanrecal,0.746,0.642,0.782
+natural,1-30 days,26,R2_score,own4_global,0.0,0.0,0.303
+natural,1-30 days,26,R2_score,own4_planeorient,0.312,0.02,0.379
+natural,1-30 days,26,R2_score,own4_temporal,0.0,0.0,0.018
+natural,1-30 days,26,R2_score,own4_temporal_planeorient,0.292,0.046,0.414
+natural,1-30 days,26,R2_score,own4_combined,0.0,0.0,0.313
+natural,1-30 days,26,R2_score,own4_combined_planeorient,0.332,0.009,0.414
+natural,1-30 days,26,R2_score,own4_oracle,0.615,0.523,0.652
+natural,1-30 days,26,R2_score,own4_oracleplane_density,0.555,0.0,0.659
+natural,1-30 days,26,R2_score,own6_global,0.0,0.0,0.127
+natural,1-30 days,26,R2_score,own6_planeorient,0.139,0.007,0.224
+natural,1-30 days,26,R2_score,own6_temporal,0.0,0.0,0.0
+natural,1-30 days,26,R2_score,own6_temporal_planeorient,0.109,0.0,0.349
+natural,1-30 days,26,R2_score,own6_combined,0.0,0.0,0.0
+natural,1-30 days,26,R2_score,own6_combined_planeorient,0.087,0.0,0.165
+natural,1-30 days,26,R2_score,own6_oracle,0.713,0.612,0.748
+natural,1-30 days,26,R2_score,own6_oracleplane_density,0.259,0.0,0.712
+natural,1-30 days,26,recovery,own4_global plane within 0.6 of oracle,0.0,,
+natural,1-30 days,26,planecos,own4_global median min principal cosine,0.304,,
+natural,1-30 days,26,recovery,own4_temporal plane within 0.6 of oracle,0.038,,
+natural,1-30 days,26,planecos,own4_temporal median min principal cosine,0.657,,
+natural,1-30 days,26,recovery,own4_combined plane within 0.6 of oracle,0.0,,
+natural,1-30 days,26,planecos,own4_combined median min principal cosine,0.559,,
+natural,1-30 days,26,orientation,"own4 orientation within 22.5 deg, no reflection",0.654,,
+natural,1-30 days,26,orientation,own4 orientation reflection rate,0.231,,
+natural,1-30 days,26,recovery,own6_global plane within 0.6 of oracle,0.0,,
+natural,1-30 days,26,planecos,own6_global median min principal cosine,0.084,,
+natural,1-30 days,26,recovery,own6_temporal plane within 0.6 of oracle,0.0,,
+natural,1-30 days,26,planecos,own6_temporal median min principal cosine,0.358,,
+natural,1-30 days,26,recovery,own6_combined plane within 0.6 of oracle,0.0,,
+natural,1-30 days,26,planecos,own6_combined median min principal cosine,0.192,,
+natural,1-30 days,26,orientation,"own6 orientation within 22.5 deg, no reflection",0.5,,
+natural,1-30 days,26,orientation,own6 orientation reflection rate,0.385,,
+natural,31-90 days,32,pearson_r,meanrecal,0.693,0.501,0.749
+natural,31-90 days,32,pearson_r,own4_global,0.0,0.0,0.209
+natural,31-90 days,32,pearson_r,own4_planeorient,0.352,0.259,0.483
+natural,31-90 days,32,pearson_r,own4_temporal,0.0,0.0,0.274
+natural,31-90 days,32,pearson_r,own4_temporal_planeorient,0.463,0.383,0.531
+natural,31-90 days,32,pearson_r,own4_combined,0.066,0.0,0.273
+natural,31-90 days,32,pearson_r,own4_combined_planeorient,0.38,0.29,0.462
+natural,31-90 days,32,pearson_r,own4_oracle,0.657,0.558,0.696
+natural,31-90 days,32,pearson_r,own4_oracleplane_density,0.081,0.0,0.357
+natural,31-90 days,32,pearson_r,own6_global,0.008,0.0,0.158
+natural,31-90 days,32,pearson_r,own6_planeorient,0.306,0.261,0.384
+natural,31-90 days,32,pearson_r,own6_temporal,0.0,0.0,0.341
+natural,31-90 days,32,pearson_r,own6_temporal_planeorient,0.426,0.288,0.52
+natural,31-90 days,32,pearson_r,own6_combined,0.0,0.0,0.065
+natural,31-90 days,32,pearson_r,own6_combined_planeorient,0.363,0.283,0.435
+natural,31-90 days,32,pearson_r,own6_oracle,0.796,0.723,0.865
+natural,31-90 days,32,pearson_r,own6_oracleplane_density,0.114,0.0,0.6
+natural,31-90 days,32,R2_score,meanrecal,0.447,0.15,0.511
+natural,31-90 days,32,R2_score,own4_global,0.0,0.0,0.0
+natural,31-90 days,32,R2_score,own4_planeorient,0.0,0.0,0.038
+natural,31-90 days,32,R2_score,own4_temporal,0.0,0.0,0.0
+natural,31-90 days,32,R2_score,own4_temporal_planeorient,0.072,0.0,0.19
+natural,31-90 days,32,R2_score,own4_combined,0.0,0.0,0.0
+natural,31-90 days,32,R2_score,own4_combined_planeorient,0.0,0.0,0.049
+natural,31-90 days,32,R2_score,own4_oracle,0.368,0.205,0.453
+natural,31-90 days,32,R2_score,own4_oracleplane_density,0.0,0.0,0.0
+natural,31-90 days,32,R2_score,own6_global,0.0,0.0,0.0
+natural,31-90 days,32,R2_score,own6_planeorient,0.0,0.0,0.0
+natural,31-90 days,32,R2_score,own6_temporal,0.0,0.0,0.0
+natural,31-90 days,32,R2_score,own6_temporal_planeorient,0.0,0.0,0.0
+natural,31-90 days,32,R2_score,own6_combined,0.0,0.0,0.0
+natural,31-90 days,32,R2_score,own6_combined_planeorient,0.0,0.0,0.0
+natural,31-90 days,32,R2_score,own6_oracle,0.592,0.491,0.713
+natural,31-90 days,32,R2_score,own6_oracleplane_density,0.0,0.0,0.254
+natural,31-90 days,32,recovery,own4_global plane within 0.6 of oracle,0.0,,
+natural,31-90 days,32,planecos,own4_global median min principal cosine,0.398,,
+natural,31-90 days,32,recovery,own4_temporal plane within 0.6 of oracle,0.0,,
+natural,31-90 days,32,planecos,own4_temporal median min principal cosine,0.353,,
+natural,31-90 days,32,recovery,own4_combined plane within 0.6 of oracle,0.0,,
+natural,31-90 days,32,planecos,own4_combined median min principal cosine,0.398,,
+natural,31-90 days,32,orientation,"own4 orientation within 22.5 deg, no reflection",0.188,,
+natural,31-90 days,32,orientation,own4 orientation reflection rate,0.625,,
+natural,31-90 days,32,recovery,own6_global plane within 0.6 of oracle,0.0,,
+natural,31-90 days,32,planecos,own6_global median min principal cosine,0.146,,
+natural,31-90 days,32,recovery,own6_temporal plane within 0.6 of oracle,0.0,,
+natural,31-90 days,32,planecos,own6_temporal median min principal cosine,0.186,,
+natural,31-90 days,32,recovery,own6_combined plane within 0.6 of oracle,0.0,,
+natural,31-90 days,32,planecos,own6_combined median min principal cosine,0.19,,
+natural,31-90 days,32,orientation,"own6 orientation within 22.5 deg, no reflection",0.125,,
+natural,31-90 days,32,orientation,own6 orientation reflection rate,0.531,,
+natural,all pairs,59,pearson_r,meanrecal,0.775,0.684,0.86
+natural,all pairs,59,pearson_r,own4_global,0.0,0.0,0.305
+natural,all pairs,59,pearson_r,own4_planeorient,0.44,0.294,0.584
+natural,all pairs,59,pearson_r,own4_temporal,0.002,0.0,0.349
+natural,all pairs,59,pearson_r,own4_temporal_planeorient,0.495,0.39,0.604
+natural,all pairs,59,pearson_r,own4_combined,0.123,0.0,0.367
+natural,all pairs,59,pearson_r,own4_combined_planeorient,0.431,0.352,0.553
+natural,all pairs,59,pearson_r,own4_oracle,0.702,0.602,0.778
+natural,all pairs,59,pearson_r,own4_oracleplane_density,0.293,0.0,0.764
+natural,all pairs,59,pearson_r,own6_global,0.035,0.0,0.307
+natural,all pairs,59,pearson_r,own6_planeorient,0.393,0.276,0.561
+natural,all pairs,59,pearson_r,own6_temporal,0.0,0.0,0.302
+natural,all pairs,59,pearson_r,own6_temporal_planeorient,0.436,0.305,0.552
+natural,all pairs,59,pearson_r,own6_combined,0.0,0.0,0.298
+natural,all pairs,59,pearson_r,own6_combined_planeorient,0.407,0.294,0.488
+natural,all pairs,59,pearson_r,own6_oracle,0.841,0.761,0.869
+natural,all pairs,59,pearson_r,own6_oracleplane_density,0.202,0.0,0.824
+natural,all pairs,59,R2_score,meanrecal,0.537,0.381,0.737
+natural,all pairs,59,R2_score,own4_global,0.0,0.0,0.0
+natural,all pairs,59,R2_score,own4_planeorient,0.01,0.0,0.293
+natural,all pairs,59,R2_score,own4_temporal,0.0,0.0,0.0
+natural,all pairs,59,R2_score,own4_temporal_planeorient,0.168,0.023,0.343
+natural,all pairs,59,R2_score,own4_combined,0.0,0.0,0.0
+natural,all pairs,59,R2_score,own4_combined_planeorient,0.015,0.0,0.313
+natural,all pairs,59,R2_score,own4_oracle,0.458,0.265,0.605
+natural,all pairs,59,R2_score,own4_oracleplane_density,0.0,0.0,0.555
+natural,all pairs,59,R2_score,own6_global,0.0,0.0,0.0
+natural,all pairs,59,R2_score,own6_planeorient,0.0,0.0,0.122
+natural,all pairs,59,R2_score,own6_temporal,0.0,0.0,0.0
+natural,all pairs,59,R2_score,own6_temporal_planeorient,0.0,0.0,0.175
+natural,all pairs,59,R2_score,own6_combined,0.0,0.0,0.0
+natural,all pairs,59,R2_score,own6_combined_planeorient,0.0,0.0,0.079
+natural,all pairs,59,R2_score,own6_oracle,0.648,0.514,0.745
+natural,all pairs,59,R2_score,own6_oracleplane_density,0.0,0.0,0.632
+natural,all pairs,59,recovery,own4_global plane within 0.6 of oracle,0.0,,
+natural,all pairs,59,planecos,own4_global median min principal cosine,0.345,,
+natural,all pairs,59,recovery,own4_temporal plane within 0.6 of oracle,0.017,,
+natural,all pairs,59,planecos,own4_temporal median min principal cosine,0.569,,
+natural,all pairs,59,recovery,own4_combined plane within 0.6 of oracle,0.0,,
+natural,all pairs,59,planecos,own4_combined median min principal cosine,0.522,,
+natural,all pairs,59,orientation,"own4 orientation within 22.5 deg, no reflection",0.407,,
+natural,all pairs,59,orientation,own4 orientation reflection rate,0.441,,
+natural,all pairs,59,recovery,own6_global plane within 0.6 of oracle,0.0,,
+natural,all pairs,59,planecos,own6_global median min principal cosine,0.133,,
+natural,all pairs,59,recovery,own6_temporal plane within 0.6 of oracle,0.0,,
+natural,all pairs,59,planecos,own6_temporal median min principal cosine,0.261,,
+natural,all pairs,59,recovery,own6_combined plane within 0.6 of oracle,0.0,,
+natural,all pairs,59,planecos,own6_combined median min principal cosine,0.208,,
+natural,all pairs,59,orientation,"own6 orientation within 22.5 deg, no reflection",0.288,,
+natural,all pairs,59,orientation,own6 orientation reflection rate,0.475,,
+uniform8,1-30 days,12,pearson_r,meanrecal,0.845,0.617,0.887
+uniform8,1-30 days,12,pearson_r,own4_global,0.272,0.0,0.437
+uniform8,1-30 days,12,pearson_r,own4_planeorient,0.443,0.313,0.539
+uniform8,1-30 days,12,pearson_r,own4_temporal,0.186,0.0,0.483
+uniform8,1-30 days,12,pearson_r,own4_temporal_planeorient,0.526,0.355,0.675
+uniform8,1-30 days,12,pearson_r,own4_combined,0.0,0.0,0.504
+uniform8,1-30 days,12,pearson_r,own4_combined_planeorient,0.523,0.392,0.638
+uniform8,1-30 days,12,pearson_r,own4_oracle,0.763,0.634,0.798
+uniform8,1-30 days,12,pearson_r,own4_oracleplane_density,0.653,0.433,0.798
+uniform8,1-30 days,12,pearson_r,own6_global,0.098,0.0,0.26
+uniform8,1-30 days,12,pearson_r,own6_planeorient,0.325,0.265,0.412
+uniform8,1-30 days,12,pearson_r,own6_temporal,0.246,0.0,0.514
+uniform8,1-30 days,12,pearson_r,own6_temporal_planeorient,0.534,0.469,0.597
+uniform8,1-30 days,12,pearson_r,own6_combined,0.242,0.0,0.476
+uniform8,1-30 days,12,pearson_r,own6_combined_planeorient,0.488,0.38,0.574
+uniform8,1-30 days,12,pearson_r,own6_oracle,0.853,0.824,0.869
+uniform8,1-30 days,12,pearson_r,own6_oracleplane_density,0.414,0.0,0.802
+uniform8,1-30 days,12,R2_score,meanrecal,0.669,0.349,0.782
+uniform8,1-30 days,12,R2_score,own4_global,0.0,0.0,0.225
+uniform8,1-30 days,12,R2_score,own4_planeorient,0.086,0.0,0.304
+uniform8,1-30 days,12,R2_score,own4_temporal,0.0,0.0,0.003
+uniform8,1-30 days,12,R2_score,own4_temporal_planeorient,0.196,0.0,0.422
+uniform8,1-30 days,12,R2_score,own4_combined,0.0,0.0,0.072
+uniform8,1-30 days,12,R2_score,own4_combined_planeorient,0.199,0.0,0.409
+uniform8,1-30 days,12,R2_score,own4_oracle,0.547,0.317,0.636
+uniform8,1-30 days,12,R2_score,own4_oracleplane_density,0.417,0.0,0.636
+uniform8,1-30 days,12,R2_score,own6_global,0.0,0.0,0.0
+uniform8,1-30 days,12,R2_score,own6_planeorient,0.0,0.0,0.06
+uniform8,1-30 days,12,R2_score,own6_temporal,0.0,0.0,0.036
+uniform8,1-30 days,12,R2_score,own6_temporal_planeorient,0.153,0.0,0.253
+uniform8,1-30 days,12,R2_score,own6_combined,0.0,0.0,0.012
+uniform8,1-30 days,12,R2_score,own6_combined_planeorient,0.0,0.0,0.06
+uniform8,1-30 days,12,R2_score,own6_oracle,0.724,0.495,0.739
+uniform8,1-30 days,12,R2_score,own6_oracleplane_density,0.0,0.0,0.625
+uniform8,1-30 days,12,recovery,own4_global plane within 0.6 of oracle,0.0,,
+uniform8,1-30 days,12,planecos,own4_global median min principal cosine,0.156,,
+uniform8,1-30 days,12,recovery,own4_temporal plane within 0.6 of oracle,0.0,,
+uniform8,1-30 days,12,planecos,own4_temporal median min principal cosine,0.695,,
+uniform8,1-30 days,12,recovery,own4_combined plane within 0.6 of oracle,0.083,,
+uniform8,1-30 days,12,planecos,own4_combined median min principal cosine,0.612,,
+uniform8,1-30 days,12,orientation,"own4 orientation within 22.5 deg, no reflection",0.583,,
+uniform8,1-30 days,12,orientation,own4 orientation reflection rate,0.333,,
+uniform8,1-30 days,12,recovery,own6_global plane within 0.6 of oracle,0.0,,
+uniform8,1-30 days,12,planecos,own6_global median min principal cosine,0.123,,
+uniform8,1-30 days,12,recovery,own6_temporal plane within 0.6 of oracle,0.0,,
+uniform8,1-30 days,12,planecos,own6_temporal median min principal cosine,0.285,,
+uniform8,1-30 days,12,recovery,own6_combined plane within 0.6 of oracle,0.0,,
+uniform8,1-30 days,12,planecos,own6_combined median min principal cosine,0.268,,
+uniform8,1-30 days,12,orientation,"own6 orientation within 22.5 deg, no reflection",0.333,,
+uniform8,1-30 days,12,orientation,own6 orientation reflection rate,0.25,,
+uniform8,31-90 days,20,pearson_r,meanrecal,0.709,0.524,0.792
+uniform8,31-90 days,20,pearson_r,own4_global,0.0,0.0,0.24
+uniform8,31-90 days,20,pearson_r,own4_planeorient,0.47,0.335,0.559
+uniform8,31-90 days,20,pearson_r,own4_temporal,0.0,0.0,0.214
+uniform8,31-90 days,20,pearson_r,own4_temporal_planeorient,0.472,0.395,0.554
+uniform8,31-90 days,20,pearson_r,own4_combined,0.064,0.0,0.218
+uniform8,31-90 days,20,pearson_r,own4_combined_planeorient,0.484,0.366,0.605
+uniform8,31-90 days,20,pearson_r,own4_oracle,0.708,0.611,0.726
+uniform8,31-90 days,20,pearson_r,own4_oracleplane_density,0.203,0.032,0.438
+uniform8,31-90 days,20,pearson_r,own6_global,0.007,0.0,0.137
+uniform8,31-90 days,20,pearson_r,own6_planeorient,0.287,0.197,0.458
+uniform8,31-90 days,20,pearson_r,own6_temporal,0.038,0.0,0.268
+uniform8,31-90 days,20,pearson_r,own6_temporal_planeorient,0.523,0.46,0.583
+uniform8,31-90 days,20,pearson_r,own6_combined,0.069,0.0,0.249
+uniform8,31-90 days,20,pearson_r,own6_combined_planeorient,0.409,0.325,0.508
+uniform8,31-90 days,20,pearson_r,own6_oracle,0.879,0.792,0.921
+uniform8,31-90 days,20,pearson_r,own6_oracleplane_density,0.326,0.0,0.751
+uniform8,31-90 days,20,R2_score,meanrecal,0.475,0.195,0.581
+uniform8,31-90 days,20,R2_score,own4_global,0.0,0.0,0.0
+uniform8,31-90 days,20,R2_score,own4_planeorient,0.153,0.0,0.24
+uniform8,31-90 days,20,R2_score,own4_temporal,0.0,0.0,0.0
+uniform8,31-90 days,20,R2_score,own4_temporal_planeorient,0.039,0.0,0.255
+uniform8,31-90 days,20,R2_score,own4_combined,0.0,0.0,0.0
+uniform8,31-90 days,20,R2_score,own4_combined_planeorient,0.092,0.0,0.345
+uniform8,31-90 days,20,R2_score,own4_oracle,0.458,0.239,0.508
+uniform8,31-90 days,20,R2_score,own4_oracleplane_density,0.0,0.0,0.138
+uniform8,31-90 days,20,R2_score,own6_global,0.0,0.0,0.0
+uniform8,31-90 days,20,R2_score,own6_planeorient,0.0,0.0,0.04
+uniform8,31-90 days,20,R2_score,own6_temporal,0.0,0.0,0.0
+uniform8,31-90 days,20,R2_score,own6_temporal_planeorient,0.014,0.0,0.279
+uniform8,31-90 days,20,R2_score,own6_combined,0.0,0.0,0.0
+uniform8,31-90 days,20,R2_score,own6_combined_planeorient,0.0,0.0,0.003
+uniform8,31-90 days,20,R2_score,own6_oracle,0.722,0.563,0.828
+uniform8,31-90 days,20,R2_score,own6_oracleplane_density,0.0,0.0,0.516
+uniform8,31-90 days,20,recovery,own4_global plane within 0.6 of oracle,0.0,,
+uniform8,31-90 days,20,planecos,own4_global median min principal cosine,0.42,,
+uniform8,31-90 days,20,recovery,own4_temporal plane within 0.6 of oracle,0.05,,
+uniform8,31-90 days,20,planecos,own4_temporal median min principal cosine,0.482,,
+uniform8,31-90 days,20,recovery,own4_combined plane within 0.6 of oracle,0.05,,
+uniform8,31-90 days,20,planecos,own4_combined median min principal cosine,0.606,,
+uniform8,31-90 days,20,orientation,"own4 orientation within 22.5 deg, no reflection",0.2,,
+uniform8,31-90 days,20,orientation,own4 orientation reflection rate,0.55,,
+uniform8,31-90 days,20,recovery,own6_global plane within 0.6 of oracle,0.0,,
+uniform8,31-90 days,20,planecos,own6_global median min principal cosine,0.206,,
+uniform8,31-90 days,20,recovery,own6_temporal plane within 0.6 of oracle,0.0,,
+uniform8,31-90 days,20,planecos,own6_temporal median min principal cosine,0.344,,
+uniform8,31-90 days,20,recovery,own6_combined plane within 0.6 of oracle,0.0,,
+uniform8,31-90 days,20,planecos,own6_combined median min principal cosine,0.166,,
+uniform8,31-90 days,20,orientation,"own6 orientation within 22.5 deg, no reflection",0.2,,
+uniform8,31-90 days,20,orientation,own6 orientation reflection rate,0.35,,
+uniform8,all pairs,32,pearson_r,meanrecal,0.752,0.524,0.831
+uniform8,all pairs,32,pearson_r,own4_global,0.003,0.0,0.355
+uniform8,all pairs,32,pearson_r,own4_planeorient,0.454,0.321,0.548
+uniform8,all pairs,32,pearson_r,own4_temporal,0.0,0.0,0.28
+uniform8,all pairs,32,pearson_r,own4_temporal_planeorient,0.476,0.373,0.581
+uniform8,all pairs,32,pearson_r,own4_combined,0.018,0.0,0.307
+uniform8,all pairs,32,pearson_r,own4_combined_planeorient,0.487,0.374,0.632
+uniform8,all pairs,32,pearson_r,own4_oracle,0.715,0.611,0.78
+uniform8,all pairs,32,pearson_r,own4_oracleplane_density,0.4,0.08,0.624
+uniform8,all pairs,32,pearson_r,own6_global,0.007,0.0,0.22
+uniform8,all pairs,32,pearson_r,own6_planeorient,0.31,0.226,0.457
+uniform8,all pairs,32,pearson_r,own6_temporal,0.091,0.0,0.396
+uniform8,all pairs,32,pearson_r,own6_temporal_planeorient,0.523,0.46,0.591
+uniform8,all pairs,32,pearson_r,own6_combined,0.087,0.0,0.402
+uniform8,all pairs,32,pearson_r,own6_combined_planeorient,0.417,0.325,0.537
+uniform8,all pairs,32,pearson_r,own6_oracle,0.86,0.795,0.904
+uniform8,all pairs,32,pearson_r,own6_oracleplane_density,0.359,0.0,0.795
+uniform8,all pairs,32,R2_score,meanrecal,0.501,0.195,0.706
+uniform8,all pairs,32,R2_score,own4_global,0.0,0.0,0.025
+uniform8,all pairs,32,R2_score,own4_planeorient,0.14,0.0,0.252
+uniform8,all pairs,32,R2_score,own4_temporal,0.0,0.0,0.0
+uniform8,all pairs,32,R2_score,own4_temporal_planeorient,0.042,0.0,0.329
+uniform8,all pairs,32,R2_score,own4_combined,0.0,0.0,0.0
+uniform8,all pairs,32,R2_score,own4_combined_planeorient,0.11,0.0,0.385
+uniform8,all pairs,32,R2_score,own4_oracle,0.477,0.239,0.599
+uniform8,all pairs,32,R2_score,own4_oracleplane_density,0.0,0.0,0.362
+uniform8,all pairs,32,R2_score,own6_global,0.0,0.0,0.0
+uniform8,all pairs,32,R2_score,own6_planeorient,0.0,0.0,0.049
+uniform8,all pairs,32,R2_score,own6_temporal,0.0,0.0,0.0
+uniform8,all pairs,32,R2_score,own6_temporal_planeorient,0.045,0.0,0.276
+uniform8,all pairs,32,R2_score,own6_combined,0.0,0.0,0.0
+uniform8,all pairs,32,R2_score,own6_combined_planeorient,0.0,0.0,0.021
+uniform8,all pairs,32,R2_score,own6_oracle,0.724,0.563,0.801
+uniform8,all pairs,32,R2_score,own6_oracleplane_density,0.0,0.0,0.612
+uniform8,all pairs,32,recovery,own4_global plane within 0.6 of oracle,0.0,,
+uniform8,all pairs,32,planecos,own4_global median min principal cosine,0.331,,
+uniform8,all pairs,32,recovery,own4_temporal plane within 0.6 of oracle,0.031,,
+uniform8,all pairs,32,planecos,own4_temporal median min principal cosine,0.616,,
+uniform8,all pairs,32,recovery,own4_combined plane within 0.6 of oracle,0.062,,
+uniform8,all pairs,32,planecos,own4_combined median min principal cosine,0.606,,
+uniform8,all pairs,32,orientation,"own4 orientation within 22.5 deg, no reflection",0.344,,
+uniform8,all pairs,32,orientation,own4 orientation reflection rate,0.469,,
+uniform8,all pairs,32,recovery,own6_global plane within 0.6 of oracle,0.0,,
+uniform8,all pairs,32,planecos,own6_global median min principal cosine,0.148,,
+uniform8,all pairs,32,recovery,own6_temporal plane within 0.6 of oracle,0.0,,
+uniform8,all pairs,32,planecos,own6_temporal median min principal cosine,0.318,,
+uniform8,all pairs,32,recovery,own6_combined plane within 0.6 of oracle,0.0,,
+uniform8,all pairs,32,planecos,own6_combined median min principal cosine,0.208,,
+uniform8,all pairs,32,orientation,"own6 orientation within 22.5 deg, no reflection",0.25,,
+uniform8,all pairs,32,orientation,own6 orientation reflection rate,0.312,,
+irregular5,1-30 days,12,pearson_r,meanrecal,0.883,0.707,0.917
+irregular5,1-30 days,12,pearson_r,own4_global,0.289,0.149,0.374
+irregular5,1-30 days,12,pearson_r,own4_planeorient,0.505,0.337,0.546
+irregular5,1-30 days,12,pearson_r,own4_temporal,0.225,0.0,0.459
+irregular5,1-30 days,12,pearson_r,own4_temporal_planeorient,0.528,0.454,0.613
+irregular5,1-30 days,12,pearson_r,own4_combined,0.086,0.0,0.351
+irregular5,1-30 days,12,pearson_r,own4_combined_planeorient,0.508,0.363,0.567
+irregular5,1-30 days,12,pearson_r,own4_oracle,0.737,0.647,0.787
+irregular5,1-30 days,12,pearson_r,own4_oracleplane_density,0.609,0.504,0.773
+irregular5,1-30 days,12,pearson_r,own6_global,0.103,0.049,0.178
+irregular5,1-30 days,12,pearson_r,own6_planeorient,0.342,0.185,0.427
+irregular5,1-30 days,12,pearson_r,own6_temporal,0.043,0.0,0.264
+irregular5,1-30 days,12,pearson_r,own6_temporal_planeorient,0.445,0.386,0.595
+irregular5,1-30 days,12,pearson_r,own6_combined,0.024,0.0,0.363
+irregular5,1-30 days,12,pearson_r,own6_combined_planeorient,0.472,0.383,0.595
+irregular5,1-30 days,12,pearson_r,own6_oracle,0.831,0.79,0.876
+irregular5,1-30 days,12,pearson_r,own6_oracleplane_density,0.755,0.473,0.812
+irregular5,1-30 days,12,R2_score,meanrecal,0.681,0.389,0.835
+irregular5,1-30 days,12,R2_score,own4_global,0.0,0.0,0.0
+irregular5,1-30 days,12,R2_score,own4_planeorient,0.072,0.0,0.308
+irregular5,1-30 days,12,R2_score,own4_temporal,0.0,0.0,0.013
+irregular5,1-30 days,12,R2_score,own4_temporal_planeorient,0.136,0.0,0.273
+irregular5,1-30 days,12,R2_score,own4_combined,0.0,0.0,0.0
+irregular5,1-30 days,12,R2_score,own4_combined_planeorient,0.13,0.0,0.248
+irregular5,1-30 days,12,R2_score,own4_oracle,0.523,0.328,0.642
+irregular5,1-30 days,12,R2_score,own4_oracleplane_density,0.181,0.0,0.606
+irregular5,1-30 days,12,R2_score,own6_global,0.0,0.0,0.0
+irregular5,1-30 days,12,R2_score,own6_planeorient,0.0,0.0,0.008
+irregular5,1-30 days,12,R2_score,own6_temporal,0.0,0.0,0.0
+irregular5,1-30 days,12,R2_score,own6_temporal_planeorient,0.0,0.0,0.084
+irregular5,1-30 days,12,R2_score,own6_combined,0.0,0.0,0.0
+irregular5,1-30 days,12,R2_score,own6_combined_planeorient,0.0,0.0,0.158
+irregular5,1-30 days,12,R2_score,own6_oracle,0.726,0.471,0.751
+irregular5,1-30 days,12,R2_score,own6_oracleplane_density,0.526,0.0,0.648
+irregular5,1-30 days,12,recovery,own4_global plane within 0.6 of oracle,0.0,,
+irregular5,1-30 days,12,planecos,own4_global median min principal cosine,0.326,,
+irregular5,1-30 days,12,recovery,own4_temporal plane within 0.6 of oracle,0.0,,
+irregular5,1-30 days,12,planecos,own4_temporal median min principal cosine,0.322,,
+irregular5,1-30 days,12,recovery,own4_combined plane within 0.6 of oracle,0.0,,
+irregular5,1-30 days,12,planecos,own4_combined median min principal cosine,0.393,,
+irregular5,1-30 days,12,orientation,"own4 orientation within 22.5 deg, no reflection",0.5,,
+irregular5,1-30 days,12,orientation,own4 orientation reflection rate,0.25,,
+irregular5,1-30 days,12,recovery,own6_global plane within 0.6 of oracle,0.0,,
+irregular5,1-30 days,12,planecos,own6_global median min principal cosine,0.13,,
+irregular5,1-30 days,12,recovery,own6_temporal plane within 0.6 of oracle,0.0,,
+irregular5,1-30 days,12,planecos,own6_temporal median min principal cosine,0.249,,
+irregular5,1-30 days,12,recovery,own6_combined plane within 0.6 of oracle,0.0,,
+irregular5,1-30 days,12,planecos,own6_combined median min principal cosine,0.264,,
+irregular5,1-30 days,12,orientation,"own6 orientation within 22.5 deg, no reflection",0.5,,
+irregular5,1-30 days,12,orientation,own6 orientation reflection rate,0.333,,
+irregular5,31-90 days,20,pearson_r,meanrecal,0.63,0.529,0.801
+irregular5,31-90 days,20,pearson_r,own4_global,0.212,0.018,0.393
+irregular5,31-90 days,20,pearson_r,own4_planeorient,0.461,0.284,0.531
+irregular5,31-90 days,20,pearson_r,own4_temporal,0.371,0.19,0.509
+irregular5,31-90 days,20,pearson_r,own4_temporal_planeorient,0.504,0.353,0.564
+irregular5,31-90 days,20,pearson_r,own4_combined,0.045,0.0,0.245
+irregular5,31-90 days,20,pearson_r,own4_combined_planeorient,0.385,0.257,0.463
+irregular5,31-90 days,20,pearson_r,own4_oracle,0.676,0.611,0.766
+irregular5,31-90 days,20,pearson_r,own4_oracleplane_density,0.448,0.167,0.624
+irregular5,31-90 days,20,pearson_r,own6_global,0.144,0.0,0.277
+irregular5,31-90 days,20,pearson_r,own6_planeorient,0.323,0.255,0.408
+irregular5,31-90 days,20,pearson_r,own6_temporal,0.282,0.037,0.384
+irregular5,31-90 days,20,pearson_r,own6_temporal_planeorient,0.516,0.385,0.599
+irregular5,31-90 days,20,pearson_r,own6_combined,0.178,0.038,0.343
+irregular5,31-90 days,20,pearson_r,own6_combined_planeorient,0.49,0.333,0.546
+irregular5,31-90 days,20,pearson_r,own6_oracle,0.859,0.802,0.876
+irregular5,31-90 days,20,pearson_r,own6_oracleplane_density,0.716,0.348,0.848
+irregular5,31-90 days,20,R2_score,meanrecal,0.322,0.0,0.588
+irregular5,31-90 days,20,R2_score,own4_global,0.0,0.0,0.034
+irregular5,31-90 days,20,R2_score,own4_planeorient,0.0,0.0,0.183
+irregular5,31-90 days,20,R2_score,own4_temporal,0.0,0.0,0.002
+irregular5,31-90 days,20,R2_score,own4_temporal_planeorient,0.062,0.0,0.165
+irregular5,31-90 days,20,R2_score,own4_combined,0.0,0.0,0.0
+irregular5,31-90 days,20,R2_score,own4_combined_planeorient,0.0,0.0,0.028
+irregular5,31-90 days,20,R2_score,own4_oracle,0.389,0.134,0.514
+irregular5,31-90 days,20,R2_score,own4_oracleplane_density,0.016,0.0,0.381
+irregular5,31-90 days,20,R2_score,own6_global,0.0,0.0,0.0
+irregular5,31-90 days,20,R2_score,own6_planeorient,0.0,0.0,0.0
+irregular5,31-90 days,20,R2_score,own6_temporal,0.0,0.0,0.0
+irregular5,31-90 days,20,R2_score,own6_temporal_planeorient,0.0,0.0,0.11
+irregular5,31-90 days,20,R2_score,own6_combined,0.0,0.0,0.01
+irregular5,31-90 days,20,R2_score,own6_combined_planeorient,0.0,0.0,0.169
+irregular5,31-90 days,20,R2_score,own6_oracle,0.688,0.498,0.787
+irregular5,31-90 days,20,R2_score,own6_oracleplane_density,0.488,0.0,0.687
+irregular5,31-90 days,20,recovery,own4_global plane within 0.6 of oracle,0.0,,
+irregular5,31-90 days,20,planecos,own4_global median min principal cosine,0.402,,
+irregular5,31-90 days,20,recovery,own4_temporal plane within 0.6 of oracle,0.05,,
+irregular5,31-90 days,20,planecos,own4_temporal median min principal cosine,0.18,,
+irregular5,31-90 days,20,recovery,own4_combined plane within 0.6 of oracle,0.0,,
+irregular5,31-90 days,20,planecos,own4_combined median min principal cosine,0.2,,
+irregular5,31-90 days,20,orientation,"own4 orientation within 22.5 deg, no reflection",0.35,,
+irregular5,31-90 days,20,orientation,own4 orientation reflection rate,0.5,,
+irregular5,31-90 days,20,recovery,own6_global plane within 0.6 of oracle,0.0,,
+irregular5,31-90 days,20,planecos,own6_global median min principal cosine,0.232,,
+irregular5,31-90 days,20,recovery,own6_temporal plane within 0.6 of oracle,0.0,,
+irregular5,31-90 days,20,planecos,own6_temporal median min principal cosine,0.137,,
+irregular5,31-90 days,20,recovery,own6_combined plane within 0.6 of oracle,0.0,,
+irregular5,31-90 days,20,planecos,own6_combined median min principal cosine,0.169,,
+irregular5,31-90 days,20,orientation,"own6 orientation within 22.5 deg, no reflection",0.5,,
+irregular5,31-90 days,20,orientation,own6 orientation reflection rate,0.15,,
+irregular5,all pairs,32,pearson_r,meanrecal,0.713,0.529,0.843
+irregular5,all pairs,32,pearson_r,own4_global,0.235,0.047,0.383
+irregular5,all pairs,32,pearson_r,own4_planeorient,0.476,0.284,0.531
+irregular5,all pairs,32,pearson_r,own4_temporal,0.309,0.0,0.473
+irregular5,all pairs,32,pearson_r,own4_temporal_planeorient,0.504,0.393,0.588
+irregular5,all pairs,32,pearson_r,own4_combined,0.076,0.0,0.301
+irregular5,all pairs,32,pearson_r,own4_combined_planeorient,0.41,0.292,0.55
+irregular5,all pairs,32,pearson_r,own4_oracle,0.71,0.611,0.77
+irregular5,all pairs,32,pearson_r,own4_oracleplane_density,0.534,0.24,0.663
+irregular5,all pairs,32,pearson_r,own6_global,0.129,0.0,0.235
+irregular5,all pairs,32,pearson_r,own6_planeorient,0.324,0.235,0.415
+irregular5,all pairs,32,pearson_r,own6_temporal,0.166,0.0,0.343
+irregular5,all pairs,32,pearson_r,own6_temporal_planeorient,0.479,0.386,0.598
+irregular5,all pairs,32,pearson_r,own6_combined,0.109,0.0,0.363
+irregular5,all pairs,32,pearson_r,own6_combined_planeorient,0.488,0.342,0.588
+irregular5,all pairs,32,pearson_r,own6_oracle,0.845,0.8,0.876
+irregular5,all pairs,32,pearson_r,own6_oracleplane_density,0.746,0.348,0.848
+irregular5,all pairs,32,R2_score,meanrecal,0.432,0.0,0.69
+irregular5,all pairs,32,R2_score,own4_global,0.0,0.0,0.0
+irregular5,all pairs,32,R2_score,own4_planeorient,0.013,0.0,0.227
+irregular5,all pairs,32,R2_score,own4_temporal,0.0,0.0,0.002
+irregular5,all pairs,32,R2_score,own4_temporal_planeorient,0.08,0.0,0.259
+irregular5,all pairs,32,R2_score,own4_combined,0.0,0.0,0.0
+irregular5,all pairs,32,R2_score,own4_combined_planeorient,0.0,0.0,0.178
+irregular5,all pairs,32,R2_score,own4_oracle,0.464,0.134,0.566
+irregular5,all pairs,32,R2_score,own4_oracleplane_density,0.11,0.0,0.41
+irregular5,all pairs,32,R2_score,own6_global,0.0,0.0,0.0
+irregular5,all pairs,32,R2_score,own6_planeorient,0.0,0.0,0.0
+irregular5,all pairs,32,R2_score,own6_temporal,0.0,0.0,0.0
+irregular5,all pairs,32,R2_score,own6_temporal_planeorient,0.0,0.0,0.11
+irregular5,all pairs,32,R2_score,own6_combined,0.0,0.0,0.0
+irregular5,all pairs,32,R2_score,own6_combined_planeorient,0.0,0.0,0.169
+irregular5,all pairs,32,R2_score,own6_oracle,0.698,0.498,0.774
+irregular5,all pairs,32,R2_score,own6_oracleplane_density,0.526,0.0,0.687
+irregular5,all pairs,32,recovery,own4_global plane within 0.6 of oracle,0.0,,
+irregular5,all pairs,32,planecos,own4_global median min principal cosine,0.346,,
+irregular5,all pairs,32,recovery,own4_temporal plane within 0.6 of oracle,0.031,,
+irregular5,all pairs,32,planecos,own4_temporal median min principal cosine,0.24,,
+irregular5,all pairs,32,recovery,own4_combined plane within 0.6 of oracle,0.0,,
+irregular5,all pairs,32,planecos,own4_combined median min principal cosine,0.231,,
+irregular5,all pairs,32,orientation,"own4 orientation within 22.5 deg, no reflection",0.406,,
+irregular5,all pairs,32,orientation,own4 orientation reflection rate,0.406,,
+irregular5,all pairs,32,recovery,own6_global plane within 0.6 of oracle,0.0,,
+irregular5,all pairs,32,planecos,own6_global median min principal cosine,0.171,,
+irregular5,all pairs,32,recovery,own6_temporal plane within 0.6 of oracle,0.0,,
+irregular5,all pairs,32,planecos,own6_temporal median min principal cosine,0.172,,
+irregular5,all pairs,32,recovery,own6_combined plane within 0.6 of oracle,0.0,,
+irregular5,all pairs,32,planecos,own6_combined median min principal cosine,0.204,,
+irregular5,all pairs,32,orientation,"own6 orientation within 22.5 deg, no reflection",0.5,,
+irregular5,all pairs,32,orientation,own6 orientation reflection rate,0.219,,

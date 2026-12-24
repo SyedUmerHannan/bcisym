@@ -1,0 +1,8 @@
+design,success,ci_lo,ci_hi,n_sessions,r2_latent_median
+"pooled out+return phases, natural",0.188,0.091,0.291,19,0.556
+"outward phase only, natural",0.162,0.097,0.25,19,0.556
+"outward only, uniform",0.053,0.026,0.08,19,0.556
+"outward only, skew eps=0.4",0.221,0.147,0.293,19,0.556
+"outward only, skew eps=0.8",0.724,0.617,0.808,19,0.556
+"outward only, optimized skew (0.15 bits)",0.601,0.497,0.694,19,0.556
+"outward only, irregular subset [0, 1, 2, 5, 7]",0.817,0.693,0.907,19,0.556

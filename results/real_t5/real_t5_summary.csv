@@ -1,0 +1,8 @@
+design,entropy_bits,success,ci_lo,ci_hi,ambiguity_index,n_session_pairs,median_abs_angle_err_deg,within15,within30
+"pooled out+return phases, natural",2.982,0.018,0.003,0.042,0.0067,19,84.5,0.024,0.063
+"outward phase only, natural",2.982,0.025,0.016,0.037,0.0086,19,83.4,0.033,0.086
+"outward only, uniform",3.0,0.016,0.007,0.026,0.0071,19,100.7,0.032,0.076
+"outward only, skew eps=0.4",2.957,0.038,0.017,0.061,0.0085,19,91.4,0.051,0.091
+"outward only, skew eps=0.8",2.783,0.076,0.039,0.117,0.0095,19,66.5,0.088,0.153
+"outward only, optimized skew (0.15 bits)",2.85,0.08,0.043,0.124,0.0101,19,59.2,0.103,0.191
+"outward only, irregular subset [0, 1, 2, 3, 6]",2.322,0.171,0.08,0.267,0.0162,19,22.1,0.196,0.375

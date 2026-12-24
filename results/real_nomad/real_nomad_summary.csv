@@ -1,0 +1,5 @@
+design,entropy_bits,success,ci_lo,ci_hi,median_angle_err_deg,ambiguity_index,r2_unaligned,r2_labelfree_orth,r2_labelfree_affine,r2_oracle
+natural (all targets; empirical frequencies),1.998,0.033,0.0,0.084,153.5,0.0098,-0.524,-2.583,-2.116,0.2
+uniform over all targets,2.0,0.0,0.0,0.0,127.0,0.0116,-0.541,-2.562,-2.138,0.2
+frequency skew eps=0.4,1.942,0.033,0.0,0.083,160.2,0.0117,-0.435,-2.539,-2.165,0.2
+frequency skew eps=0.8,1.711,0.033,0.0,0.083,145.1,0.0138,-0.332,-2.38,-1.919,0.2

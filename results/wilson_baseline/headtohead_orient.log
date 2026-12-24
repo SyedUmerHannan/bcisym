@@ -1,0 +1,63 @@
+453 pairs (historical folder present: True)
+  pair 1/453 2016.09.26 -> 2016.09.28  own4_oracleplane_density r -0.19  own4_oracle r 0.45  own6_oracleplane_density r -0.05  (5s)
+  pair 26/453 2016.09.28 -> 2016.10.19  own4_oracleplane_density r 0.16  own4_oracle r 0.67  own6_oracleplane_density r -0.06  (111s)
+  pair 51/453 2016.10.03 -> 2016.12.21  own4_oracleplane_density r 0.26  own4_oracle r 0.55  own6_oracleplane_density r 0.00  (205s)
+  pair 76/453 2016.10.07 -> 2016.12.08  own4_oracleplane_density r 0.02  own4_oracle r 0.72  own6_oracleplane_density r 0.02  (311s)
+  pair 101/453 2016.10.12 -> 2016.10.31  own4_oracleplane_density r 0.04  own4_oracle r 0.66  own6_oracleplane_density r 0.04  (460s)
+  pair 126/453 2016.10.17 -> 2016.12.08  own4_oracleplane_density r -0.11  own4_oracle r 0.71  own6_oracleplane_density r -0.08  (559s)
+  pair 151/453 2016.10.26 -> 2016.10.31  own4_oracleplane_density r 0.65  own4_oracle r 0.66  own6_oracleplane_density r 0.65  (623s)
+  pair 176/453 2016.12.08 -> 2016.12.16  own4_oracleplane_density r 0.69  own4_oracle r 0.69  own6_oracleplane_density r 0.71  (688s)
+  pair 201/453 2016.12.21 -> 2017.01.04  own4_oracleplane_density r -0.03  own4_oracle r 0.59  own6_oracleplane_density r -0.04  (744s)
+  pair 226/453 2017.05.24 -> 2017.07.31  own4_oracleplane_density r 0.05  own4_oracle r 0.55  own6_oracleplane_density r -0.31  (823s)
+  pair 251/453 2018.07.25 -> 2018.08.22  own4_oracleplane_density r 0.27  own4_oracle r 0.49  own6_oracleplane_density r 0.12  (917s)
+  pair 276/453 2019.06.19 -> 2019.07.01  own4_oracleplane_density r 0.09  own4_oracle r 0.41  own6_oracleplane_density r -0.02  (1066s)
+  pair 301/453 2021.04.28 -> 2021.05.05  own4_oracleplane_density r 0.18  own4_oracle r 0.52  own6_oracleplane_density r 0.28  (1132s)
+  pair 326/453 2021.05.05 -> 2021.06.28  own4_oracleplane_density r -0.04  own4_oracle r 0.55  own6_oracleplane_density r -0.09  (1188s)
+  pair 351/453 2021.05.19 -> 2021.06.02  own4_oracleplane_density r 0.54  own4_oracle r 0.55  own6_oracleplane_density r 0.58  (1241s)
+  pair 376/453 2021.05.26 -> 2021.06.02  own4_oracleplane_density r -0.39  own4_oracle r 0.57  own6_oracleplane_density r 0.55  (1292s)
+  pair 401/453 2021.06.04 -> 2021.06.28  own4_oracleplane_density r 0.10  own4_oracle r 0.57  own6_oracleplane_density r 0.06  (1353s)
+  pair 426/453 2021.06.28 -> 2021.06.30  own4_oracleplane_density r -0.50  own4_oracle r 0.50  own6_oracleplane_density r -0.05  (1418s)
+  pair 451/453 2021.07.14 -> 2021.07.19  own4_oracleplane_density r 0.44  own4_oracle r 0.45  own6_oracleplane_density r 0.08  (1479s)
+
+Fraction of supervised recalibration (pearson_r, median):
+group                     2021 project  31-90 days  <= 30 days
+method                                                        
+norecal                           0.61        0.47        0.70
+meanrecal                         0.64        0.50        0.71
+own4_oracle                       0.88        0.92        0.93
+own4_oracleplane_density          0.00        0.03        0.04
+own6_oracle                       0.96        0.96        0.96
+own6_oracleplane_density          0.03        0.00        0.05
+HMM                               0.80        0.73        0.86
+Stabilizer                        0.83        0.66        0.89
+HMM-Stabilizer                    0.90        0.77        0.95
+ADAN                              0.79        0.75        0.84
+
+Fraction of supervised recalibration (R2_score, median):
+group                     2021 project  31-90 days  <= 30 days
+method                                                        
+norecal                           0.00        0.00        0.28
+meanrecal                         0.22        0.11        0.47
+own4_oracle                       0.79        0.82        0.84
+own4_oracleplane_density          0.00        0.00        0.00
+own6_oracle                       0.93        0.91        0.90
+own6_oracleplane_density          0.00        0.00        0.00
+HMM                               0.55        0.46        0.70
+Stabilizer                        0.60        0.25        0.76
+HMM-Stabilizer                    0.80        0.56        0.88
+ADAN                              0.60        0.48        0.69
+
+Intent-plane recovery, principal cosine and orientation:
+        group                                          method  median_fraction_of_supervised
+  <= 30 days own4 orientation within 22.5 deg, no reflection                          0.162
+  <= 30 days                own4 orientation reflection rate                          0.476
+  <= 30 days own6 orientation within 22.5 deg, no reflection                          0.214
+  <= 30 days                own6 orientation reflection rate                          0.505
+  31-90 days own4 orientation within 22.5 deg, no reflection                          0.099
+  31-90 days                own4 orientation reflection rate                          0.508
+  31-90 days own6 orientation within 22.5 deg, no reflection                          0.120
+  31-90 days                own6 orientation reflection rate                          0.500
+2021 project own4 orientation within 22.5 deg, no reflection                          0.088
+2021 project                own4 orientation reflection rate                          0.480
+2021 project own6 orientation within 22.5 deg, no reflection                          0.140
+2021 project                own6 orientation reflection rate                          0.509

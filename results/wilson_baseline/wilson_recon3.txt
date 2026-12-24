@@ -1,0 +1,455 @@
+
+=================== all code cells of notebooks/make_T5_optimization_dataset.ipynb ===================
+[cell 0]
+%load_ext autoreload
+%autoreload 2
+
+import numpy as np
+from scipy.io import loadmat
+import matplotlib.pyplot as plt
+from copy import deepcopy
+import glob, sys
+import os
+
+[sys.path.append(f) for f in glob.glob('../utils/*')]
+from preprocess import DataStruct, DATA_DIR, FIG_DIR
+from plotting_utils import figSize
+from lineplots import plotsd
+from hmm_utils import *
+from hmm import *
+from session_utils import *
+from recalibration_utils import *
+
+from sklearn.linear_model import LinearRegression
+from sklearn.pipeline import Pipeline
+from sklearn.preprocessing import StandardScaler
+from sklearn.model_selection import cross_val_score
+from sklearn.decomposition import FactorAnalysis, PCA
+
+
+
+min_nblocks = 2            # min number of blocks for a session to be include
+train_len   = 4            # training data length (NOT IMPLEMENTED YET)
+max_ndays   = np.inf       # accept all pairs of sessions regardless of time between
+min_r       = -1 * np.inf  # subselect days where mean recalibration alone works okayish
+sigma       = 2            # causal gaussian smoothing for TXs
+task        = None         # subselect any tasks
+train_size  = 0.5          # fraction of blocks for training data
+participant = 'T5'
+
+
+save_path   = f'{DATA_DIR}/T5/session_pairs2/'
+FILE_DIR    = f"{DATA_DIR}/{participant}"
+fig_path    = FIG_DIR
+
+filelist    = glob.glob(FILE_DIR + 'historical/*')
+filelist.extend(glob.glob(FILE_DIR + 'new/*'))
+
+block_constraints = getBlockConstraints(FILE_DIR)
+files             = get_Sessions(filelist, min_nblocks,  block_constraints = block_constraints)
+pairs             = get_SessionPairs(files, max_ndays = max_ndays)
+n_pairs           = len(pairs)
+[cell 1]
+def getScreenBounds(struct):
+    targpos_data  = struct.targetPos_continuous
+    X_min, X_max  = targpos_data[:, 0].min() - 20, targpos_data[:, 0].max() + 20
+    Y_min, Y_max  = targpos_data[:, 1].min() - 20, targpos_data[:, 1].max() + 20
+    
+    return X_min, X_max, Y_min, Y_max
+[cell 2]
+
+[cell 3]
+from hmm import *
+from hmm_utils import get_DiscreteTargetGrid
+import scipy, sklearn
+import itertools
+
+pearsons = list()
+R2s      = list()
+
+fields   = ['TX', 'cursorPos', 'targetPos']
+
+for i, (A_file, B_file) in enumerate(pairs):
+    
+    A_date = A_file.split('/t5.')[1].split('.mat')[0]
+    B_date = B_file.split('/t5.')[1].split('.mat')[0]
+    
+    save_fname = os.path.join(save_path,  f'{A_date}_to_{B_date}.npy')
+    
+    if not os.path.isfile(save_fname): 
+        dayA = DataStruct(A_file, alignScreens = True, causal_filter = sigma)
+        dayB = DataStruct(B_file, alignScreens = True, causal_filter = sigma)
+
+        dayA_blocks = block_constraints[A_file]
+        dayB_blocks = block_constraints[B_file]
+
+        # obtain features and cursorError targets:
+        Adata  = getTrainTest(dayA, fields = fields, train_size = train_size, blocks = dayA_blocks, 
+                                                             task = task, returnFlattened = True)    
+        Atrain_x, Atest_x  = get_BlockwiseMeanSubtracted(Adata['train_TX'], Adata['test_TX'], concatenate = True)
+        Atrain_y     = np.concatenate(Adata['train_targetPos']) - np.concatenate(Adata['train_cursorPos'])
+        Atest_y      = np.concatenate(Adata['test_targetPos']) - np.concatenate(Adata['test_cursorPos'])
+
+        Bdata  = getTrainTest(dayB, fields = fields, train_size = train_size, blocks = dayB_blocks, task = task, 
+                                                                             returnFlattened = True)    
+        Btrain_x, Btest_x  = get_BlockwiseMeanSubtracted(Bdata['train_TX'], Bdata['test_TX'], concatenate = True)
+        Btest_x_stalemean  = np.concatenate(Bdata['test_TX']) - np.concatenate(Adata['train_TX']).mean(axis = 0)
+        Btrain_y     = np.concatenate(Bdata['train_targetPos']) - np.concatenate(Bdata['train_cursorPos'])
+        Btest_y      = np.concatenate(Bdata['test_targetPos']) - np.concatenate(Bdata['test_cursorPos'])
+        B_cursorPos  = np.concatenate(Bdata['train_cursorPos'])
+
+        A_decoder = LinearRegression(fit_intercept = False).fit(Atrain_x, Atrain_y)
+        B_decoder = LinearRegression(fit_intercept = False).fit(Btrain_x, Btrain_y)
+
+        # no recalibration
+        Bpred_y_norecal   = A_decoder.predict(Btest_x_stalemean)
+        norecal_R2_score  = sklearn.metrics.r2_score(Btest_y, Bpred_y_norecal)
+        norecal_pearson_r = scipy.stats.pearsonr(Btest_y.flatten(), Bpred_y_norecal.flatten())[0]
+
+        # mean recalibration
+        Bpred_y_meanrecal   = A_decoder.predict(Btest_x)
+        meanrecal_R2_score  = sklearn.metrics.r2_score(Btest_y, Bpred_y_meanrecal)
+        meanrecal_pearson_r = scipy.stats.pearsonr(Btest_y.flatten(), Bpred_y_meanrecal.flatten())[0]
+
+        # supervised recalibration
+        Bpred_y_suprecal   = B_decoder.predict(Btest_x)
+        suprecal_R2_score  = sklearn.metrics.r2_score(Btest_y, Bpred_y_suprecal)
+        suprecal_pearson_r = scipy.stats.pearsonr(Btest_y.flatten(), Bpred_y_suprecal.flatten())[0]
+
+        if meanrecal_pearson_r >= min_r:
+            # add smoothing and session-specific information
+            pair_data = dict()
+            pair_data['A_file']     = A_file
+            pair_data['B_file']     = B_file
+            pair_data['days_apart'] = daysBetween(dayA.date, dayB.date)
+            pair_data['task']       = task
+            pair_data['train_size'] = train_size
+            pair_data['smoothing']  = sigma
+
+            pair_data['A_decoder']  = A_decoder
+            pair_data['B_decoder']  = B_decoder
+
+            # no recal
+            pair_data['norecal_R2_score']  = norecal_R2_score
+            pair_data['norecal_pearson_r'] = norecal_pearson_r
+
+            # mean recal
+            pair_data['meanrecal_R2_score']  = meanrecal_R2_score
+            pair_data['meanrecal_pearson_r'] = meanrecal_pearson_r
+
+            # supervised recal
+            pair_data['suprecal_R2_score']  = suprecal_R2_score
+            pair_data['suprecal_pearson_r'] = suprecal_pearson_r
+
+            # data 
+            pair_data['A_train_neural']  = Atrain_x
+            pair_data['A_test_neural']   = Atest_x
+            pair_data['A_train_targvec'] = Atrain_y
+            pair_data['A_test_targvec']  = Atest_y
+
+            pair_data['B_train_neural']  = Btrain_x
+            pair_data['B_test_neural']   = Btest_x
+... (10 more lines)
+[cell 4]
+dataset_sizes = list()
+fields        = ['TX', 'cursorPos', 'targetPos']
+
+for i, A_file in enumerate(files):    
+    dayA        = DataStruct(A_file, alignScreens = True, causal_filter = sigma)
+    dayA_blocks = block_constraints[A_file]
+
+    # obtain features and cursorError targets:
+    Adata  = getTrainTest(dayA, fields = fields, train_size = train_size, blocks = dayA_blocks, 
+                                                         task = task, returnFlattened = True)    
+    Atrain_x, Atest_x  = get_BlockwiseMeanSubtracted(Adata['train_TX'], Adata['test_TX'], concatenate = True)
+
+    dataset_sizes.append([Atrain_x.shape[0], Atest_x.shape[0]])
+    
+    if i % 10 == 0:
+        print(i, '/', len(files))
+[cell 5]
+sizes = np.vstack(dataset_sizes)
+
+print('Minimum length (min): ', (min(sizes[:, 0] + sizes[:, 1]) * 0.02) / 60)
+[cell 6]
+plt.hist(sizes[:, 0] + sizes[:, 1])
+[cell 7]
+
+[cell 8]
+
+[cell 9]
+
+[cell 10]
+
+[cell 11]
+
+[cell 12]
+def plotTargLocs(day):
+    grid = get_DiscreteTargetGrid(day, gridSize = 20)
+    _ = plt.scatter(grid[:, 0], grid[:, 1])
+
+for i, file in enumerate(files):
+    
+    dayA_none    = DataStruct(file, alignScreens = False, causal_filter = sigma)
+    dayA_aligned = DataStruct(file, alignScreens = True, causal_filter = sigma)
+
+    #dayA_aligned = realign(dayA_aligned)
+
+    figSize(5, 10)
+    for j, day in enumerate([dayA_none, dayA_aligned]):
+        plt.subplot(1, 2, j + 1)
+        plt.plot(day.cursorPos_continuous[:, 0], day.cursorPos_continuous[:, 1])
+        
+        if j == 1:
+            plotTargLocs(day)
+                
+    plt.title(day.date)
+    plt.show()
+    
+[cell 13]
+
+[cell 14]
+
+[cell 15]
+
+
+=================== DataStruct in utils/preprocessing/preprocess.py (line 36) ===================
+  36  class DataStruct(object):
+  37      """
+  38      Generates a simplified R struct from cursor data.
+  39      """
+  40      def __init__(self, file, alignScreens = False, free_use = False, causal_filter = 0):
+  41          
+  42          assert isinstance(file, str), "<file> must be a string"
+  43          assert isinstance(alignScreens, bool), "<alignScreens> must be bool"
+  44          
+  45          dat                = loadmat(file)['dataset'][0][0]
+  46          self.date          = file.split('t5.')[1].split('.mat')[0]
+  47  
+  48          self.blockList            = dat[0][0]    # contains block labels 
+  49          self.gameName             = dat[18]   # of same length as blocklist: contains string label of task for each block
+  50          self.cursorPos_continuous = dat[6].astype('float')
+  51          self.targetPos_continuous = dat[7].astype('float')
+  52          self.decClick_continuous  = np.concatenate(dat[11])
+  53          self.decVel_continuous    = dat[10]
+  54          self.onTarget_continuous  = np.concatenate(dat[8])
+  55          self.TX_continuous        = dat[12].astype('float')
+  56          self.TX_thresh            = dat[13]
+  57          self.trialEpochs          = dat[15] - 1  # account for MATLAB's 1-indexing
+  58          self.trialEpochs[:, 1]   += 1            # account for MATLAB's inclusive indexing 
+  59          self.interTrialPeriods    = dat[17][~np.isnan(dat[17]).any(axis = 1), :].astype(int) - 1
+  60          self.n_trials             = self.trialEpochs.shape[0]
+  61  
+  62              
+  63          self.sysClock             = dat[4]
+  64          self.nspClocks            = dat[5]
+  65          self.n_channels           = self.TX_continuous.shape[1] 
+  66          self.displacement_continuous = self.targetPos_continuous - self.cursorPos_continuous
+  67  
+  68           
+  69          # now load in neural data and smooth if requested:
+  70          if causal_filter > 0:
+  71              self.TX_continuous = firingrate.gaussian_filter1d(self.TX_continuous, sigma = causal_filter, axis = 0, causal = True)
+  72          
+  73          # correct the flipped pedestal cable day
+  74          if self.date in ['2017.08.04']: # add if any more such days found
+  75              self.TX_continuous = self.TX_continuous[:, np.concatenate([np.arange(96, 192), np.arange(0, 96)])]
+  76  
+  77          TX         = list()
+  78          blockNums  = list()
+  79          trialType  = list()
+  80          isSuccessful = list()
+  81  
+  82          targetSize, cursorSize = list(), list()
+  83          cursorPos, targetPos   = list(), list()
+  84          decClick               = list()
+  85          decVel                 = list()
+  86          onTarget               = list()
+  87          displacement           = list()
+  88          
+  89          keep = list()
+  90          for i in range(self.n_trials):
+  91              start, stop = self.trialEpochs[i, :] 
+  92              if stop - start > 5:         # toss out weird short trials
+  93                  keep.append(i)
+  94  
+  95                  targetSize.append(dat[1][start][0])
+  96                  cursorSize.append(dat[2][start][0])
+  97                  blockNums.append(dat[3][start][0])
+  98  
+  99                  trialType.append(self.gameName[np.where(self.blockList == blockNums[-1])[0]][0][0][0])
+ 100                  isSuccessful.append(dat[19][i][0])
+ 101  
+ 102                  TX.append(deepcopy(self.TX_continuous[start:stop, :]))
+ 103                  cursorPos.append(deepcopy(self.cursorPos_continuous[start:stop, :]))
+ 104                  targetPos.append(deepcopy(self.targetPos_continuous[start:stop, :]))
+ 105                  displacement.append(deepcopy(self.targetPos_continuous[start:stop, :] - self.cursorPos_continuous[start:stop, :]))
+ 106                  decClick.append(deepcopy(self.decClick_continuous[start:stop]))
+ 107                  decVel.append(deepcopy(self.decVel_continuous[start:stop, :]))
+ 108                  onTarget.append(deepcopy(self.onTarget_continuous[start:stop]))
+ 109  
+ 110          self.TX           = TX
+ 111          self.targetSize   = np.asarray(targetSize, dtype = 'object')
+ 112          self.cursorSize   = np.asarray(cursorSize, dtype = 'object')
+ 113          self.targetPos    = targetPos
+ 114          self.cursorPos    = cursorPos
+ 115          self.displacement = displacement
+ 116          self.decClick     = np.asarray(decClick, dtype = 'object')
+ 117          self.decVel       = np.asarray(decVel, dtype = 'object')
+ 118          self.onTarget     = np.asarray(onTarget, dtype = 'object')
+ 119          self.blockNums    = np.asarray(blockNums, dtype = 'object')
+ 120          self.IsSuccessful = np.asarray(isSuccessful, dtype = 'object')
+ 121          self.trialType    = np.asarray(trialType, dtype = 'object')
+ 122          
+ 123          self.trialEpochs  = self.trialEpochs[np.asarray(keep), :]
+ 124                             
+ 125          
+ 126          # align screen coordinates across tasks
+ 127          self.screenAligned = False
+ 128          if alignScreens:
+ 129              self.alignTaskScreens()
+ 130              self.screenAligned = True
+ 131              
+ 132  
+ 133      def alignTaskScreens(self):
+ 134          '''Realign screen positioning across different tasks into a common reference frame by centering all
+ 135             screens at (0, 0). Inputs are:
+ 136  
+ 137              struct (DataStruct) - session data to use 
+ 138          '''
+ 139          
+ 140          if not self.screenAligned:
+ 141              screen_realignments = np.load('../utils/misc_data/screen_realignments.npy', allow_pickle = True).item()
+ 142              
+ 143              for i, task in enumerate(self.trialType):
+ 144                      self.cursorPos[i] -= screen_realignments[task]
+ 145                      self.targetPos[i] -= screen_realignments[task]
+ 146  
+ 147              for i, block in enumerate(self.blockList):
+ 148                  task  = np.unique(self.trialType[self.blockNums == block])
+ 149                  start = self.trialEpochs[self.blockNums == block, 0].min()
+ 150  
+ 151                  try:
+ 152                      stop = self.trialEpochs[self.blockNums == self.blockList[i+1], 0].min() - 1
+ 153                  except:
+ 154                      stop  = self.trialEpochs[self.blockNums == block, 1].max()
+ 155  
+ 156                  assert len(task) == 1, "Error: multiple trial types within a block?"
+ 157  
+ 158                  self.cursorPos_continuous[(start - 1):stop, :] -= screen_realignments[task[0]]
+ 159                  self.targetPos_continuous[(start - 1):stop, :] -= screen_realignments[task[0]]
+ 160  
+ 161          else:
+ 162              print('Screens already aligned across tasks. Skipping.')
+ 163              
+ 164              
+ 165              
+ 166              
+
+=================== getBlockConstraints in utils/preprocessing/session_utils.py (line 17) ===================
+  17  def getBlockConstraints(FILE_DIR):
+  18  
+  19      noheadstill_dict             = dict()
+  20      
+  21      # old
+  22      noheadstill_dict['t5.2016.09.26'] = [7, 12, 19, 21, 24, 29]
+  23      noheadstill_dict['t5.2016.09.28'] = [4, 6, 7, 8, 9, 10, 16, 18, 19, 22, 24, 25, 29, 35]
+  24      noheadstill_dict['t5.2016.10.03'] = [10, 14, 15, 27, 29, 30, 31]
+  25      noheadstill_dict['t5.2016.10.05'] = [8, 9, 11, 12, 13, 14, 16, 17, 18, 21, 22]
+  26      noheadstill_dict['t5.2016.10.07'] = [2, 3, 4, 5, 6, 8, 9, 10, 11, 14, 15, 16, 17, 18]
+  27      noheadstill_dict['t5.2016.10.10'] = [5, 8, 10, 11, 12, 14, 15, 16, 17, 20, 21, 22, 24, 25, 26, 28, 29, 30]
+  28      noheadstill_dict['t5.2016.10.12'] = [4, 10, 12, 13, 14, 17, 18, 19, 22, 23, 25, 26, 28, 29, 30, 31]
+  29      noheadstill_dict['t5.2016.10.13'] = [2, 3, 5, 7, 8, 9, 13, 14, 15, 17, 18, 19, 21, 22, 24]
+  30      noheadstill_dict['t5.2016.10.17'] = [2, 4]
+  31      noheadstill_dict['t5.2016.10.19'] = [2, 4]
+  32      noheadstill_dict['t5.2016.10.24'] = [3, 5, 17, 19, 26, 28, 34, 38, 41, 45]
+  33      noheadstill_dict['t5.2016.10.26'] = [3, 5, 9, 13, 23, 28, 34]
+  34      noheadstill_dict['t5.2016.10.31'] = [3, 5, 6, 7, 8, 9]
+  35      noheadstill_dict['t5.2016.12.06'] = [3, 5]
+  36      noheadstill_dict['t5.2016.12.08'] = [5, 7]
+  37      noheadstill_dict['t5.2016.12.15'] = [4, 8, 11, 12, 13, 14, 17, 18, 19]
+  38      noheadstill_dict['t5.2016.12.16'] = [6, 8]
+  39      noheadstill_dict['t5.2016.12.19'] = [3, 5]
+  40      noheadstill_dict['t5.2016.12.21'] = [3, 6, 12, 13]
+  41      noheadstill_dict['t5.2017.01.04'] = [4, 7]
+  42      noheadstill_dict['t5.2017.01.30'] = [27, 28, 29]
+  43      noheadstill_dict['t5.2017.02.15'] = [19, 21, 22, 23, 24]
+  44      noheadstill_dict['t5.2017.02.22'] = [5, 6, 7, 8, 9, 10]
+  45      noheadstill_dict['t5.2017.03.30'] = [10, 11, 12, 14]
+  46      noheadstill_dict['t5.2017.04.26'] = [15, 16, 17, 18]
+  47      noheadstill_dict['t5.2017.05.24'] = [16, 17, 18, 19]
+  48      noheadstill_dict['t5.2017.05.31'] = [3, 5]
+  49      noheadstill_dict['t5.2017.07.07'] = [2, 3]
+  50      noheadstill_dict['t5.2017.07.31'] = [18, 19, 20, 21]
+  51      noheadstill_dict['t5.2017.08.04'] = [7, 8]
+  52      noheadstill_dict['t5.2017.08.07'] = [6, 7, 8]
+  53      noheadstill_dict['t5.2017.09.20'] = [4, 5, 6, 7, 8, 9, 10, 11, 12]
+  54      noheadstill_dict['t5.2017.12.27'] = [4, 6, 13, 14, 15]
+  55      noheadstill_dict['t5.2018.01.08'] = [0, 1, 2]
+  56      noheadstill_dict['t5.2018.01.17'] = [2, 3]
+  57      noheadstill_dict['t5.2018.01.19'] = [4]
+  58      noheadstill_dict['t5.2018.01.22'] = [7]
+  59      noheadstill_dict['t5.2018.01.24'] = [23, 24]
+  60      noheadstill_dict['t5.2018.04.09'] = [4, 5, 6, 7, 8]
+  61      noheadstill_dict['t5.2018.04.16'] = []
+  62      noheadstill_dict['t5.2018.04.18'] = []
+  63      noheadstill_dict['t5.2018.04.23'] = []
+  64      noheadstill_dict['t5.2018.04.25'] = []
+  65      noheadstill_dict['t5.2018.05.14'] = []
+  66      noheadstill_dict['t5.2018.05.16'] = []
+
+=================== getTrainTest in utils/preprocessing/session_utils.py (line 390) ===================
+ 390  def getTrainTest(struct, fields, train_size = 0.67, task = None, blocks = None, shuffle = False, returnFlattened = False):
+ 391      '''
+ 392      Code for getting training and test data. Inputs are:
+ 393  
+ 394        struct (DataStruct)      - session to train on
+ 395        train_size (float)       - fraction of blocks to use on training 
+ 396        sigma (float)            - variance of gaussian filter to smooth neural data; default no smoothing
+ 397        task (str)               - task type to train and test on; defaults to all data   
+ 398        blocks (list of int)     - blocks to pull data from; default to all
+ 399        shuffle (bool)           - whether or not to shuffle blocks before splitting into train/test
+ 400        returnFlattened (bool)   - if True, concatenate returned lists into 2D arrays
+ 401        
+ 402      Returns:
+ 403  
+ 404      train_x, test_x (list of 2D arrays) - entries are time x channels arrays of neural data 
+ 405      train_y, test_y (list of 2D arrays) - entries are time x 2 arrays of cursor position error data
+ 406      train_c, test_c (list of 2D arrays) - entries are time x 2 arrays of cursor position data (optional)
+ 407  
+ 408      if returnFlattened = True, then the above are concatenated in the time/samples dimension.
+ 409      '''
+ 410      
+ 411  
+ 412      results   = getFields(struct, fields, task = task, blocks = blocks)
+ 413  
+ 414      n_blocks                   = len(results[list(results.keys())[0]])
+ 415      train_blocks, test_blocks  = train_test_split(np.arange(n_blocks), train_size = train_size, shuffle = shuffle)
+ 416      
+ 417      # generate cursor error signal for regressing FRs against:
+ 418      traintest_dict = dict()
+ 419      for field in fields:
+ 420          traintest_dict['train_' + field] = list()
+ 421          traintest_dict['test_' + field] = list()
+ 422      
+ 423  
+ 424      # sort training data into output lists:
+ 425      for i in train_blocks:
+ 426          for field in fields:
+ 427              if returnFlattened:
+ 428                  traintest_dict['train_' + field].append(np.vstack(results[field][i]))
+ 429              else:
+ 430                  traintest_dict['train_' + field].append(results[field][i])
+ 431              
+ 432      # same code - maybe not as elegant but more readable for me at least
+ 433      for i in test_blocks:
+ 434          for field in fields:
+ 435              if returnFlattened:
+ 436                  traintest_dict['test_' + field].append(np.vstack(results[field][i]))
+ 437              else:
+ 438                  traintest_dict['test_' + field].append(results[field][i])
+ 439          
+ 440      return traintest_dict
+ 441    
+ 442    
+ 443  

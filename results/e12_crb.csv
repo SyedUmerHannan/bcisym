@@ -1,0 +1,7 @@
+design,n,fisher_info_per_rad2,crb_std_deg,empirical_std_deg_robust,empirical_std_deg
+Irregular geometry,200,5.1,1.80,1.72,15.92
+Irregular geometry,400,5.1,1.27,1.32,1.31
+Irregular geometry,800,5.1,0.90,0.88,0.88
+"Regular, skew eps=0.8",200,5.9,1.66,1.52,1.76
+"Regular, skew eps=0.8",400,5.9,1.18,1.21,1.29
+"Regular, skew eps=0.8",800,5.9,0.83,0.88,0.84

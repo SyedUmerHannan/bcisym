@@ -1,0 +1,74 @@
+453 pairs (historical folder present: True)
+  pair 1/453 2016.09.26 -> 2016.09.28  own4_planeorient r 0.01  own4_global r 0.37  own4_oracle r 0.45  (11s)
+  skipped a session (test: 72 trials, median length 79, trials per requested direction [11, 8, 16, 12, 4], all directions [11, 8, 16, 5, 9, 12, 7, 4])
+  skipped a session (test: 54 trials, median length 111, trials per requested direction [8, 4, 6, 9, 7], all directions [8, 4, 6, 9, 4, 9, 7, 7])
+  pair 26/453 2016.09.28 -> 2016.10.19  own4_planeorient r 0.51  own4_global r 0.50  own4_oracle r 0.67  (255s)
+  skipped a session (test: 72 trials, median length 79, trials per requested direction [11, 8, 16, 12, 4], all directions [11, 8, 16, 5, 9, 12, 7, 4])
+  skipped a session (test: 54 trials, median length 111, trials per requested direction [8, 4, 6, 9, 7], all directions [8, 4, 6, 9, 4, 9, 7, 7])
+  skipped a session (test: 72 trials, median length 79, trials per requested direction [11, 8, 16, 12, 4], all directions [11, 8, 16, 5, 9, 12, 7, 4])
+  pair 51/453 2016.10.03 -> 2016.12.21  own4_planeorient r 0.36  own4_global r 0.33  own4_oracle r 0.49  (476s)
+  pair 76/453 2016.10.07 -> 2016.12.08  own4_planeorient r 0.63  own4_global r 0.63  own4_oracle r 0.68  (735s)
+  pair 101/453 2016.10.12 -> 2016.10.31  own4_planeorient r 0.63  own4_global r 0.62  own4_oracle r 0.64  (997s)
+  pair 126/453 2016.10.17 -> 2016.12.08  own4_planeorient r 0.49  own4_global r 0.14  own4_oracle r 0.67  (1215s)
+  pair 151/453 2016.10.26 -> 2016.10.31  own4_planeorient r 0.63  own4_global r 0.61  own4_oracle r 0.64  (1391s)
+  pair 201/453 2016.12.21 -> 2017.01.04  own4_planeorient r 0.58  own4_global r -0.03  own4_oracle r 0.67  (1664s)
+  pair 226/453 2017.05.24 -> 2017.07.31  own4_planeorient r 0.33  own4_global r 0.04  own4_oracle r 0.56  (1891s)
+  pair 251/453 2018.07.25 -> 2018.08.22  own4_planeorient r 0.36  own4_global r 0.35  own4_oracle r 0.47  (2136s)
+  pair 276/453 2019.06.19 -> 2019.07.01  own4_planeorient r 0.15  own4_global r 0.11  own4_oracle r 0.37  (2440s)
+  pair 301/453 2021.04.28 -> 2021.05.05  own4_planeorient r 0.33  own4_global r -0.13  own4_oracle r 0.53  (2651s)
+  pair 326/453 2021.05.05 -> 2021.06.28  own4_planeorient r 0.22  own4_global r 0.04  own4_oracle r 0.50  (2850s)
+  pair 351/453 2021.05.19 -> 2021.06.02  own4_planeorient r 0.39  own4_global r -0.00  own4_oracle r 0.55  (3045s)
+  pair 376/453 2021.05.26 -> 2021.06.02  own4_planeorient r 0.33  own4_global r -0.14  own4_oracle r 0.58  (3243s)
+  pair 401/453 2021.06.04 -> 2021.06.28  own4_planeorient r 0.40  own4_global r 0.41  own4_oracle r 0.47  (3449s)
+  pair 426/453 2021.06.28 -> 2021.06.30  own4_planeorient r 0.24  own4_global r 0.03  own4_oracle r 0.34  (3656s)
+  pair 451/453 2021.07.14 -> 2021.07.19  own4_planeorient r 0.36  own4_global r 0.31  own4_oracle r 0.51  (3862s)
+evaluated 410 pairs, design-emulation skips: 44
+
+Fraction of supervised recalibration (pearson_r, median):
+group               2021 project  31-90 days  <= 30 days
+method                                                  
+meanrecal                   0.59        0.48        0.64
+own4_global                 0.11        0.17        0.33
+own4_planeorient            0.60        0.56        0.63
+shared4_nomap               0.68        0.59        0.70
+shared4_continuity          0.57        0.52        0.60
+own4_oracle                 0.95        0.95        0.96
+shared4_oracle              0.77        0.69        0.80
+own6_global                 0.09        0.18        0.24
+own6_planeorient            0.53        0.51        0.57
+shared6_nomap               0.74        0.55        0.74
+shared6_continuity          0.57        0.48        0.59
+own6_oracle                 1.02        1.00        1.00
+shared6_oracle              0.88        0.78        0.88
+
+Fraction of supervised recalibration (R2_score, median):
+group               2021 project  31-90 days  <= 30 days
+method                                                  
+meanrecal                   0.00        0.00        0.10
+own4_global                 0.00        0.00        0.00
+own4_planeorient            0.00        0.01        0.07
+shared4_nomap               0.13        0.00        0.26
+shared4_continuity          0.00        0.00        0.09
+own4_oracle                 0.94        0.86        0.91
+shared4_oracle              0.38        0.25        0.49
+own6_global                 0.00        0.00        0.00
+own6_planeorient            0.00        0.00        0.00
+shared6_nomap               0.14        0.00        0.35
+shared6_continuity          0.00        0.00        0.00
+own6_oracle                 1.14        0.99        0.99
+shared6_oracle              0.67        0.46        0.66
+
+Intent-plane recovery, principal cosine and orientation:
+        group                                  method  median_fraction_of_supervised
+  <= 30 days  own4_global plane within 0.6 of oracle                          0.065
+  <= 30 days own4_global median min principal cosine                          0.382
+  <= 30 days  own6_global plane within 0.6 of oracle                          0.020
+  <= 30 days own6_global median min principal cosine                          0.323
+  31-90 days  own4_global plane within 0.6 of oracle                          0.010
+  31-90 days own4_global median min principal cosine                          0.289
+  31-90 days  own6_global plane within 0.6 of oracle                          0.000
+  31-90 days own6_global median min principal cosine                          0.205
+2021 project  own4_global plane within 0.6 of oracle                          0.023
+2021 project own4_global median min principal cosine                          0.411
+2021 project  own6_global plane within 0.6 of oracle                          0.000
+2021 project own6_global median min principal cosine                          0.294

@@ -1,0 +1,12 @@
+Regular, uniform 0.0 0.11 0.11 0.11
+Regular, uniform 0.25 0.053 0.017 0.094
+Regular, uniform 0.5 0.105 0.042 0.183
+Regular, uniform 1.0 0.015 0.002 0.029
+Irregular geometry 0.0 1.0 1.0 1.0
+Irregular geometry 0.25 0.785 0.634 0.916
+Irregular geometry 0.5 0.39 0.186 0.61
+Irregular geometry 1.0 0.175 0.05 0.35
+Regular, skew eps=0.3 0.0 0.98 0.98 0.98
+Regular, skew eps=0.3 0.25 0.42 0.231 0.616
+Regular, skew eps=0.3 0.5 0.09 0.008 0.214
+Regular, skew eps=0.3 1.0 0.045 0.0 0.098

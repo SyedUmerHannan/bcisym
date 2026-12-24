@@ -1,0 +1,61 @@
+m,layout,n,success,mean_err
+3,regular uniform,50,0.183,1.744
+3,regular uniform,100,0.183,1.795
+3,regular uniform,200,0.200,1.757
+3,regular uniform,400,0.183,1.765
+3,irregular geometry,50,0.767,0.509
+3,irregular geometry,100,0.917,0.194
+3,irregular geometry,200,1.000,0.027
+3,irregular geometry,400,1.000,0.017
+3,regular + freq skew 0.3,50,0.983,0.067
+3,regular + freq skew 0.3,100,1.000,0.032
+3,regular + freq skew 0.3,200,1.000,0.021
+3,regular + freq skew 0.3,400,1.000,0.018
+4,regular uniform,50,0.117,1.891
+4,regular uniform,100,0.117,1.841
+4,regular uniform,200,0.133,1.789
+4,regular uniform,400,0.233,1.635
+4,irregular geometry,50,0.983,0.082
+4,irregular geometry,100,1.000,0.029
+4,irregular geometry,200,1.000,0.024
+4,irregular geometry,400,1.000,0.021
+4,regular + freq skew 0.3,50,0.867,0.303
+4,regular + freq skew 0.3,100,0.933,0.158
+4,regular + freq skew 0.3,200,1.000,0.019
+4,regular + freq skew 0.3,400,1.000,0.019
+6,regular uniform,50,0.083,1.847
+6,regular uniform,100,0.117,1.797
+6,regular uniform,200,0.083,1.895
+6,regular uniform,400,0.083,1.939
+6,irregular geometry,50,0.783,0.451
+6,irregular geometry,100,0.933,0.175
+6,irregular geometry,200,0.983,0.059
+6,irregular geometry,400,1.000,0.020
+6,regular + freq skew 0.3,50,0.767,0.478
+6,regular + freq skew 0.3,100,0.933,0.157
+6,regular + freq skew 0.3,200,0.983,0.064
+6,regular + freq skew 0.3,400,1.000,0.021
+8,regular uniform,50,0.067,1.887
+8,regular uniform,100,0.033,1.896
+8,regular uniform,200,0.050,1.935
+8,regular uniform,400,0.100,1.711
+8,irregular geometry,50,0.817,0.351
+8,irregular geometry,100,0.983,0.080
+8,irregular geometry,200,1.000,0.043
+8,irregular geometry,400,1.000,0.030
+8,regular + freq skew 0.3,50,0.417,1.158
+8,regular + freq skew 0.3,100,0.683,0.618
+8,regular + freq skew 0.3,200,0.833,0.334
+8,regular + freq skew 0.3,400,0.933,0.166
+12,regular uniform,50,0.017,1.960
+12,regular uniform,100,0.050,1.917
+12,regular uniform,200,0.033,1.892
+12,regular uniform,400,0.017,2.041
+12,irregular geometry,50,0.400,1.090
+12,irregular geometry,100,0.700,0.652
+12,irregular geometry,200,0.817,0.391
+12,irregular geometry,400,0.950,0.151
+12,regular + freq skew 0.3,50,0.250,1.477
+12,regular + freq skew 0.3,100,0.200,1.538
+12,regular + freq skew 0.3,200,0.517,0.973
+12,regular + freq skew 0.3,400,0.733,0.527

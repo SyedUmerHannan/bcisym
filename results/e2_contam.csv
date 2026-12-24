@@ -1,0 +1,31 @@
+layout,contam,eps0_in_model,success
+regular uniform,0.0,0.0,0.083
+regular uniform,0.1,0.0,0.033
+regular uniform,0.2,0.0,0.083
+regular uniform,0.4,0.0,0.050
+regular uniform,0.6,0.0,0.050
+regular uniform,0.0,0.3,0.017
+regular uniform,0.1,0.3,0.033
+regular uniform,0.2,0.3,0.033
+regular uniform,0.4,0.3,0.017
+regular uniform,0.6,0.3,0.050
+irregular geometry,0.0,0.0,1.000
+irregular geometry,0.1,0.0,1.000
+irregular geometry,0.2,0.0,1.000
+irregular geometry,0.4,0.0,1.000
+irregular geometry,0.6,0.0,0.967
+irregular geometry,0.0,0.3,1.000
+irregular geometry,0.1,0.3,1.000
+irregular geometry,0.2,0.3,1.000
+irregular geometry,0.4,0.3,1.000
+irregular geometry,0.6,0.3,0.967
+regular + freq skew 0.3,0.0,0.0,1.000
+regular + freq skew 0.3,0.1,0.0,0.950
+regular + freq skew 0.3,0.2,0.0,0.917
+regular + freq skew 0.3,0.4,0.0,0.950
+regular + freq skew 0.3,0.6,0.0,0.867
+regular + freq skew 0.3,0.0,0.3,0.983
+regular + freq skew 0.3,0.1,0.3,1.000
+regular + freq skew 0.3,0.2,0.3,0.967
+regular + freq skew 0.3,0.4,0.3,0.950
+regular + freq skew 0.3,0.6,0.3,0.800

@@ -1,0 +1,61 @@
+group,metric,method,n_pairs,median_fraction_of_supervised,q25,q75
+all pairs,pearson_r,norecal,2556,0.086,0.0,0.287
+all pairs,pearson_r,meanrecal,2556,0.1,0.0,0.315
+all pairs,pearson_r,HMM,2556,0.255,0.036,0.54
+all pairs,pearson_r,Stabilizer,2556,0.154,0.0,0.584
+all pairs,pearson_r,HMM-Stabilizer,2556,0.26,0.0,0.639
+all pairs,pearson_r,ADAN,2556,0.116,0.0,0.512
+all pairs,R2_score,norecal,2556,0.0,0.0,0.0
+all pairs,R2_score,meanrecal,2556,0.0,0.0,0.015
+all pairs,R2_score,HMM,2556,0.0,0.0,0.326
+all pairs,R2_score,Stabilizer,2556,0.0,0.0,0.292
+all pairs,R2_score,HMM-Stabilizer,2556,0.0,0.0,0.481
+all pairs,R2_score,ADAN,2556,0.0,0.0,0.26
+<= 30 days apart,pearson_r,norecal,210,0.697,0.499,0.815
+<= 30 days apart,pearson_r,meanrecal,210,0.714,0.525,0.835
+<= 30 days apart,pearson_r,HMM,210,0.864,0.708,0.95
+<= 30 days apart,pearson_r,Stabilizer,210,0.892,0.764,0.945
+<= 30 days apart,pearson_r,HMM-Stabilizer,210,0.949,0.84,0.984
+<= 30 days apart,pearson_r,ADAN,210,0.84,0.673,0.945
+<= 30 days apart,R2_score,norecal,210,0.283,0.0,0.561
+<= 30 days apart,R2_score,meanrecal,210,0.468,0.089,0.698
+<= 30 days apart,R2_score,HMM,210,0.697,0.356,0.885
+<= 30 days apart,R2_score,Stabilizer,210,0.763,0.444,0.879
+<= 30 days apart,R2_score,HMM-Stabilizer,210,0.881,0.622,0.961
+<= 30 days apart,R2_score,ADAN,210,0.693,0.422,0.867
+31-90 days,pearson_r,norecal,240,0.463,0.258,0.607
+31-90 days,pearson_r,meanrecal,240,0.497,0.305,0.638
+31-90 days,pearson_r,HMM,240,0.73,0.493,0.833
+31-90 days,pearson_r,Stabilizer,240,0.663,0.296,0.825
+31-90 days,pearson_r,HMM-Stabilizer,240,0.773,0.532,0.909
+31-90 days,pearson_r,ADAN,240,0.748,0.415,0.875
+31-90 days,R2_score,norecal,240,0.0,0.0,0.199
+31-90 days,R2_score,meanrecal,240,0.107,0.0,0.379
+31-90 days,R2_score,HMM,240,0.455,0.09,0.668
+31-90 days,R2_score,Stabilizer,240,0.254,0.0,0.64
+31-90 days,R2_score,HMM-Stabilizer,240,0.557,0.122,0.813
+31-90 days,R2_score,ADAN,240,0.481,0.0,0.745
+> 90 days,pearson_r,norecal,2106,0.041,0.0,0.176
+> 90 days,pearson_r,meanrecal,2106,0.051,0.0,0.208
+> 90 days,pearson_r,HMM,2106,0.183,0.0,0.396
+> 90 days,pearson_r,Stabilizer,2106,0.074,0.0,0.384
+> 90 days,pearson_r,HMM-Stabilizer,2106,0.173,0.0,0.469
+> 90 days,pearson_r,ADAN,2106,0.043,0.0,0.319
+> 90 days,R2_score,norecal,2106,0.0,0.0,0.0
+> 90 days,R2_score,meanrecal,2106,0.0,0.0,0.0
+> 90 days,R2_score,HMM,2106,0.0,0.0,0.07
+> 90 days,R2_score,Stabilizer,2106,0.0,0.0,0.0
+> 90 days,R2_score,HMM-Stabilizer,2106,0.0,0.0,0.147
+> 90 days,R2_score,ADAN,2106,0.0,0.0,0.0
+both sessions among the 20 project sessions,pearson_r,norecal,171,0.608,0.461,0.75
+both sessions among the 20 project sessions,pearson_r,meanrecal,171,0.639,0.493,0.776
+both sessions among the 20 project sessions,pearson_r,HMM,171,0.8,0.672,0.884
+both sessions among the 20 project sessions,pearson_r,Stabilizer,171,0.834,0.672,0.919
+both sessions among the 20 project sessions,pearson_r,HMM-Stabilizer,171,0.904,0.786,0.957
+both sessions among the 20 project sessions,pearson_r,ADAN,171,0.79,0.681,0.885
+both sessions among the 20 project sessions,R2_score,norecal,171,0.0,0.0,0.358
+both sessions among the 20 project sessions,R2_score,meanrecal,171,0.223,0.0,0.548
+both sessions among the 20 project sessions,R2_score,HMM,171,0.554,0.269,0.732
+both sessions among the 20 project sessions,R2_score,Stabilizer,171,0.602,0.0,0.82
+both sessions among the 20 project sessions,R2_score,HMM-Stabilizer,171,0.797,0.494,0.91
+both sessions among the 20 project sessions,R2_score,ADAN,171,0.6,0.355,0.768

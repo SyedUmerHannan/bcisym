@@ -1,0 +1,91 @@
+group,n,metric,method,median_fraction_of_supervised,q25,q75
+<= 30 days,199,pearson_r,meanrecal,0.637,0.43,0.804
+<= 30 days,199,pearson_r,own4_global,0.33,0.046,0.611
+<= 30 days,199,pearson_r,own4_planeorient,0.631,0.461,0.771
+<= 30 days,199,pearson_r,shared4_nomap,0.698,0.495,0.877
+<= 30 days,199,pearson_r,shared4_continuity,0.598,0.384,0.793
+<= 30 days,199,pearson_r,own4_oracle,0.964,0.927,1.027
+<= 30 days,199,pearson_r,shared4_oracle,0.805,0.648,0.903
+<= 30 days,199,pearson_r,own6_global,0.242,0.006,0.559
+<= 30 days,199,pearson_r,own6_planeorient,0.574,0.433,0.729
+<= 30 days,199,pearson_r,shared6_nomap,0.737,0.505,0.885
+<= 30 days,199,pearson_r,shared6_continuity,0.592,0.4,0.755
+<= 30 days,199,pearson_r,own6_oracle,1.0,0.967,1.057
+<= 30 days,199,pearson_r,shared6_oracle,0.88,0.75,0.96
+<= 30 days,199,R2_score,meanrecal,0.105,0.0,0.479
+<= 30 days,199,R2_score,own4_global,0.0,0.0,0.405
+<= 30 days,199,R2_score,own4_planeorient,0.069,0.0,0.518
+<= 30 days,199,R2_score,shared4_nomap,0.261,0.0,0.706
+<= 30 days,199,R2_score,shared4_continuity,0.089,0.0,0.579
+<= 30 days,199,R2_score,own4_oracle,0.906,0.727,1.084
+<= 30 days,199,R2_score,shared4_oracle,0.489,0.012,0.779
+<= 30 days,199,R2_score,own6_global,0.0,0.0,0.228
+<= 30 days,199,R2_score,own6_planeorient,0.005,0.0,0.501
+<= 30 days,199,R2_score,shared6_nomap,0.352,0.0,0.729
+<= 30 days,199,R2_score,shared6_continuity,0.0,0.0,0.459
+<= 30 days,199,R2_score,own6_oracle,0.99,0.87,1.253
+<= 30 days,199,R2_score,shared6_oracle,0.663,0.202,0.891
+<= 30 days,199,recovery,own4_global plane within 0.6 of oracle,0.065,,
+<= 30 days,199,planecos,own4_global median min principal cosine,0.382,,
+<= 30 days,199,recovery,own6_global plane within 0.6 of oracle,0.02,,
+<= 30 days,199,planecos,own6_global median min principal cosine,0.323,,
+31-90 days,210,pearson_r,meanrecal,0.477,0.289,0.636
+31-90 days,210,pearson_r,own4_global,0.168,0.0,0.473
+31-90 days,210,pearson_r,own4_planeorient,0.56,0.405,0.694
+31-90 days,210,pearson_r,shared4_nomap,0.59,0.371,0.764
+31-90 days,210,pearson_r,shared4_continuity,0.517,0.297,0.683
+31-90 days,210,pearson_r,own4_oracle,0.948,0.878,0.992
+31-90 days,210,pearson_r,shared4_oracle,0.691,0.565,0.852
+31-90 days,210,pearson_r,own6_global,0.184,0.0,0.442
+31-90 days,210,pearson_r,own6_planeorient,0.51,0.372,0.652
+31-90 days,210,pearson_r,shared6_nomap,0.553,0.356,0.785
+31-90 days,210,pearson_r,shared6_continuity,0.479,0.301,0.662
+31-90 days,210,pearson_r,own6_oracle,0.997,0.955,1.037
+31-90 days,210,pearson_r,shared6_oracle,0.784,0.657,0.907
+31-90 days,210,R2_score,meanrecal,0.0,0.0,0.203
+31-90 days,210,R2_score,own4_global,0.0,0.0,0.093
+31-90 days,210,R2_score,own4_planeorient,0.009,0.0,0.374
+31-90 days,210,R2_score,shared4_nomap,0.003,0.0,0.395
+31-90 days,210,R2_score,shared4_continuity,0.0,0.0,0.248
+31-90 days,210,R2_score,own4_oracle,0.86,0.552,1.008
+31-90 days,210,R2_score,shared4_oracle,0.251,0.0,0.619
+31-90 days,210,R2_score,own6_global,0.0,0.0,0.0
+31-90 days,210,R2_score,own6_planeorient,0.0,0.0,0.303
+31-90 days,210,R2_score,shared6_nomap,0.0,0.0,0.38
+31-90 days,210,R2_score,shared6_continuity,0.0,0.0,0.188
+31-90 days,210,R2_score,own6_oracle,0.989,0.842,1.14
+31-90 days,210,R2_score,shared6_oracle,0.455,0.102,0.715
+31-90 days,210,recovery,own4_global plane within 0.6 of oracle,0.01,,
+31-90 days,210,planecos,own4_global median min principal cosine,0.289,,
+31-90 days,210,recovery,own6_global plane within 0.6 of oracle,0.0,,
+31-90 days,210,planecos,own6_global median min principal cosine,0.205,,
+2021 project,171,pearson_r,meanrecal,0.591,0.428,0.738
+2021 project,171,pearson_r,own4_global,0.111,0.0,0.401
+2021 project,171,pearson_r,own4_planeorient,0.605,0.446,0.718
+2021 project,171,pearson_r,shared4_nomap,0.677,0.516,0.844
+2021 project,171,pearson_r,shared4_continuity,0.57,0.37,0.73
+2021 project,171,pearson_r,own4_oracle,0.948,0.87,1.013
+2021 project,171,pearson_r,shared4_oracle,0.767,0.641,0.92
+2021 project,171,pearson_r,own6_global,0.09,0.0,0.352
+2021 project,171,pearson_r,own6_planeorient,0.526,0.401,0.674
+2021 project,171,pearson_r,shared6_nomap,0.737,0.528,0.881
+2021 project,171,pearson_r,shared6_continuity,0.573,0.364,0.729
+2021 project,171,pearson_r,own6_oracle,1.024,0.988,1.06
+2021 project,171,pearson_r,shared6_oracle,0.884,0.746,0.967
+2021 project,171,R2_score,meanrecal,0.0,0.0,0.361
+2021 project,171,R2_score,own4_global,0.0,0.0,0.0
+2021 project,171,R2_score,own4_planeorient,0.0,0.0,0.424
+2021 project,171,R2_score,shared4_nomap,0.129,0.0,0.665
+2021 project,171,R2_score,shared4_continuity,0.0,0.0,0.386
+2021 project,171,R2_score,own4_oracle,0.94,0.451,1.158
+2021 project,171,R2_score,shared4_oracle,0.385,0.0,0.842
+2021 project,171,R2_score,own6_global,0.0,0.0,0.0
+2021 project,171,R2_score,own6_planeorient,0.0,0.0,0.445
+2021 project,171,R2_score,shared6_nomap,0.142,0.0,0.742
+2021 project,171,R2_score,shared6_continuity,0.0,0.0,0.447
+2021 project,171,R2_score,own6_oracle,1.145,1.004,1.438
+2021 project,171,R2_score,shared6_oracle,0.667,0.038,1.009
+2021 project,171,recovery,own4_global plane within 0.6 of oracle,0.023,,
+2021 project,171,planecos,own4_global median min principal cosine,0.411,,
+2021 project,171,recovery,own6_global plane within 0.6 of oracle,0.0,,
+2021 project,171,planecos,own6_global median min principal cosine,0.294,,

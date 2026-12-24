@@ -1,0 +1,53 @@
+73 sessions with >= 2 usable blocks, 2628 pairs (historical folder present: True)
+subset: 453 pairs
+  pair 1/453  2016.09.26 -> 2016.09.28  meanrecal r 0.66  align_global r 0.40  sup r 0.65  (5s)
+  pair 101/453  2016.10.12 -> 2016.10.31  meanrecal r 0.30  align_global r -0.08  sup r 0.70  (537s)
+  pair 201/453  2016.12.21 -> 2017.01.04  meanrecal r 0.57  align_global r 0.42  sup r 0.73  (891s)
+  pair 301/453  2021.04.28 -> 2021.05.05  meanrecal r 0.37  align_global r 0.12  sup r 0.51  (1336s)
+  pair 401/453  2021.06.04 -> 2021.06.28  meanrecal r 0.50  align_global r 0.57  sup r 0.65  (1606s)
+
+Reproduction check, median |ours - released| Pearson r on the same pairs: {'norecal': 0.0, 'meanrecal': 0.0, 'suprecal': 0.0}
+
+Fraction of supervised recalibration (pearson_r, median):
+group                2021 project  31-90 days  <= 30 days  > 90 days  all pairs
+method                                                                         
+norecal                      0.61        0.47        0.70       0.15       0.55
+meanrecal                    0.64        0.50        0.71       0.14       0.60
+whiten_only                  0.64        0.48        0.71       0.13       0.59
+align_global                 0.00        0.00        0.01       0.19       0.00
+align_continuity             0.63        0.47        0.68       0.14       0.57
+oracle_rotation              0.68        0.51        0.74       0.25       0.63
+dec_whiten_only              0.63        0.48        0.71       0.13       0.59
+dec_global                   0.04        0.05        0.01       0.00       0.03
+dec_continuity               0.63        0.46        0.69       0.08       0.57
+dec_oracle_rotation          0.68        0.52        0.74       0.25       0.63
+HMM                          0.80        0.73        0.86       0.26       0.80
+Stabilizer                   0.83        0.66        0.89       0.00       0.80
+HMM-Stabilizer               0.90        0.77        0.95       0.18       0.88
+ADAN                         0.79        0.75        0.84       0.16       0.78
+
+Fraction of supervised recalibration (R2_score, median):
+group                2021 project  31-90 days  <= 30 days  > 90 days  all pairs
+method                                                                         
+norecal                      0.00        0.00        0.28        0.0       0.07
+meanrecal                    0.22        0.11        0.47        0.0       0.22
+whiten_only                  0.00        0.00        0.00        0.0       0.00
+align_global                 0.00        0.00        0.00        0.0       0.00
+align_continuity             0.00        0.00        0.00        0.0       0.00
+oracle_rotation              0.00        0.00        0.00        0.0       0.00
+dec_whiten_only              0.00        0.00        0.30        0.0       0.00
+dec_global                   0.00        0.00        0.00        0.0       0.00
+dec_continuity               0.00        0.00        0.30        0.0       0.00
+dec_oracle_rotation          0.06        0.00        0.35        0.0       0.05
+HMM                          0.55        0.46        0.70        0.0       0.57
+Stabilizer                   0.60        0.25        0.76        0.0       0.55
+HMM-Stabilizer               0.80        0.56        0.88        0.0       0.74
+ADAN                         0.60        0.48        0.69        0.0       0.60
+
+Fraction of pairs where the label-free rotation is within 0.3 of the oracle rotation:
+        group  median_score
+   all pairs         0.055
+  <= 30 days         0.071
+  31-90 days         0.041
+   > 90 days         0.000
+2021 project         0.047

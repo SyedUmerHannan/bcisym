@@ -1,0 +1,8 @@
+regular uniform 0.0 3836756.4 26354685.2 
+regular skew eps=0.03 8e-05 10643.3 73108.9 
+regular skew eps=0.06 0.00032 2614.7 17960.7 
+regular skew eps=0.1 0.0008 1040.4 7146.5 3200
+regular skew eps=0.2 0.00318 260.8 1791.2 800
+regular skew eps=0.4 0.01295 63.7 437.6 200
+regular skew eps=0.8 0.05868 13.7 94.3 50
+irregular uniform 0.02299 35.7 245.3 200

@@ -1,0 +1,51 @@
+73 sessions with >= 2 usable blocks, 2628 pairs (historical folder present: True)
+  pair 1/2628  2016.09.26 -> 2016.09.28  meanrecal r 0.66  align_global r 0.40  sup r 0.65  (6s)
+  pair 101/2628  2016.09.28 -> 2017.08.07  meanrecal r 0.03  align_global r 0.13  sup r 0.63  (410s)
+  pair 201/2628  2016.10.03 -> 2021.05.26  meanrecal r 0.07  align_global r -0.02  sup r 0.62  (861s)
+  pair 301/2628  2016.10.07 -> 2017.03.30  meanrecal r 0.20  align_global r -0.08  sup r 0.74  (1301s)
+  pair 401/2628  2016.10.10 -> 2021.05.05  meanrecal r 0.15  align_global r 0.02  sup r 0.51  (1909s)
+  pair 501/2628  2016.10.13 -> 2017.05.24  meanrecal r 0.04  align_global r 0.11  sup r 0.45  (2468s)
+  pair 601/2628  2016.10.17 -> 2021.06.02  meanrecal r 0.13  align_global r 0.08  sup r 0.60  (2852s)
+  pair 701/2628  2016.10.24 -> 2018.04.09  meanrecal r 0.21  align_global r -0.04  sup r 0.66  (3146s)
+  pair 801/2628  2016.10.31 -> 2016.12.15  meanrecal r 0.35  align_global r -0.35  sup r 0.73  (3534s)
+  pair 901/2628  2016.12.06 -> 2021.05.05  meanrecal r -0.16  align_global r -0.04  sup r 0.51  (3890s)
+  pair 1001/2628  2016.12.15 -> 2018.12.19  meanrecal r 0.09  align_global r -0.24  sup r 0.32  (4179s)
+  pair 1101/2628  2016.12.19 -> 2017.08.07  meanrecal r -0.05  align_global r -0.00  sup r 0.63  (4476s)
+  pair 1201/2628  2017.01.04 -> 2017.03.30  meanrecal r 0.47  align_global r 0.42  sup r 0.74  (4801s)
+  pair 1301/2628  2017.01.30 -> 2021.07.19  meanrecal r -0.02  align_global r -0.10  sup r 0.48  (5099s)
+  pair 1401/2628  2017.02.22 -> 2021.07.14  meanrecal r 0.01  align_global r 0.03  sup r 0.61  (5459s)
+  pair 1501/2628  2017.05.24 -> 2017.05.31  meanrecal r 0.37  align_global r 0.09  sup r 0.72  (5871s)
+  pair 1601/2628  2017.07.07 -> 2018.01.24  meanrecal r 0.19  align_global r -0.09  sup r 0.32  (6236s)
+  pair 1701/2628  2017.08.04 -> 2019.06.19  meanrecal r 0.26  align_global r -0.02  sup r 0.64  (6605s)
+  pair 1801/2628  2017.09.20 -> 2021.06.28  meanrecal r 0.03  align_global r -0.24  sup r 0.65  (7068s)
+  pair 1901/2628  2018.01.17 -> 2019.06.19  meanrecal r 0.22  align_global r 0.02  sup r 0.64  (7542s)
+  pair 2001/2628  2018.07.25 -> 2018.10.24  meanrecal r 0.39  align_global r 0.06  sup r 0.37  (7890s)
+  pair 2101/2628  2018.10.24 -> 2018.12.19  meanrecal r 0.18  align_global r -0.00  sup r 0.32  (8403s)
+  pair 2201/2628  2019.02.22 -> 2019.11.27  meanrecal r 0.47  align_global r -0.25  sup r 0.58  (8854s)
+  pair 2301/2628  2019.04.29 -> 2021.07.14  meanrecal r -0.07  align_global r 0.05  sup r 0.61  (9326s)
+  pair 2401/2628  2019.11.27 -> 2021.04.28  meanrecal r -0.07  align_global r -0.04  sup r 0.46  (9732s)
+  pair 2501/2628  2021.05.05 -> 2021.06.28  meanrecal r 0.51  align_global r 0.02  sup r 0.65  (10017s)
+  pair 2601/2628  2021.06.28 -> 2021.06.30  meanrecal r 0.53  align_global r 0.53  sup r 0.57  (10244s)
+
+Reproduction check, median |ours - released| Pearson r on the same pairs: {'norecal': 0.0, 'meanrecal': 0.0, 'suprecal': 0.0}
+
+Fraction of supervised recalibration (Pearson r, median):
+group             31-90 days  <= 30 days  > 90 days  all pairs
+method                                                        
+norecal                 0.47        0.70       0.04       0.09
+meanrecal               0.50        0.71       0.05       0.10
+whiten_only             0.48        0.71       0.06       0.10
+align_global            0.00        0.01       0.00       0.00
+align_continuity        0.47        0.68       0.05       0.10
+oracle_rotation         0.51        0.74       0.27       0.30
+HMM                     0.73        0.86       0.18       0.26
+Stabilizer              0.66        0.89       0.07       0.15
+HMM-Stabilizer          0.77        0.95       0.17       0.26
+ADAN                    0.75        0.84       0.04       0.12
+
+Fraction of pairs where the label-free rotation is within 0.3 of the oracle rotation:
+      group  median_score
+ all pairs         0.034
+<= 30 days         0.071
+31-90 days         0.041
+ > 90 days         0.030

@@ -1,0 +1,831 @@
+repo: /content/drive/MyDrive/Research/Physics/BCI/data/wilson_code
+T5 data root: /content/drive/MyDrive/Research/Physics/BCI/data/Wilson2025_T5_cursor_unsupervised_recalibration/unzipped_PRIT_paper_data/PRITpaper2025
+
+----- DATA_DIR / FIG_DIR lines -----
+utils/preprocessing/preprocess.py:11: DATA_DIR = "/oak/stanford/groups/henderj/fwillett/PRITpaper2025/"
+utils/preprocessing/preprocess.py:12: FIG_DIR = "/oak/stanford/groups/henderj/fwillett/PRITpaper2025_figures/"
+
+----- signatures in utils/recalibration/stabilizer_utils.py -----
+def get_TrialStartActivity(neural, trialStarts, wait_for, n_bins):
+def get_FactorAnalysisMap(fa):
+def get_FA_ExplainedVariance(fa):
+def get_ConditionAveraged(datas, conditions):
+def fit_ConditionAveragedModel(model_type, model_params, datas, conditions):
+def fit_TrialConcatenatedModel(model_type, model_params, data, sigma = None):
+def identifyGoodChannels(lambda_1, lambda_2, B, thresh):
+class Stabilizer(object):
+    def __init__(self, model_type, n_components):
+    def fit_ref(self, datas, conditionAveraged = False, conditions = None):
+    def fit_new(self, datas, B, thresh, conditionAveraged = False,
+    def transform(self, data):
+    def getNeuralToLatentMap(self, model):
+class StabilizedPredictor(object):
+    def __init__(self, model_type, n_components, regressor):
+    def fit_ref(self, datas, conditionAveraged = False, conditions = None):
+    def fit_new(self, datas, B, thresh, conditionAveraged = False, conditions = None):
+    def train(self, datas, targets):
+    def predict(self, datas):
+    def score(self, datas, targets):
+
+----- signatures in utils/recalibration/hmm_utils.py -----
+def get_DiscreteTargetGrid(struct, gridSize, task = None):
+def getMesh(x_bounds, y_bounds, gridSize):
+def generateTargetGrid(gridSize, is_simulated = False, struct = None, task = None):
+def generateTransitionMatrix(gridSize, stayProb):
+
+----- signatures in utils/recalibration/hmm.py -----
+class HMMRecalibration(object):
+    def __init__(self, stateTransitions, targLocs, pStateStart, vmKappa, adjustKappa = None, getClickProb = None):
+    def _compute_dists_and_angles(self, cursorVel, cursorPos):
+    def get_posterior_prob(self, cursorVel, cursorPos, clickState = None):
+    def viterbi_search(self, cursorVel, cursorPos, clickSignal = None, verbose = False):
+    def decode(self, cursorVel, cursorPos, clickSignal = None, verbose = False):
+    def predict(self, cursorPos, cursorVel, clickSignal = None, parallel = False):
+    def _predict_individual(self, cursorPos, cursorVel, clickSignal):
+    def recalibrate(self, decoder, neural, cursorPos, cursorVel = None, clickSignal = None,
+def forward_pass(v, logTR, vmProbLog):
+def np_apply_along_axis(func1d, axis, arr):
+
+----- signatures in utils/recalibration/recalibration_utils.py -----
+def subtractMeans(train_x, test_x, method, concatenate = True):
+def traintest_DecoderSupervised(train_x, test_x, train_y, test_y, decoder = None, meanRecal = False):
+
+----- signatures in utils/preprocessing/session_utils.py -----
+def getBlockConstraints(FILE_DIR):
+def get_Sessions(files, min_nblocks = 0, getClick = False, block_constraints = None, manually_remove = []):
+def get_SessionPairs(sessions, max_ndays, manually_remove = []):
+def getPairTasks(dayA, dayB, task):
+def get_StrongTransferPairs(pairs, min_R2, train_size, sigma = None, block_constraints = None, task = None):
+def getNeuralCursorTarget(struct, sigma = None, causal_filter = True, task = None, blocks = None):
+def getFields(struct, fields, task = None, blocks = None):
+def getTrainTest(struct, fields, train_size = 0.67, task = None, blocks = None, shuffle = False, returnFlattened = False):
+
+----- sweep_scripts/testStabilizer.py (first 60 lines) -----
+import numpy as np
+import pandas as pd
+from scipy.io import loadmat
+import matplotlib.pyplot as plt
+import copy, glob, sys, joblib, argparse
+from joblib import Parallel, delayed
+
+import os
+HOME = os.path.expanduser('~')
+
+[sys.path.append(f) for f in glob.glob(HOME + '/projects/nonstationarities/utils/*')]
+from preprocess import DataStruct
+from plotting_utils import figSize
+from lineplots import plotsd
+from session_utils import *
+from recalibration_utils import *
+from click_utils import *
+
+
+
+import sweep_utils
+
+
+# %%%%%%%%%%%% Configurable parameters %%%%%%%%%%%%%%%%%%
+
+baseOpts = dict()
+baseOpts['model']        = 'FactorAnalysis'
+baseOpts['n_components'] = 6
+baseOpts['B']            = 160
+baseOpts['thresh']       = 0.01
+
+
+# %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+parser = argparse.ArgumentParser(description = 'Code for parallelizing stabilizer across session pairs.')
+parser.add_argument('--participant', type = str, help = 'Participant ID (e.g. T5)')
+parser.add_argument('--n_jobs', type = int, help = 'Number of jobs running this script')
+parser.add_argument('--jobID', type = int, help = 'job ID')
+parser.add_argument('--saveDir', type = str, default = './', help = 'Folder for saving scores')
+args  = parser.parse_args()
+
+
+
+# load dataset, add files as a sweep parameter:
+DATA_DIR    = f'/oak/stanford/groups/shenoy/ghwilson/nonstationarities/{args.participant}/session_pairs/'
+SAVE_PATH   = os.path.join(args.saveDir, 'scores_ID_' + str(args.jobID) + '.npy')
+files       = glob.glob(DATA_DIR + '*')
+
+sweepOpts         = dict()
+sweepOpts['file'] = files
+
+
+
+
+
+if __name__ == '__main__':
+    np.random.seed(42)
+
+    # split hyperparams list into chunks and select chunk that corresponds to this job ID
+    sweep_args = sweep_utils.generateArgs(sweepOpts, baseOpts)
+
+----- sweep_scripts/testHMM.py (first 60 lines) -----
+import numpy as np
+import pandas as pd
+from scipy.io import loadmat
+import matplotlib.pyplot as plt
+import copy, glob, sys, joblib, argparse
+from joblib import Parallel, delayed
+
+import os
+HOME = os.path.expanduser('~')
+
+[sys.path.append(f) for f in glob.glob(HOME + '/projects/nonstationarities/utils/*')]
+from preprocess import DataStruct
+from plotting_utils import figSize
+from lineplots import plotsd
+from session_utils import *
+from recalibration_utils import *
+from click_utils import *
+
+from sklearn.linear_model import LinearRegression
+from sklearn.pipeline import Pipeline
+from sklearn.preprocessing import StandardScaler
+from sklearn.model_selection import cross_val_score
+from sklearn.decomposition import FactorAnalysis, PCA
+from sklearn.model_selection import ParameterGrid
+from hmm_utils import HMMRecalibration
+
+
+import sweep_utils
+
+
+
+# %%%%%%%%%%%% Configurable parameters %%%%%%%%%%%%%%%%%%
+
+gridSize     = 20     # already got specified when making the datasets (possible coordinate diffs across sessions)
+stayProb     = 0.999
+probWeighted = 'probWeighted'
+kappa        = 2
+inflection   = 70
+exp          = 0.5
+
+# %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+parser = argparse.ArgumentParser(description = 'Code for optimizing HMM across session pairs.')
+parser.add_argument('--participant', type = str, help = 'Participant ID (e.g. T5)')
+parser.add_argument('--n_jobs', type = int, help = 'Number of jobs running this script')
+parser.add_argument('--jobID', type = int, help = 'job ID')
+parser.add_argument('--saveDir', type = str, default = './', help = 'Folder for saving scores')
+args  = parser.parse_args()
+
+
+# load dataset, add files as a sweep parameter:
+DATA_DIR    = f'/oak/stanford/groups/shenoy/ghwilson/nonstationarities/{args.participant}/session_pairs/'
+SAVE_PATH   = os.path.join(args.saveDir, 'scores_ID_' + str(args.jobID) + '.npy')
+files       = glob.glob(DATA_DIR + '*')
+
+sweepOpts         = dict()
+sweepOpts['file'] = files
+
+
+# generate unchanging arguments for HMM
+
+----- sweep_scripts/test_HMM-Stabilizer.py (first 60 lines) -----
+import numpy as np
+import pandas as pd
+from scipy.io import loadmat
+import matplotlib.pyplot as plt
+import copy, glob, sys, joblib, argparse
+from joblib import Parallel, delayed
+
+import os
+HOME = os.path.expanduser('~')
+
+[sys.path.append(f) for f in glob.glob(HOME + '/projects/nonstationarities/utils/*')]
+from preprocess import DataStruct
+from plotting_utils import figSize
+from lineplots import plotsd
+from session_utils import *
+from recalibration_utils import *
+from click_utils import *
+
+
+
+import sweep_utils
+
+
+# %%%%%%%%%%%% Configurable parameters %%%%%%%%%%%%%%%%%%
+
+
+sweepOpts                 = dict()
+#sweepOpts['model']        = ['PCA', 'FactorAnalysis']
+#sweepOpts['n_components'] = [1, 2, 4, 6, 8, 10, 12, 14]
+#sweepOpts['B']            = [100, 120, 140, 160, 180, 192]
+#weepOpts['thresh']       = [0.01, 0.05, 0.1, 0.5, 1]
+
+
+# %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+parser = argparse.ArgumentParser(description = 'Code for optimizing subspace stabilizer across session pairs.')
+parser.add_argument('--participant', type = str, help = 'Participant ID (e.g. T5)')
+parser.add_argument('--n_jobs', type = int, help = 'Number of jobs running this script')
+parser.add_argument('--jobID', type = int, help = 'job ID')
+parser.add_argument('--saveDir', type = str, default = './', help = 'Folder for saving scores')
+args  = parser.parse_args()
+
+
+
+# load dataset, add files as a sweep parameter:
+DATA_DIR    = f'/oak/stanford/groups/shenoy/ghwilson/nonstationarities/{args.participant}/session_pairs/'
+SAVE_PATH   = os.path.join(args.saveDir, 'scores_ID_' + str(args.jobID) + '.npy')
+files       = glob.glob(DATA_DIR + '*')
+sweepOpts['file'] = files
+
+
+# generate unchanging arguments for stabilizer
+baseOpts = dict()
+baseOpts['model']        = 'FactorAnalysis'
+baseOpts['n_components'] = 6
+baseOpts['B']            = 160
+baseOpts['thresh']       = 0.01
+
+baseOpts['kappa']        = 1
+baseOpts['inflection']   = 0.1
+
+----- first 10 code cells of notebooks/Figure1_NeuralDriftCharacteristics.ipynb -----
+[cell 0]
+%load_ext autoreload
+%autoreload 2
+
+import numpy as np
+from scipy.io import loadmat
+import matplotlib.pyplot as plt
+import seaborn as sns
+from copy import deepcopy
+import glob, sys, os
+import pickle
+
+[sys.path.append(f) for f in glob.glob('../utils/*')]
+from preprocess import *
+from plotting_utils import *
+from lineplots import plotsd
+from stabilizer_utils import *
+from recalibration_utils import *
+from session_utils import *
+
+from CosineTuning import *
+
+from sklearn.linear_model import LinearRegression
+from sklearn.pipeline import Pipeline
+from sklearn.preprocessing import StandardScaler
+from sklearn.model_selection import cross_val_score
+
+
+min_nblocks    = 2
+max_ndays      = 1e99
+participant    = 'T5'
+[cell 1]
+from session_utils import getFields
+
+
+figSize(7, 15)
+np.random.seed(41)
+
+
+# general settings: 
+fields = ['TX', 'cursorPos', 'targetPos']
+task   = None
+blocks = None
+
+# Tuning curve plotting:
+n_bins     = 15
+n_iters    = 1000
+
+
+cos_data = dict()
+cos_data['tuning']     = np.zeros((2, 192, 3))  # r_0 (baseline), alpha (modulation), theta (preferred dir)
+cos_data['curves_old'] = list()
+cos_data['curves_new'] = list()
+cos_data['binned_rates_old'] = list()
+cos_data['binned_rates_new'] = list()
+
+for i, f in enumerate([files[i] for i in range(2)]):
+    dat     = DataStruct(f, causal_filter = 2)
+    results = getFields(dat, fields, task = task, blocks = blocks)
+    
+    for key, value in results.items():
+        results[key] = np.concatenate(value, dtype = object)
+[cell 2]
+# plot results 
+
+figSize(9, 12)
+
+plt.figure()
+for i, ch in enumerate([168, 109, 15, 125]):
+    plt.subplot(2, 2, i + 1)
+
+    for key, color in zip(['old', 'new'], ['r', 'b']):
+
+        ch_preds  = cos_data['curves_' + key][ch].T
+        ch_actual = cos_data['binned_rates_' + key][:, ch, :]
+        
+        plt.fill_between(labels, ch_actual[:, 1], ch_actual[:, 2], color=color, alpha=0.2)
+        plt.plot(labels, ch_preds, c = color, linestyle = '--', label = key)        
+        plt.plot(labels, np.nanmean(ch_actual[:], axis = 1), c = color)
+    
+    plt.legend()
+    plt.title('Channel ' + str(ch) + ' tuning curve', fontweight = 'bold')
+    
+    plt.xlabel('Angle (rad)')
+    plt.ylabel('FR')
+    
+    plt.xticks([0, 6])
+    plt.yticks(np.round(plt.ylim(), 0))
+    
+    ax = plt.gca()
+    ax.spines['top'].set_visible(False)
+    ax.spines['right'].set_visible(False)
+    
+[cell 3]
+def plotAngleDifferences(x, angles, colors, labels = None, alpha = None):
+    '''Plot angular differences across time. Inputs are:
+    
+        x (1D float array)    - nSamples of x-axis values 
+        angles (2D float)     - nSamples x nClasses of angles 
+        colors (1D str array) - nClasses of colors 
+        labels (1D str array) - nClasses of labels
+        
+    '''
+    
+    nClasses = angles.shape[1]
+    
+    if labels == None:
+        labels = [None] * nClasses
+    
+    for i in range(nClasses):
+        y = angles[:, i]
+        plt.scatter(x, y, alpha = alpha, color = colors[i], label = labels[i])
+
+    plt.ylabel('Tuning similarity (Cos $\theta$)')
+    plt.axhline(0, c = 'k', linestyle = '--')
+    plt.ylim([-1, 1])
+    plt.legend()
+[cell 4]
+from joblib import Parallel, delayed
+from sklearn.linear_model import Ridge
+from sklearn.model_selection import GridSearchCV
+import warnings
+
+
+def search_regularization(reg_opts, x_train, y_train):
+    '''Search L2 regularization strengths. Inputs are:
+    
+        reg_opts (list of float) - regularization values to sweep
+        x_train (2D float)       - time x channels of neural activity
+        y_train (2D float)       - time x 2 of intention vectors to predict'''
+    
+    tuned_params = {'alpha' : reg_opts}
+    clf          = GridSearchCV(Ridge(), tuned_params).fit(x_train, y_train)
+    
+    return clf.best_estimator_
+
+
+def train_decoders(train_x, train_y, test_x, test_y, cfg):
+    with warnings.catch_warnings():
+        warnings.filterwarnings('ignore')
+        decoder      = search_regularization(cfg['reg_opts'], train_x, train_y)
+        test_decoder = search_regularization(cfg['reg_opts'], test_x, test_y)
+        score        = decoder.score(test_x, test_y)
+    
+    return decoder, test_decoder, score
+
+
+
+[cell 5]
+# general settings:
+np.random.seed(42)
+cfg = dict()
+
+cfg['task']         = None
+cfg['train_size']   = 0.5
+cfg['sigma']        = 2
+cfg['reg_opts']     = [1e1, 1e3, 1e5, 1e7, 1e9]
+cfg['threshold']    = 300
+cfg['decoder_folder'] = os.path.join(DATA_DIR, 'T5/session_decoders/')
+
+# Results here may look a bit different due to random seed settings for your own data
+# after generating the first time, results will be cached and can be accessed more readily
+# --------------------------------------------------
+uniqueFiles  = np.unique(np.concatenate(pairs))
+dict_list    = Parallel(n_jobs=-1, verbose = 5)(delayed(processSingleSession)(file, cfg) for file in uniqueFiles)
+session_dict = dict()
+
+for key in dict_list[0].keys():
+    session_dict[key] = list()
+    for d in dict_list:
+        session_dict[key].append(d[key])
+        
+        
+# now plot bias index and PD shift angle on test set within-session:
+import pandas as pd 
+
+figSize(5, 10)
+
+plt.subplot(1, 2, 1)
+[cell 6]
+import matplotlib as mpl 
+import matplotlib.cm as cm
+
+norm = mpl.colors.Normalize(vmin=0, vmax=0.5)
+cmap = cm.plasma
+m    = cm.ScalarMappable(norm=norm, cmap= cmap)
+
+
+print('-------- Within-session ---------')
+
+# drop massive outlier
+outlier_idx = 33
+control_bias = np.asarray(session_dict['normalized_bias_index_control'])
+test_bias = np.asarray(session_dict['normalized_bias_index'])
+
+control_bias = np.delete(control_bias, outlier_idx)
+test_bias = np.delete(test_bias, outlier_idx)
+
+mean = np.mean(control_bias)
+SD   = np.std(control_bias)
+print('Normalized bias index (control): {:.3f} +- {:.3f}'.format(mean, SD))
+
+mean = np.mean(test_bias)
+SD   = np.std(test_bias)
+print('Normalized bias index (test): {:.3f} +- {:.3f}'.format(mean, SD))
+
+bias_diffs = test_bias - control_bias
+print('Wilcoxon test of differences: p = {:.3E}'.format(scipy.stats.wilcoxon(bias_diffs)[1]))
+
+
+[cell 7]
+def generatePairData(A_file, B_file, cfg):
+    
+    dict_fields = ['reference date', 'new date', 'days apart', 'encoder angles', 'decoder angles', 'combined decoder angle', 
+               'full recal score', 'meanrecal score', 'norecal score', 'normalized_bias_index']
+    scores_dict = dict()
+    
+    for key in dict_fields:
+        scores_dict[key] = list()
+    
+    # metadata 
+    A_date   = A_file.split('t5.')[1].split('.mat')[0]
+    B_date   = B_file.split('t5.')[1].split('.mat')[0]
+
+    scores_dict['reference date'].append(A_date)
+    scores_dict['new date'].append(B_date)
+    scores_dict['days apart'].append(daysBetween(A_date, B_date))
+
+    A_ind  = np.where(np.in1d(session_dict['dates'], A_date))[0][0]
+    B_ind  = np.where(np.in1d(session_dict['dates'], B_date))[0][0]
+
+    # angular drift metrics
+    
+    encoder_angles, encoder_overall = estimateSubspaceDrift(session_dict['encoders'][A_ind][1:, :], 
+                                                            session_dict['encoders'][B_ind][1:, :])
+    
+    decoder_angles, decoder_overall = estimateSubspaceDrift(session_dict['decoders'][A_ind].coef_, 
+                                                            session_dict['decoders'][B_ind].coef_)
+    
+    
+    scores_dict['encoder angles'].append(encoder_angles)
+[cell 8]
+from joblib import Parallel, delayed
+import pandas as pd
+
+
+dict_list   = Parallel(n_jobs=-1, verbose = 1)(delayed(generatePairData)(*arg, cfg) for arg in pairs)
+scores_dict = pd.DataFrame(dict_list).to_dict()
+
+for key, value in scores_dict.items():
+    scores_dict[key] = np.concatenate(list(value.values()))
+[cell 9]
+import seaborn as sns
+import matplotlib as mpl
+import matplotlib.cm as cm
+
+# define colormap based on R2 value
+norm = mpl.colors.Normalize(vmin=0, vmax=0.5)
+cmap = cm.plasma
+m    = cm.ScalarMappable(norm=norm, cmap= cmap)
+
+# optionally subselect points 
+#subselect = np.logical_and(scores[:, 0] > 0, scores[:, 1] > 0)
+#scores    = np.asarray(scores)
+#subselect = np.arange(scores.shape[0])
+subselect = np.arange(n_pairs)
+
+figSize(10, 20)
+
+plt.subplot(2, 2, 1)
+sns.scatterplot(x = np.log10(scores_dict['days apart']), y = scores_dict['full recal score'])
+sns.scatterplot(x = np.log10(scores_dict['days apart']), y = scores_dict['meanrecal score'])
+plt.legend(['Mean recal', 'Full recal'])
+plt.title('Mean recalibration versus full recalibration')
+plt.xlabel('Days (log10)')
+plt.ylabel('R^2 score')
+
+plt.subplot(2, 2, 2)
+y = np.asarray(scores_dict['meanrecal score']) / np.asarray(scores_dict['full recal score'])
+
+sns.scatterplot(x = np.log10(scores_dict['days apart']), y = y)
+plt.ylim([-1.05, 1.05])
+
+----- first 10 code cells of notebooks/Fig_3_and_Supp_Figs_3_4.ipynb -----
+[cell 0]
+%load_ext autoreload
+%autoreload 2
+
+import numpy as np
+from scipy.io import loadmat
+import matplotlib.pyplot as plt
+import seaborn as sns
+
+import pandas as pd
+from copy import deepcopy
+import glob, re
+import sys, os
+
+[sys.path.append(f) for f in glob.glob('../utils/*')]
+import preprocess, sweep_utils
+from preprocess import DATA_DIR, FIG_DIR
+from plotting_utils import figSize
+from lineplots import plotsd
+from session_utils import *
+from recalibration_utils import *
+from click_utils import *
+
+import sweep_utils
+import resample
+
+    
+METHODS_DICT = dict() 
+METHODS_DICT["HMM"] = {
+        "hyperparameter_names" : ['kappa', 'inflection', 'exp'],
+        "hyperparameter_optima" : [2, 70, 0.5],
+[cell 1]
+# run for training set 
+SWEEP_DIR = f"{DATA_DIR}/T5/methods/"
+methods  = ['HMM', 'Stabilizer', 'HMM-Stabilizer', 'ADAN']
+params   = [['kappa', 'inflection', 'exp'], 
+            ['model', 'n_components', 'B', 'thresh'],
+            ['kappa', 'inflection', 'exp'],
+            ['batch_size', 'g_lr', 'd_lr']]
+
+
+scores = list()
+fields = ['R2_score', 'pearson_r', 'days_apart', 'file', 'meanrecal_R2_score', 'meanrecal_pearson_r',
+         'suprecal_R2_score', 'suprecal_pearson_r', 'norecal_R2_score', 'norecal_pearson_r',]
+
+for m, p in zip(methods, params):
+    print(f"Loading {m} data.... \n")
+    files = glob.glob(os.path.join(SWEEP_DIR, m, 'test/*'))
+        
+    if m == 'HMM':
+        prune = dict(zip(p, [2, 70, 0.5]))
+    elif m == 'Stabilizer':
+        prune = dict(zip(p, ['FactorAnalysis', 6, 160, 0.01]))
+    elif m == 'HMM-Stabilizer':
+        prune = None
+    elif m == 'ADAN':
+        prune = dict(zip(p, [16, 5e-6, 5e-6]))
+    else:
+        raise ValueError('Method not recognized')
+        
+    scores_df = sweep_utils.getSummaryDataFrame(files, p + fields, prune = prune)
+    scores_df = scores_df.sort_values(by = 'file', axis = 0).reset_index()
+[cell 2]
+paired_scores = dict()
+for key in ['file', 'days_apart', 'meanrecal_pearson_r', 'meanrecal_R2_score', 'norecal_pearson_r', 'norecal_R2_score', 'suprecal_pearson_r', 'suprecal_R2_score']:
+    paired_scores[key] = scores[0][key]
+
+# get scores for each approach
+for method, score in zip(methods, scores):
+    paired_scores[method + '_pearson_r'] = score['pearson_r']
+    paired_scores[method + '_R2_score'] = score['R2_score']
+    
+# get score differences:
+for method1, score1 in zip(methods, scores): 
+    for method2, score2 in zip(methods, scores): 
+        if method1 != method2:
+            paired_scores[method1 + '_vs_' + method2] = score1['pearson_r'] - score2['pearson_r']
+
+paired_scores = pd.DataFrame(paired_scores)
+
+# nitpick -- drop 2018.04.09 as massive electrical artifact throwing off everything for this day (!!)
+paired_scores = paired_scores[~paired_scores["file"].str.contains("2018.04.09")]
+[cell 3]
+import matplotlib as mpl
+import numpy as np
+import pandas as pd
+import scipy.stats
+import seaborn as sns
+import matplotlib.pyplot as plt
+
+def makeBarPlot(df: pd.DataFrame, metric: str, lims: tuple[float, float], alpha: float = None, save_fname: str = None):
+    """Make a plot of the various approaches."""
+    fields = ['meanrecal', 'Stabilizer', 'ADAN', 'HMM', 'HMM-Stabilizer']
+    colors = ['k', 'orange', 'r', 'blue', 'purple']
+
+    # Build a long-form DataFrame of (Method, Fraction)
+    frac_df = pd.DataFrame({
+        field: np.maximum(df[f"{field}_{metric}"] / df[f"suprecal_{metric}"], 0)
+        for field in fields
+    })
+    frac_long = frac_df.melt(var_name='Method', value_name='Fraction')
+
+    # Print medians & IQRs
+    stats = frac_long.groupby('Method')['Fraction'].agg(
+        median='median',
+        q25=lambda x: np.percentile(x, 25),
+        q75=lambda x: np.percentile(x, 75)
+    )
+    print(stats)
+
+    # Pairwise Wilcoxon tests
+    for i, f1 in enumerate(fields):
+        for f2 in fields[:i]:
+[cell 4]
+metric = 'pearson_r'
+fields = ['meanrecal', 'Stabilizer', 'ADAN', 'HMM', 'HMM-Stabilizer']
+normalize_heatmap = True
+
+heatmap_lims = [0, 1]
+scatter_lims = [-0.1, 1.35]
+alpha        = 0.3
+save_fname = FIG_DIR + f'/comparisons/Fig4_{metric}_plots'
+pearson_r_thresh = 0.15**0.5
+
+
+fields = [x + f'_{metric}' for x in fields]
+dates  = np.unique(np.concatenate([re.findall(r'(\d+.\d+.\d+)', x) for x in paired_scores['file']]))
+days   = np.asarray([daysBetween(dates[0], x) for x in dates])
+
+performance_mats = np.zeros((len(dates), len(dates), len(fields)))
+time_mat = np.zeros((len(dates), len(dates)))
+for idx, file in enumerate(paired_scores['file']):
+    file_dates = re.findall(r'(\d+.\d+.\d+)', file)
+
+    i = np.where(dates == file_dates[0])[0][0]
+    j = np.where(dates == file_dates[1])[0][0]
+    
+        
+    performance_mats[i, j, :] = paired_scores.iloc[idx][fields]
+    performance_mats[j, i, :] = performance_mats[i, j, :]
+    
+    if normalize_heatmap:
+        performance_mats[i, j, :] /= paired_scores.iloc[idx]['suprecal_' + metric]
+        performance_mats[j, i, :] /= paired_scores.iloc[idx]['suprecal_' + metric]
+[cell 5]
+im = plt.imshow(time_mat, cmap='plasma_r')
+plt.clim([0, 600])
+plt.colorbar()
+plt.xlabel('Days')
+ax = plt.gca()
+ax.set_xticks([0, 20, 40, 60], days[[0, 20, 40, 60]])
+ax.set_yticks([0, 20, 40, 60], days[[0, 20, 40, 60]])
+
+plt.savefig(save_fname + '_timeapart_heatmap', format = 'pdf')
+[cell 6]
+def makePairedScoresPlot(df, pairs, metric, lims, cmap = 'autumn', save_fname = None):
+
+    for i, pair in enumerate(pairs):
+        plt.subplot(3, 3, i + 1)
+        plt.plot(lims, lims, color = 'k')
+        
+        df_clipped = df[df.suprecal_R2_score > -1e10]
+        
+        x_vals = df_clipped[pair[0] + '_' + metric]
+        y_vals = df_clipped[pair[1] + '_' + metric]
+        
+        plt.scatter(x_vals, y_vals, c = np.log10(df_clipped['days_apart']), cmap = cmap)
+        plt.xlim(lims)
+        plt.ylim(lims)
+        plt.xticks(lims)
+        plt.yticks(lims)
+        
+        plt.xlabel(pair[0] + f' {metric}')
+        plt.ylabel(pair[1] + f' {metric}')
+        
+        plt.text(lims[0] + 0.02, lims[1] - 0.04, 'Instances better: {}/{}'.format(sum(y_vals > x_vals), len(x_vals)), fontsize = 8)
+        plt.text(lims[0] + 0.02, lims[1] - 0.01, 'Median improvement (%): {:.2f}'.format(100 * np.median((y_vals - x_vals) / x_vals)), fontsize = 8)
+        plt.text(lims[0] + 0.02, lims[1] - 0.07, 'p = {:.2f}'.format(scipy.stats.wilcoxon(y_vals, x_vals)[1]), fontsize = 8)
+
+        
+        ax = plt.gca()
+        ax.spines['top'].set_visible(False)
+        ax.spines['right'].set_visible(False)
+
+    if save_fname is not None:
+[cell 7]
+metric      = 'pearson_r'
+lims        = [0.3, 0.8]
+cmap        = 'autumn'
+save_fname  = os.path.join(FIG_DIR, f'comparisons/scatters_{metric}')
+pearson_r_thresh = 0.15**0.5
+
+
+# Base models
+pairs = [['meanrecal', 'Stabilizer'], ['meanrecal', 'ADAN'], ['meanrecal', 'HMM'],
+         ['Stabilizer', 'HMM'], ['Stabilizer', 'ADAN'], ['ADAN', 'HMM'], 
+        ['Stabilizer', 'HMM-Stabilizer'], ['HMM', 'HMM-Stabilizer'], ['HMM-Stabilizer', 'suprecal']]
+
+scores_subset = paired_scores[paired_scores['meanrecal_pearson_r'] > pearson_r_thresh]
+
+# pearson r:
+figSize(12, 12)
+print('Pearson r')
+makePairedScoresPlot(scores_subset, pairs, metric = metric, lims = lims, cmap = cmap, save_fname = save_fname)
+
+# R2 score:
+metric     = 'R2_score'
+lims       = [-0.2, 0.6]
+save_fname = os.path.join(FIG_DIR, f'comparisons/scatters_{metric}')
+
+figSize(12, 12)
+print('R2 score')
+makePairedScoresPlot(scores_subset, pairs, metric = metric, lims = lims, cmap = cmap, save_fname = save_fname)
+[cell 8]
+# TODO: NOT AN ISSUE HERE BUT IN GENERAL YOU NEED TO NORMALIZE MEDIAN IMPROVMENET BY ABS(REF), NOT REF
+# e.g. (A - B) / np.abs(B) 
+
+metric = 'pearson_r'
+pearson_r_thresh = 0.15**0.5
+remove_outliers  = True
+
+fields        = [x + metric for x in ['norecal_', 'meanrecal_', 'Stabilizer_', 'HMM_', 'ADAN_', 'HMM-Stabilizer_', 'suprecal_']]
+scores_subset = paired_scores[paired_scores['meanrecal_pearson_r'] > pearson_r_thresh]
+
+if remove_outliers:
+    scores_subset = scores_subset[scores_subset.suprecal_R2_score > -1e10]
+
+for i, field1 in enumerate(fields):
+    print('---------------', field1, '----------------')
+    for j, field2 in enumerate(fields):
+        if j > i:
+            print(field1, 'vs', field2, ':')
+            mean = np.mean(scores_subset[field1] - scores_subset[field2])
+            std  = np.std(scores_subset[field1] - scores_subset[field2])
+            print('Difference (mean +- SD): ', np.round(mean, 3),
+                 '+-', np.round(std, 3)) 
+            print('Number of instances worse than', field2, ':', sum((scores_subset[field1] - scores_subset[field2]) < 0),
+                  '/', len(scores_subset[field1]))
+            print('\n')
+[cell 9]
+from CosineTuning import fitEncodingMatrix, getAngles
+from sklearn.linear_model import Lasso
+
+min_nblocks = 2
+FILE_DIR    = os.path.join(DATA_DIR, 'T5/raw_data/')
+
+
+filelist    = glob.glob(FILE_DIR + 'historical/*')
+filelist.extend(glob.glob(FILE_DIR + 'new/*'))
+
+block_constraints = getBlockConstraints(FILE_DIR)
+filelist          = get_Sessions(filelist, min_nblocks,  block_constraints = block_constraints)
+
+===== precomputed method results (T5/methods) =====
+
+[Stabilizer] 900 score files
+T5/methods/Stabilizer/Stabilizersweep/scores_ID_0.npy
+scores: array (158,) object
+  scores[0]: dict with 14 keys ['B', 'file', 'model', 'n_components', 'thresh', 'R2_score', 'pearson_r', 'days_apart', 'norecal_R2_score', 'norecal_pearson_r', 'meanrecal_R2_score', 'meanrecal_pearson_r']
+    B: int 80
+    file: str /oak/stanford/groups/shenoy/ghwilson/nonstationarities/T5/train/2016.12.08_to_20
+    model: str PCA
+    n_components: int 2
+    thresh: float 1e-05
+    R2_score: float64 0.08807958067920463
+
+[HMM] 900 score files
+T5/methods/HMM/HMMsweep/scores_ID_0.npy
+scores: array (70,) object
+  scores[0]: dict with 18 keys ['exp', 'file', 'inflection', 'kappa', 'probWeighted', 'pStateStart', 'stateTrans', 'gridSize', 'R2_score', 'pearson_r', 'days_apart', 'norecal_R2_score']
+    exp: float 0.01
+    file: str /oak/stanford/groups/shenoy/ghwilson/nonstationarities/T5/train/2016.12.08_to_20
+    inflection: float 0.1
+    kappa: float 0.5
+    probWeighted: str probWeighted
+    pStateStart: array (400, 1) float64 values [0.0025, 0.0025, 0.0025, 0.0025, 0.0025, 0.0025]
+
+[HMM-Stabilizer] 400 score files
+T5/methods/HMM-Stabilizer/HMMStabilizersweep/scores_ID_0.npy
+scores: array (2,) object
+  scores[0]: dict with 21 keys ['file', 'model', 'n_components', 'B', 'thresh', 'kappa', 'inflection', 'exp', 'probWeighted', 'pStateStart', 'stateTrans', 'gridSize']
+    file: str /oak/stanford/groups/shenoy/ghwilson/nonstationarities/T5/train/2016.12.08_to_20
+    model: str FactorAnalysis
+    n_components: int 6
+    B: int 160
+    thresh: float 0.01
+    kappa: float 2.0
+
+[ADAN] 1810 score files
+T5/methods/ADAN/ADANsweep/scores_ID_0.npy
+scores: array (1,) object
+  scores[0]: dict with 17 keys ['batch_size', 'd_lr', 'file', 'g_lr', 'n_epochs', 'spike_dim', 'latent_dim', 'emg_dim', 'R2_score', 'pearson_r', 'days_apart', 'norecal_R2_score']
+    batch_size: int 8
+    d_lr: float 1e-06
+    file: str /oak/stanford/groups/shenoy/ghwilson/nonstationarities/T5/session_pairs/2019.05.
+    g_lr: float 1e-06
+    n_epochs: int 200
+    spike_dim: int 192

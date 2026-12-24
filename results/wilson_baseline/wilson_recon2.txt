@@ -1,0 +1,1202 @@
+
+=================== sweep_scripts/testStabilizer.py ===================
+   1  import numpy as np
+   2  import pandas as pd
+   3  from scipy.io import loadmat
+   4  import matplotlib.pyplot as plt
+   5  import copy, glob, sys, joblib, argparse
+   6  from joblib import Parallel, delayed
+   7  
+   8  import os
+   9  HOME = os.path.expanduser('~')
+  10  
+  11  [sys.path.append(f) for f in glob.glob(HOME + '/projects/nonstationarities/utils/*')]
+  12  from preprocess import DataStruct
+  13  from plotting_utils import figSize
+  14  from lineplots import plotsd
+  15  from session_utils import *
+  16  from recalibration_utils import *
+  17  from click_utils import *
+  18  
+  19  
+  20  
+  21  import sweep_utils
+  22  
+  23  
+  24  # %%%%%%%%%%%% Configurable parameters %%%%%%%%%%%%%%%%%%
+  25  
+  26  baseOpts = dict()
+  27  baseOpts['model']        = 'FactorAnalysis'
+  28  baseOpts['n_components'] = 6
+  29  baseOpts['B']            = 160
+  30  baseOpts['thresh']       = 0.01
+  31  
+  32  
+  33  # %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+  34  
+  35  parser = argparse.ArgumentParser(description = 'Code for parallelizing stabilizer across session pairs.')
+  36  parser.add_argument('--participant', type = str, help = 'Participant ID (e.g. T5)')
+  37  parser.add_argument('--n_jobs', type = int, help = 'Number of jobs running this script')
+  38  parser.add_argument('--jobID', type = int, help = 'job ID')
+  39  parser.add_argument('--saveDir', type = str, default = './', help = 'Folder for saving scores')
+  40  args  = parser.parse_args()
+  41  
+  42  
+  43  
+  44  # load dataset, add files as a sweep parameter:
+  45  DATA_DIR    = f'/oak/stanford/groups/shenoy/ghwilson/nonstationarities/{args.participant}/session_pairs/'
+  46  SAVE_PATH   = os.path.join(args.saveDir, 'scores_ID_' + str(args.jobID) + '.npy')
+  47  files       = glob.glob(DATA_DIR + '*')
+  48  
+  49  sweepOpts         = dict()
+  50  sweepOpts['file'] = files
+  51  
+  52  
+  53  
+  54  
+  55  
+  56  if __name__ == '__main__':
+  57      np.random.seed(42)
+  58  
+  59      # split hyperparams list into chunks and select chunk that corresponds to this job ID
+  60      sweep_args = sweep_utils.generateArgs(sweepOpts, baseOpts)
+  61      sweep_args = np.array_split(sweep_args, args.n_jobs)[args.jobID]  # hack to fix remaining jobs
+  62      
+  63      print('*****Stabilizer sweep*****')
+  64      print('Number of jobs: ', len(sweep_args))
+  65      print('Number of CPUs: ', joblib.cpu_count())
+  66      print('Running...')
+  67  
+  68      # if we have multiple CPUs, take advantage of them:
+  69      if joblib.cpu_count() == 1:
+  70          scores = list()
+  71          for arg in sweep_args:
+  72              scores.append(sweep_utils.test_Stabilizer(arg))
+  73      else:
+  74          scores = Parallel(n_jobs=-1, verbose = 0)(delayed(sweep_utils.test_Stabilizer)(arg) for arg in sweep_args)
+  75  
+  76      np.save(SAVE_PATH, scores)
+  77      
+  78      
+  79     
+  80  
+  81  
+  82  
+  83  
+  84  
+  85  
+  86  
+  87  
+  88  
+
+=================== sweep_scripts/testHMM.py ===================
+   1  import numpy as np
+   2  import pandas as pd
+   3  from scipy.io import loadmat
+   4  import matplotlib.pyplot as plt
+   5  import copy, glob, sys, joblib, argparse
+   6  from joblib import Parallel, delayed
+   7  
+   8  import os
+   9  HOME = os.path.expanduser('~')
+  10  
+  11  [sys.path.append(f) for f in glob.glob(HOME + '/projects/nonstationarities/utils/*')]
+  12  from preprocess import DataStruct
+  13  from plotting_utils import figSize
+  14  from lineplots import plotsd
+  15  from session_utils import *
+  16  from recalibration_utils import *
+  17  from click_utils import *
+  18  
+  19  from sklearn.linear_model import LinearRegression
+  20  from sklearn.pipeline import Pipeline
+  21  from sklearn.preprocessing import StandardScaler
+  22  from sklearn.model_selection import cross_val_score
+  23  from sklearn.decomposition import FactorAnalysis, PCA
+  24  from sklearn.model_selection import ParameterGrid
+  25  from hmm_utils import HMMRecalibration
+  26  
+  27  
+  28  import sweep_utils
+  29  
+  30  
+  31  
+  32  # %%%%%%%%%%%% Configurable parameters %%%%%%%%%%%%%%%%%%
+  33  
+  34  gridSize     = 20     # already got specified when making the datasets (possible coordinate diffs across sessions)
+  35  stayProb     = 0.999
+  36  probWeighted = 'probWeighted'
+  37  kappa        = 2
+  38  inflection   = 70
+  39  exp          = 0.5
+  40  
+  41  # %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+  42  
+  43  parser = argparse.ArgumentParser(description = 'Code for optimizing HMM across session pairs.')
+  44  parser.add_argument('--participant', type = str, help = 'Participant ID (e.g. T5)')
+  45  parser.add_argument('--n_jobs', type = int, help = 'Number of jobs running this script')
+  46  parser.add_argument('--jobID', type = int, help = 'job ID')
+  47  parser.add_argument('--saveDir', type = str, default = './', help = 'Folder for saving scores')
+  48  args  = parser.parse_args()
+  49  
+  50  
+  51  # load dataset, add files as a sweep parameter:
+  52  DATA_DIR    = f'/oak/stanford/groups/shenoy/ghwilson/nonstationarities/{args.participant}/session_pairs/'
+  53  SAVE_PATH   = os.path.join(args.saveDir, 'scores_ID_' + str(args.jobID) + '.npy')
+  54  files       = glob.glob(DATA_DIR + '*')
+  55  
+  56  sweepOpts         = dict()
+  57  sweepOpts['file'] = files
+  58  
+  59  
+  60  # generate unchanging arguments for HMM 
+  61  nStates = gridSize**2
+  62  baseOpts                 = dict()
+  63  baseOpts['kappa']        = kappa
+  64  baseOpts['inflection']   = inflection
+  65  baseOpts['exp']          = exp
+  66  baseOpts['probWeighted'] = probWeighted
+  67  baseOpts['pStateStart']  = np.zeros((nStates,1)) + 1/nStates
+  68  baseOpts['stateTrans']   = np.eye(nStates)*stayProb 
+  69  baseOpts['gridSize']     = gridSize
+  70  
+  71  for x in range(nStates):
+  72      idx                            = np.setdiff1d(np.arange(nStates), x)
+  73      baseOpts['stateTrans'][x, idx] = (1-stayProb)/(nStates-1)
+  74  
+  75      
+  76  if __name__ == '__main__':
+  77      np.random.seed(42)
+  78      
+  79      # split hyperparams list into chunks and select chunk that corresponds to this job ID
+  80      sweep_args = sweep_utils.generateArgs(sweepOpts, baseOpts)
+  81      sweep_args = np.array_split(sweep_args, args.n_jobs)[args.jobID]
+  82  
+  83      print('Number of jobs: ', len(sweep_args))
+  84      print('Number of CPUs: ', joblib.cpu_count())
+  85      print('Running...')
+  86      
+  87   
+  88      # if we have multiple CPUs, take advantage of them:
+  89      if joblib.cpu_count() == 1:
+  90          scores = list()
+  91          for arg in sweep_args:
+  92              scores.append(sweep_utils.test_HMM(arg))
+  93      else:
+  94          scores = Parallel(n_jobs=-1, verbose = 0)(delayed(sweep_utils.test_HMM)(arg) for arg in sweep_args)
+  95      print('Done.')
+  96      
+  97      np.save(SAVE_PATH, scores)
+  98  
+  99  
+ 100  
+ 101  
+ 102  
+ 103  
+ 104  
+ 105  
+ 106  
+ 107  
+ 108  
+ 109  
+ 110  
+ 111  
+ 112  
+ 113  
+ 114  
+ 115  
+ 116  
+ 117  
+ 118  
+ 119  
+
+=================== utils/preprocessing/sweep_utils.py ===================
+   1  import numpy as np
+   2  import pandas as pd
+   3  from scipy.io import loadmat
+   4  import matplotlib.pyplot as plt
+   5  import seaborn as sns
+   6  import copy, glob, sys, joblib, argparse
+   7  from joblib import Parallel, delayed
+   8  
+   9  import os, re
+  10  HOME = os.path.expanduser('~')
+  11  
+  12  [sys.path.append(f) for f in glob.glob(HOME + '/projects/nonstationarities/utils/*')]
+  13  from preprocess import DataStruct
+  14  import preprocess
+  15  from plotting_utils import figSize
+  16  from lineplots import plotsd
+  17  from session_utils import *
+  18  from recalibration_utils import *
+  19  from click_utils import *
+  20  
+  21  import sklearn, scipy 
+  22  from sklearn.linear_model import LinearRegression
+  23  from sklearn.pipeline import Pipeline
+  24  from sklearn.preprocessing import StandardScaler
+  25  from sklearn.model_selection import cross_val_score
+  26  from sklearn.decomposition import FactorAnalysis, PCA
+  27  from sklearn.model_selection import ParameterGrid
+  28  
+  29  from hmm_utils import HMMRecalibration
+  30  from stabilizer_utils import *
+  31  #from adan_utils import *
+  32  
+  33  #import tensorflow.compat.v1 as tf
+  34  from numba import cuda
+  35  from tqdm import notebook
+  36  
+  37  
+  38  
+  39  
+  40  def generateArgs(sweepOpts, baseOpts):
+  41      '''Generates list of arguments for parallelizing adaptation runs across parameters.
+  42         Inputs are:
+  43         
+  44             sweepOpts (dict) - parameters to sweep
+  45             baseOpts (dict)  - unchanging settings '''
+  46      
+  47      args_list = list()
+  48      grid      = ParameterGrid(sweepOpts)
+  49      
+  50      for arg_dict in grid:
+  51          args_list.append({**arg_dict, **baseOpts})
+  52      return args_list
+  53  
+  54  
+  55  def makeScoreDict(decoder, test_x, test_y, arg, pair_data):
+  56      '''Helper function that generates output dictionary for all 
+  57         test_XXX() functions. '''
+  58      
+  59      pred      = decoder.predict(test_x)
+  60      r2_score  = sklearn.metrics.r2_score(test_y, pred)
+  61      pearson_r = scipy.stats.pearsonr(test_y.flatten(), pred.flatten())[0]
+  62      
+  63      score_dict = dict(arg)
+  64      score_dict['R2_score']           = r2_score                         # record model R2
+  65      score_dict['pearson_r']          = pearson_r                        # and pearson r (in case of just gain difference)
+  66      score_dict['days_apart']         = pair_data['days_apart']          # days between sessions
+  67      
+  68      # no recalibration whatsoever
+  69      score_dict['norecal_R2_score']  = pair_data['norecal_R2_score']
+  70      score_dict['norecal_pearson_r'] = pair_data['norecal_pearson_r']
+  71      
+  72      # mean recalibration only 
+  73      score_dict['meanrecal_R2_score'] = pair_data['meanrecal_R2_score']      
+  74      score_dict['meanrecal_pearson_r']= pair_data['meanrecal_pearson_r'] 
+  75      
+  76      # full supervised recalibration 
+  77      score_dict['suprecal_R2_score']  = pair_data['suprecal_R2_score']
+  78      score_dict['suprecal_pearson_r'] = pair_data['suprecal_pearson_r']
+  79  
+  80      return score_dict
+  81  
+  82  
+  83  def formatJobOutput(f, prune = None):
+  84      raw = np.load(f, allow_pickle = True)
+  85      df  = pd.DataFrame([x for x in raw])
+  86      
+  87      if prune is not None and not df.empty:
+  88          df = get_subsetDF(df, prune)
+  89      
+  90      return df
+  91  
+  92  def getSummaryDataFrame(files, fields = None, prune = None, int_encode_files = False):
+  93      '''Format list of output files from test_XXX() calls in batchSweep.sh
+  94         Returns as a pandas dataframe. Inputs are:
+  95         
+  96             files (list of str)  - files to process 
+  97             fields (list of str) - rows to subselect
+  98             prune (dict)         - dictionary restricting rows of dataframes 
+  99                                    based on specified values; keys correspond to
+ 100                                    column labels, values to desired column value'''
+ 101      
+ 102      scores = list()
+ 103      # avoid doing all at once to avoid overusing memory (slower but no crashes)
+ 104      for i, f in enumerate(files):
+ 105          formatted = formatJobOutput(f, prune)
+ 106          
+ 107          if fields is not None and not formatted.empty:
+ 108              try:
+ 109                  formatted = formatted[fields]
+ 110              except:
+ 111                  print('Failure: field not found in ', f)
+ 112              
+ 113          # if true, encode file field with integer tuple to represent dates 
+ 114          # (for cutting down on memory usage by string encoding) 
+ 115          columns = formatted.columns.values.tolist()
+ 116          if int_encode_files:
+ 117              if 'file' not in columns:
+ 118                  raise ValueError('Column \'files\' not in df but file int encoding requested.')
+ 119              else: 
+ 120                  init = '2016.09.26'
+ 121                  formatted['file'] = formatted['file'].apply(lambda x: [preprocess.daysBetween(x.split('_to_')[0], init),
+ 122                                                                         preprocess.daysBetween(x.split('_to_')[1], init)] )
+ 123          
+ 124          scores.append(formatted)
+ 125  
+ 126      df = pd.concat(scores).reset_index()
+ 127      
+ 128      if 'days_apart' not in df.columns:
+ 129          df['days_apart'] = df.apply(lambda row: get_time_difference(row['file']), axis=1)
+ 130  
+ 131      return df
+ 132  
+ 133  
+ 134  def get_subsetDF(df, query_dict):
+ 135      '''Subselect pd dataframe based on arbitrary column values.'''
+ 136      
+ 137      df_copy = copy.deepcopy(df)
+ 138      for key, value in query_dict.items():
+ 139          df_copy = df_copy.loc[(df_copy[key] == value)]
+ 140      
+ 141      return df_copy
+ 142  
+ 143  
+ 144  def makeStripPlot(df, opt_dict, sweep_dict, var):
+ 145      
+ 146      opt_copy = dict(opt_dict)
+ 147      opt_copy.pop(var)
+ 148      
+ 149      opt_idx = np.where(sweep_dict[var] == opt_dict[var])[0][0]
+ 150      
+ 151      sns_arr          = get_subsetDF(df, opt_copy)
+ 152      palette          = ['k'] * len(sweep_dict[var])
+ 153      palette[opt_idx] = 'r'
+ 154      
+ 155      sns.stripplot(data = sns_arr, x = var, y = 'R2_score', hue = var, 
+ 156                    palette = palette, orient = 'v', alpha = 0.6)
+ 157      plt.legend([], [], frameon = False)
+ 158  
+ 159      plt.ylim([-1, 1])
+ 160      plt.xlabel(var, fontsize = 12)
+ 161      plt.ylabel('$R^2$', fontsize = 12)
+ 162      plt.title('Varying ' + var)
+ 163      
+ 164      
+ 165      
+ 166  
+ 167  
+ 168  
+ 169  
+ 170  
+ 171  
+ 172  def test_HMM(arg):
+ 173      '''Test HMM using generated session pairs dataset. Input <arg> is 
+ 174         dictionary with key-value pairs:
+ 175  
+ 176          'file'         : (str)          - path to session pair data to load
+ 177          'probWeighted' : (float or str) - probability threshold or 'probWeighted'
+ 178          'pStateStart'  : (2D float)     - nStates x 1 of prior target probabilities
+ 179          'stateTrans'   : (2D float)     - state transition matrix 
+ 180          'kappa'
+ 181          'inflection'
+ 182          'exp'         '''
+ 183     
+ 184      pair_data = np.load(arg['file'], allow_pickle = True).item()
+ 185      
+ 186      # make target states - pull screen bounds from pair_data file, get gridSize from args:
+ 187      X_min, X_max, Y_min, Y_max = pair_data['B_screenBounds']
+ 188      X_loc,Y_loc                = np.meshgrid(np.linspace(X_min, X_max, arg['gridSize']), np.linspace(Y_min, Y_max, arg['gridSize']))
+ 189      targLocs                   = np.vstack([np.ravel(X_loc), np.ravel(Y_loc[:])]).T
+ 190      
+ 191      # define HMM 
+ 192      HMM = HMMRecalibration(arg['stateTrans'], targLocs, arg['pStateStart'], arg['kappa'], 
+ 193                                   adjustKappa = lambda dist : 1 / (1 + np.exp(-1 * (dist - arg['inflection']) *arg['exp'])))
+ 194      
+ 195      decoder           = copy.deepcopy(pair_data['A_decoder'])
+ 196      train_neural      = [pair_data['B_train_neural']]
+ 197      train_cursorPos   = [pair_data['B_train_cursor']]
+ 198      test_neural       = np.vstack(pair_data['B_test_neural'])
+ 199      test_targvec      = np.vstack(pair_data['B_test_targvec'])
+ 200      
+ 201      new_decoder, prob = HMM.recalibrate(decoder, train_neural, train_cursorPos, probThreshold = arg['probWeighted'],
+ 202                                         return_viterbi_prob = True)
+ 203      score_dict        = makeScoreDict(new_decoder, test_neural, test_targvec, arg, pair_data)
+ 204      
+ 205      score_dict['viterbi_prob'] = prob
+ 206      
+ 207      return score_dict
+ 208  
+ 209          
+ 210  def test_Stabilizer(arg):
+ 211      '''Test subspace stabilizer using generated session pairs dataset. Input <arg> is 
+ 212         dictionary with key-value pairs:
+ 213  
+ 214          'model'
+ 215          'n_components'
+ 216          'B'
+ 217          'thresh'
+ 218          'A_[train/test]_neural'
+ 219          'A_[train/test]_targvec'
+ 220          '''
+ 221      pair_data = np.load(arg['file'], allow_pickle = True).item()
+ 222      
+ 223      # data for building latent decoder
+ 224      A_train_neural      = pair_data['A_train_neural']
+ 225      A_train_targvec     = pair_data['A_train_targvec']
+ 226      
+ 227      # data for performing realignment
+ 228      B_train_neural      = pair_data['B_train_neural']
+ 229      B_train_targvec     = pair_data['B_train_targvec']
+ 230      
+ 231      # data for testing
+ 232      B_test_neural       = np.vstack(pair_data['B_test_neural'])
+ 233      B_test_targvec      = np.vstack(pair_data['B_test_targvec'])
+ 234      
+ 235      # fit dimensionality reduction method to train latent decoder:
+ 236      stab                 = Stabilizer(arg['model'], arg['n_components'])
+ 237      stab.fit_ref(A_train_neural, conditionAveraged = False)
+ 238      A_train_latent       = stab.ref_model.transform(A_train_neural)
+ 239      latent_decoder       =  LinearRegression(normalize = False).fit(A_train_latent, A_train_targvec)
+ 240  
+ 241      # now fit to new day, find mapping, and test mapped data:         
+ 242      stab.fit_new(B_train_neural, B = arg['B'], thresh = arg['thresh'], conditionAveraged = False)
+ 243      B_test_latent  = stab.transform(B_test_neural)
+ 244      score_dict     = makeScoreDict(latent_decoder, B_test_latent, B_test_targvec, arg, pair_data)
+ 245      
+ 246      return score_dict
+ 247  
+ 248  
+ 249  def test_HMM_Stabilizer(arg):
+ 250      '''Test subspace stabilizer using generated session pairs dataset. Input <arg> is 
+ 251         dictionary with key-value pairs:
+ 252          '''
+ 253      
+ 254      
+ 255      #%%%%%%%%% recalibrate decoder using subspace realignment %%%%%%%%%%%%%%%
+ 256      pair_data = np.load(arg['file'], allow_pickle = True).item()
+ 257      
+ 258      # data for building latent decoder
+ 259      A_train_neural      = pair_data['A_train_neural']
+ 260      A_train_targvec     = pair_data['A_train_targvec']
+ 261      
+ 262      # data for performing realignment
+ 263      B_train_neural      = pair_data['B_train_neural']
+ 264      B_train_targvec     = pair_data['B_train_targvec']
+ 265      
+ 266      # data for testing
+ 267      B_test_neural       = np.vstack(pair_data['B_test_neural'])
+ 268      B_test_targvec      = np.vstack(pair_data['B_test_targvec'])
+ 269      
+ 270      # fit dimensionality reduction method to train latent decoder:
+ 271      stab                 = Stabilizer(arg['model'], arg['n_components'])
+ 272      stab.fit_ref(A_train_neural, conditionAveraged = False)
+ 273      A_train_latent       = stab.ref_model.transform(A_train_neural)
+ 274      latent_decoder       = LinearRegression(fit_intercept = False, normalize = False).fit(A_train_latent, A_train_targvec)
+ 275  
+ 276      # now fit to new day, find mapping, and test mapped data:         
+ 277      stab.fit_new(B_train_neural, B = arg['B'], thresh = arg['thresh'], conditionAveraged = False)
+ 278      G                  = stab.getNeuralToLatentMap(stab.new_model)
+ 279      stabilized_decoder = latent_decoder.coef_.dot(G.dot(stab.R).T) # X --> Z' --> Z ---> Y
+ 280      
+ 281              
+ 282      # make target states - pull screen bounds from pair_data file, get gridSize from args:
+ 283      X_min, X_max, Y_min, Y_max = pair_data['B_screenBounds']
+ 284      X_loc,Y_loc                = np.meshgrid(np.linspace(X_min, X_max, arg['gridSize']), 
+ 285                                               np.linspace(Y_min, Y_max, arg['gridSize']))
+ 286      targLocs                   = np.vstack([np.ravel(X_loc), np.ravel(Y_loc[:])]).T
+ 287      
+ 288      HMM = HMMRecalibration(arg['stateTrans'], targLocs, arg['pStateStart'], arg['kappa'], 
+ 289                                   adjustKappa = lambda dist : 1 / (1 + np.exp(-1 * (dist - arg['inflection']) *arg['exp'])))
+ 290         
+ 291      decoder           = copy.deepcopy(pair_data['A_decoder'])
+ 292      train_neural      = [pair_data['B_train_neural']]
+ 293      train_cursorPos   = [pair_data['B_train_cursor']]
+ 294      test_neural       = np.vstack(pair_data['B_test_neural'])
+ 295      test_targvec      = np.vstack(pair_data['B_test_targvec'])
+ 296      
+ 297      HMM_decoder = HMM.recalibrate(decoder, train_neural, train_cursorPos, probThreshold = arg['probWeighted'],
+ 298                                    return_viterbi_prob = False)
+ 299      
+ 300      new_decoder            = LinearRegression(fit_intercept = False, normalize = False)
+ 301      new_decoder.coef_      = (stabilized_decoder + HMM_decoder.coef_) / 2 
+ 302      new_decoder.intercept_ = 0
+ 303      score_dict             = makeScoreDict(new_decoder, B_test_neural, test_targvec, arg, pair_data)
+ 304      
+ 305      return score_dict
+ 306  
+ 307  
+ 308  def test_ADAN(arg, model_folder):
+ 309      '''Test subspace stabilizer using generated session pairs dataset. Input <arg> is 
+ 310         dictionary with key-value pairs: '''
+ 311      
+ 312  
+ 313      # load tf model file (use /session_pairs/ bc pickled files have compatible sklearn models)
+ 314      model_date  = re.search(r'(\d+.\d+.\d+)', arg['file']).group(0)
+ 315      model_dir   = os.path.join(model_folder, model_date)
+ 316      tf.reset_default_graph()
+ 317  
+ 318      g       = tf.train.import_meta_graph(os.path.join(model_dir, 'decoder.meta'))
+ 319      graph   = tf.get_default_graph()
+ 320      spike   = graph.get_tensor_by_name("spike:0")
+ 321      emg_hat =  graph.get_tensor_by_name(name="emg_hat:0")
+ 322  
+ 323      input_day0 = tf.placeholder(tf.float32, (None, arg['spike_dim']), name='input_day0')
+ 324      input_dayk = tf.placeholder(tf.float32, (None, arg['spike_dim']), name='input_dayk')
+ 325  
+ 326      # load pickled data
+ 327      arg['file'] = arg['file'].replace('/train/', '/session_pairs/')
+ 328      pair_data   = np.load(arg['file'], allow_pickle = True).item()
+ 329      pair_data.keys()
+ 330  
+ 331      spike_day0 = np.concatenate([pair_data['A_train_neural'], pair_data['A_test_neural']])
+ 332      spike_dayk = pair_data['B_train_neural']
+ 333      spike_test = pair_data['B_test_neural']
+ 334  
+ 335      emg_day0 = np.concatenate([pair_data['A_train_targvec'], pair_data['A_test_targvec']])
+ 336      emg_dayk = pair_data['B_train_targvec']
+ 337      emg_test = pair_data['B_test_targvec']
+ 338  
+ 339      
+ 340      def generator(input_, reuse=False):
+ 341          with tf.variable_scope('generator',initializer=tf.initializers.identity(),reuse=reuse):
+ 342              h1 = tf.layers.dense(input_,  arg['spike_dim'], activation=tf.nn.elu)
+ 343              output  = tf.layers.dense(h1, arg['spike_dim'], activation=None)
+ 344          return output
+ 345  
+ 346      def discriminator(input_, n_units=[64,32, arg['latent_dim']], reuse=False):
+ 347          with tf.variable_scope('discriminator', reuse=tf.AUTO_REUSE):
+ 348              noise = tf.random_normal(tf.shape(input_), dtype=tf.float32) * 50
+ 349              input_ = input_+noise
+ 350              h1 = tf.layers.dense(input_, units=n_units[0], activation=tf.nn.elu)
+ 351              h2 = tf.layers.dense(h1, units=n_units[1], activation=tf.nn.elu)
+ 352              latent = tf.layers.dense(h2, units=n_units[2], activation=None)
+ 353              h3 = tf.layers.dense(latent, units=n_units[1], activation=tf.nn.elu)
+ 354              h4 = tf.layers.dense(h3, units=n_units[0], activation=tf.nn.elu)
+ 355              logits = tf.layers.dense(h4, units=arg['spike_dim'], activation=None)
+ 356              return latent, logits
+ 357  
+ 358  
+ 359      # setup generator and discriminator, as well as loss fcns
+ 360      input_dayk_aligned      = generator(input_dayk)
+ 361      latent_day0,logits_day0 = discriminator(input_day0)
+ 362      latent_dayk,logits_dayk = discriminator(input_dayk_aligned)
+ 363  
+ 364      d_loss_0 = tf.reduce_mean(tf.abs(logits_day0-input_day0)) 
+ 365      d_loss_k = tf.reduce_mean(tf.abs(logits_dayk-input_dayk_aligned))
+ 366      d_loss = d_loss_0 - d_loss_k
+ 367      g_loss = d_loss_k
+ 368  
+ 369      t_vars = tf.trainable_variables()
+ 370      g_vars = [var for var in t_vars if var.name.startswith('generator')]
+ 371      d_vars = [var for var in t_vars if var.name.startswith('discriminator')]
+ 372  
+ 373      d_opt = tf.train.AdamOptimizer(learning_rate=arg['d_lr']).minimize(d_loss, var_list=d_vars)
+ 374      g_opt = tf.train.AdamOptimizer(learning_rate=arg['g_lr']).minimize(g_loss, var_list=g_vars)
+ 375      
+ 376      
+ 377      n_batches  = min(len(spike_day0),len(spike_dayk))//(arg['batch_size'])
+ 378      a_vars     = [var.name for var in t_vars if var.name.startswith('autoencoder')]
+ 379      for i,name in enumerate(a_vars):
+ 380          tf.train.init_from_checkpoint(os.path.join(model_dir, ''), {name[:-2]:d_vars[i]})
+ 381  
+ 382      init = tf.global_variables_initializer()
+ 383  
+ 384      with tf.Session() as sess: 
+ 385          init.run()
+ 386          g.restore(sess, tf.train.latest_checkpoint(os.path.join(model_dir, '')))
+ 387          for epoch in notebook.tqdm(range(arg['n_epochs'])):
+ 388              spike_0_gen_obj = get_batches(spike_day0, arg['batch_size'])
+ 389              spike_k_gen_obj = get_batches(spike_dayk, arg['batch_size'])
+ 390  
+ 391              for ii in range(n_batches):
+ 392                  spike_0_batch = next(spike_0_gen_obj)
+ 393                  spike_k_batch = next(spike_k_gen_obj)
+ 394                  sys.stdout.flush()
+ 395                  _,g_loss_ = sess.run([g_opt,g_loss],feed_dict={input_day0:spike_0_batch,input_dayk:spike_k_batch})
+ 396                  _,d_loss_0_,d_loss_k_ = sess.run([d_opt,d_loss_0,d_loss_k],feed_dict={input_day0:spike_0_batch,input_dayk:spike_k_batch})
+ 397  
+ 398              if (epoch % 10 == 0) or (epoch == arg['n_epochs']-1):
+ 399                  print("\r{}".format(epoch), "Discriminator loss_day_0:",d_loss_0_,"\Discriminator loss_day_k:",d_loss_k_)
+ 400                  input_dayk_aligned_ = input_dayk_aligned.eval(feed_dict={input_dayk:spike_dayk})
+ 401                  emg_dayk_aligned    = emg_hat.eval(feed_dict={spike:input_dayk_aligned_})
+ 402                  emg_k_              = emg_hat.eval(feed_dict={spike:spike_dayk})
+ 403                  print("EMG non-aligned VAF:", vaf(emg_dayk,emg_k_),
+ 404                        "\tEMG aligned VAF:", vaf(emg_dayk,emg_dayk_aligned),
+ 405                       "\tEMG aligned r: ", np.corrcoef(emg_dayk.flatten(), emg_dayk_aligned.flatten())[0, 1])
+ 406                  
+ 407          input_test_aligned_ = input_dayk_aligned.eval(feed_dict={input_dayk:spike_test})
+ 408          emg_test_aligned    = emg_hat.eval(feed_dict={spike:input_test_aligned_})
+ 409                    
+ 410      score_dict = dict(arg)
+ 411      score_dict['R2_score']   = sklearn.metrics.r2_score(emg_test,emg_test_aligned)                         
+ 412      score_dict['pearson_r']  = np.corrcoef(emg_test.flatten(), emg_test_aligned.flatten())[0, 1]                    
+ 413      score_dict['days_apart'] = pair_data['days_apart']
+ 414      
+ 415      # no recalibration whatsoever
+ 416      score_dict['norecal_R2_score']  = pair_data['norecal_R2_score']
+ 417      score_dict['norecal_pearson_r'] = pair_data['norecal_pearson_r']
+ 418      
+ 419      # mean recalibration only 
+ 420      score_dict['meanrecal_R2_score'] = pair_data['meanrecal_R2_score']      
+ 421      score_dict['meanrecal_pearson_r']= pair_data['meanrecal_pearson_r'] 
+ 422      
+ 423      # full supervised recalibration 
+ 424      score_dict['suprecal_R2_score']  = pair_data['suprecal_R2_score']
+ 425      score_dict['suprecal_pearson_r'] = pair_data['suprecal_pearson_r']
+ 426  
+ 427      return score_dict
+ 428  
+ 429  
+ 430  
+
+=================== utils/recalibration/recalibration_utils.py ===================
+   1  import numpy as np
+   2  from sklearn.linear_model import LinearRegression, LogisticRegression
+   3  from sklearn.decomposition import PCA
+   4  from sklearn.model_selection import train_test_split
+   5  
+   6  import sys
+   7  #sys.path.append('../utils/preprocessing/')
+   8  from utils.preprocessing.preprocess import DataStruct, daysBetween
+   9  from utils.preprocessing.firingrate import rolling_window
+  10  
+  11  
+  12  
+  13  def subtractMeans(train_x, test_x, method, concatenate = True):
+  14      '''Perform within-block mean subtraction for neural features at train time,
+  15         and use prior block means at test time. Inputs are:
+  16         
+  17             train_x (list of 2D arrays) - entries are time x channels arrays for each block
+  18                                           (concatenated across trials)
+  19             test_x  (list of 2D arrays) - same as above.
+  20             method (string)             - can be:
+  21                                             'overall'   - use entire training mean for train/test
+  22                                             'blockwise' - use blockwise mean (prior block for test data)
+  23                                             'rolling'   - 12 second window of activity within blocks
+  24                                             
+  25             concatenate (bool)          - if True, combine blocks (within splits) before returning
+  26      '''
+  27      
+  28      train_x = train_x.copy()
+  29      test_x  = test_x.copy()
+  30      
+  31      assert isinstance(train_x, list), 'train_x must be of type list'
+  32      assert isinstance(test_x, list) or test_x is None, 'test_x must be of type list or None'
+  33      
+  34      if method == 'overall':
+  35          overall = np.concatenate(train_x).mean(axis = 0)
+  36          train_x = [x - overall for x in train_x]
+  37          test_x  = [x - overall for x in test_x] 
+  38      
+  39      elif method == 'blockwise':
+  40          subtract = [train_x[-1]] + test_x
+  41          train_x  = [x - x.mean(axis = 0) for x in train_x]
+  42          test_x   = [subtract[i] - subtract[i-1].mean(axis = 0) for i in range(1, len(subtract))]
+  43          
+  44      elif method == 'rolling':
+  45          train_x_new, test_x_new = list(), list()
+  46          subtract = [train_x[-1]] + test_x
+  47          
+  48          for i, x in enumerate(train_x):
+  49              pad_val      = x.mean(axis = 0)
+  50              running_mean = rolling_window(x, window_size = 600, padding = pad_val).mean(axis = 1) 
+  51              x_rolling    = x - running_mean
+  52              train_x_new.append(x_rolling)
+  53              
+  54          for i, x in enumerate(test_x):
+  55              pad_val      = subtract[i].mean(axis = 0)
+  56              running_mean = rolling_window(x, window_size = 600, padding = pad_val).mean(axis = 1) 
+  57              x_rolling    = x - running_mean
+  58              test_x_new.append(x_rolling)
+  59              
+  60          train_x = train_x_new
+  61          test_x  = test_x_new 
+  62          
+  63      else:
+  64          raise ValueError
+  65              
+  66      if concatenate:
+  67          train_x = np.concatenate(train_x)
+  68          test_x  = np.concatenate(test_x) if test_x != [] else []
+  69          
+  70      return train_x, test_x
+  71  
+  72  
+  73  
+  74  def traintest_DecoderSupervised(train_x, test_x, train_y, test_y, decoder = None, meanRecal = False):
+  75      '''Code for training and testing linear decoder on provided data. Inputs are:
+  76          
+  77          train_x, test_x (list of 2D arrays) - entries are channels x time arrays of neural data
+  78          train_y, test_y (list of 2D arrays) - entries are 2 x time arrays of cursor data
+  79          decoder (Sklearn object)            - decoder to use; if None then defaults to linear regression 
+  80          meanRecal (Bool)                    - whether or not to adapt decoder to test set means 
+  81  
+  82      Returns: 
+  83      
+  84        test_scores (list) - entries are performance on test trials 
+  85        decoder (Sklearn) - trained decoder 
+  86      '''
+  87      train_x_continuous = np.vstack(train_x)
+  88      test_x_continuous  = np.vstack(test_x)
+  89      train_y_continuous = np.vstack(train_y)
+  90      
+  91      train_means        = train_x_continuous.mean(axis = 0)
+  92      test_means         = test_x_continuous.mean(axis = 0)
+  93      
+  94      if decoder is None:
+  95          decoder    = LinearRegression(fit_intercept = True, normalize = False).fit(train_x_continuous - train_means, train_y_continuous)
+  96          
+  97      if meanRecal:
+  98          test_scores = [decoder.score(x - test_means, y) for x, y  in zip(test_x, test_y)] 
+  99      else:
+ 100          test_scores = [decoder.score(x - train_means, y) for x, y  in zip(test_x, test_y)] 
+ 101  
+ 102      return test_scores, decoder
+ 103  
+ 104  
+
+=================== utils/preprocessing/session_utils.py ===================
+   1  import numpy as np
+   2  import glob, scipy, os
+   3  from sklearn.linear_model import LinearRegression
+   4  from sklearn.model_selection import train_test_split
+   5  from datetime import date
+   6  
+   7  
+   8  import sys
+   9  #sys.path.append('utils/MATLAB/')
+  10  #sys.path.append('utils/preprocessing/')
+  11  #sys.path.append('utils/recalibration/')
+  12  from utils.preprocessing import firingrate
+  13  from utils.preprocessing.preprocess import DataStruct, daysBetween
+  14  from utils.recalibration.recalibration_utils import subtractMeans
+  15  
+  16  
+  17  def getBlockConstraints(FILE_DIR):
+  18  
+  19      noheadstill_dict             = dict()
+  20      
+  21      # old
+  22      noheadstill_dict['t5.2016.09.26'] = [7, 12, 19, 21, 24, 29]
+  23      noheadstill_dict['t5.2016.09.28'] = [4, 6, 7, 8, 9, 10, 16, 18, 19, 22, 24, 25, 29, 35]
+  24      noheadstill_dict['t5.2016.10.03'] = [10, 14, 15, 27, 29, 30, 31]
+  25      noheadstill_dict['t5.2016.10.05'] = [8, 9, 11, 12, 13, 14, 16, 17, 18, 21, 22]
+  26      noheadstill_dict['t5.2016.10.07'] = [2, 3, 4, 5, 6, 8, 9, 10, 11, 14, 15, 16, 17, 18]
+  27      noheadstill_dict['t5.2016.10.10'] = [5, 8, 10, 11, 12, 14, 15, 16, 17, 20, 21, 22, 24, 25, 26, 28, 29, 30]
+  28      noheadstill_dict['t5.2016.10.12'] = [4, 10, 12, 13, 14, 17, 18, 19, 22, 23, 25, 26, 28, 29, 30, 31]
+  29      noheadstill_dict['t5.2016.10.13'] = [2, 3, 5, 7, 8, 9, 13, 14, 15, 17, 18, 19, 21, 22, 24]
+  30      noheadstill_dict['t5.2016.10.17'] = [2, 4]
+  31      noheadstill_dict['t5.2016.10.19'] = [2, 4]
+  32      noheadstill_dict['t5.2016.10.24'] = [3, 5, 17, 19, 26, 28, 34, 38, 41, 45]
+  33      noheadstill_dict['t5.2016.10.26'] = [3, 5, 9, 13, 23, 28, 34]
+  34      noheadstill_dict['t5.2016.10.31'] = [3, 5, 6, 7, 8, 9]
+  35      noheadstill_dict['t5.2016.12.06'] = [3, 5]
+  36      noheadstill_dict['t5.2016.12.08'] = [5, 7]
+  37      noheadstill_dict['t5.2016.12.15'] = [4, 8, 11, 12, 13, 14, 17, 18, 19]
+  38      noheadstill_dict['t5.2016.12.16'] = [6, 8]
+  39      noheadstill_dict['t5.2016.12.19'] = [3, 5]
+  40      noheadstill_dict['t5.2016.12.21'] = [3, 6, 12, 13]
+  41      noheadstill_dict['t5.2017.01.04'] = [4, 7]
+  42      noheadstill_dict['t5.2017.01.30'] = [27, 28, 29]
+  43      noheadstill_dict['t5.2017.02.15'] = [19, 21, 22, 23, 24]
+  44      noheadstill_dict['t5.2017.02.22'] = [5, 6, 7, 8, 9, 10]
+  45      noheadstill_dict['t5.2017.03.30'] = [10, 11, 12, 14]
+  46      noheadstill_dict['t5.2017.04.26'] = [15, 16, 17, 18]
+  47      noheadstill_dict['t5.2017.05.24'] = [16, 17, 18, 19]
+  48      noheadstill_dict['t5.2017.05.31'] = [3, 5]
+  49      noheadstill_dict['t5.2017.07.07'] = [2, 3]
+  50      noheadstill_dict['t5.2017.07.31'] = [18, 19, 20, 21]
+  51      noheadstill_dict['t5.2017.08.04'] = [7, 8]
+  52      noheadstill_dict['t5.2017.08.07'] = [6, 7, 8]
+  53      noheadstill_dict['t5.2017.09.20'] = [4, 5, 6, 7, 8, 9, 10, 11, 12]
+  54      noheadstill_dict['t5.2017.12.27'] = [4, 6, 13, 14, 15]
+  55      noheadstill_dict['t5.2018.01.08'] = [0, 1, 2]
+  56      noheadstill_dict['t5.2018.01.17'] = [2, 3]
+  57      noheadstill_dict['t5.2018.01.19'] = [4]
+  58      noheadstill_dict['t5.2018.01.22'] = [7]
+  59      noheadstill_dict['t5.2018.01.24'] = [23, 24]
+  60      noheadstill_dict['t5.2018.04.09'] = [4, 5, 6, 7, 8]
+  61      noheadstill_dict['t5.2018.04.16'] = []
+  62      noheadstill_dict['t5.2018.04.18'] = []
+  63      noheadstill_dict['t5.2018.04.23'] = []
+  64      noheadstill_dict['t5.2018.04.25'] = []
+  65      noheadstill_dict['t5.2018.05.14'] = []
+  66      noheadstill_dict['t5.2018.05.16'] = []
+  67      noheadstill_dict['t5.2018.06.06'] = []
+  68      noheadstill_dict['t5.2018.06.11'] = []
+  69      noheadstill_dict['t5.2018.06.13'] = [4, 5, 6, 7, 8, 9]
+  70      noheadstill_dict['t5.2018.06.25'] = []
+  71      noheadstill_dict['t5.2018.06.27'] = []
+  72      noheadstill_dict['t5.2018.07.02'] = []
+  73      noheadstill_dict['t5.2018.07.06'] = []
+  74      noheadstill_dict['t5.2018.07.11'] = []
+  75      noheadstill_dict['t5.2018.07.25'] = [5, 6, 7, 8, 9]
+  76      noheadstill_dict['t5.2018.07.27'] = []
+  77      noheadstill_dict['t5.2018.08.06'] = []
+  78      noheadstill_dict['t5.2018.08.08'] = []
+  79      noheadstill_dict['t5.2018.08.22'] = [24, 25, 26, 27, 28, 29]
+  80      noheadstill_dict['t5.2018.09.17'] = [24, 25, 27, 28, 30, 31]
+  81      noheadstill_dict['t5.2018.10.24'] = [2, 3, 4, 5, 6]
+  82      noheadstill_dict['t5.2018.11.21'] = []
+  83      noheadstill_dict['t5.2018.11.28'] = []
+  84      noheadstill_dict['t5.2018.12.12'] = []
+  85      noheadstill_dict['t5.2018.12.17'] = []
+  86      noheadstill_dict['t5.2018.12.19'] = [13, 14, 15, 16, 17]
+  87      noheadstill_dict['t5.2019.01.09'] = []
+  88      noheadstill_dict['t5.2019.01.14'] = []
+  89      noheadstill_dict['t5.2019.01.16'] = []
+  90      noheadstill_dict['t5.2019.01.23'] = [16, 17, 18, 19, 21]
+  91      noheadstill_dict['t5.2019.01.30'] = []
+  92      noheadstill_dict['t5.2019.02.22'] = [22, 23, 24, 25, 26]
+  93      noheadstill_dict['t5.2019.03.13'] = []
+  94      noheadstill_dict['t5.2019.03.20'] = [27, 28, 29, 30, 32]
+  95      noheadstill_dict['t5.2019.03.27'] = [11, 18, 20, 22, 25, 27, 29]
+  96      noheadstill_dict['t5.2019.04.01'] = []
+  97      noheadstill_dict['t5.2019.04.03'] = []
+  98      noheadstill_dict['t5.2019.04.08'] = []
+  99      noheadstill_dict['t5.2019.04.29'] = [26, 27, 28, 29, 30]
+ 100      noheadstill_dict['t5.2019.05.29'] = [11, 12, 13, 14, 15]
+ 101      noheadstill_dict['t5.2019.06.19'] = [26, 27, 28, 29, 30]
+ 102      noheadstill_dict['t5.2019.07.01'] = [24, 25, 26, 27, 28]
+ 103      noheadstill_dict['t5.2019.09.18'] = []  # array reference issue day
+ 104      noheadstill_dict['t5.2019.10.28'] = [2, 4, 5, 6, 7] 
+ 105      noheadstill_dict['t5.2019.11.27'] = [31, 33, 36]
+ 106      noheadstill_dict['t5.2019.12.09'] = [22, 23, 24, 25, 26]
+ 107      noheadstill_dict['t5.2020.01.13'] = [26, 27, 28, 30]
+ 108      noheadstill_dict['t5.2020.02.26'] = []
+ 109      
+ 110      block_constraints = dict()
+ 111  
+ 112      for key, value in noheadstill_dict.items():
+ 113          new_key = os.path.join(FILE_DIR,'historical',f'{key}.mat')
+ 114          block_constraints[new_key] = value
+ 115  
+ 116      # new
+ 117      noheadstill_dict_new                  = dict()
+ 118      noheadstill_dict_new['t5.2021.07.26'] = [2, 3, 4]
+ 119      noheadstill_dict_new['t5.2021.07.07'] = [1, 2, 3]
+ 120      noheadstill_dict_new['t5.2021.06.02'] = [2, 3, 4] 
+ 121      noheadstill_dict_new['t5.2021.06.23'] = [1, 3]
+ 122      noheadstill_dict_new['t5.2021.05.26'] = [1, 2, 3]
+ 123      noheadstill_dict_new['t5.2021.07.14'] = [1, 3, 4]
+ 124      noheadstill_dict_new['t5.2021.07.08'] = [2, 3, 4]
+ 125      noheadstill_dict_new['t5.2021.05.05'] = [3, 4, 5]
+ 126      noheadstill_dict_new['t5.2021.05.17'] = [2, 3, 4]
+ 127      noheadstill_dict_new['t5.2021.04.26'] = [5, 6, 7]
+ 128      noheadstill_dict_new['t5.2021.07.19'] = [1, 2, 3]
+ 129      noheadstill_dict_new['t5.2021.07.12'] = [4, 5, 6]
+ 130      noheadstill_dict_new['t5.2021.06.07'] = [15, 16, 17]
+ 131      noheadstill_dict_new['t5.2021.05.19'] = [1, 2]
+ 132      noheadstill_dict_new['t5.2021.06.04'] = [16, 17, 18]
+ 133      noheadstill_dict_new['t5.2021.04.28'] = [2, 4, 5]
+ 134      noheadstill_dict_new['t5.2021.06.28'] = [1, 2, 3]
+ 135      noheadstill_dict_new['t5.2021.05.24'] = [2, 3, 4]
+ 136      noheadstill_dict_new['t5.2021.05.03'] = [6]
+ 137      noheadstill_dict_new['t5.2021.06.30'] = [5, 7]
+ 138  
+ 139      for key, value in noheadstill_dict_new.items():
+ 140          new_key = os.path.join(FILE_DIR,'new',f'{key}.mat')
+ 141          block_constraints[new_key] = value
+ 142      
+ 143      return block_constraints
+ 144  
+ 145  
+ 146  
+ 147  def get_Sessions(files, min_nblocks = 0, getClick = False, block_constraints = None, manually_remove = []):
+ 148      '''files (list of str)           - list containing paths to each session's data
+ 149         min_nblocks (int)             - minimum number of blocks for a session to be included
+ 150         getClick (bool)               - only return sessions with click blocks
+ 151         manually_remove (list of str) - remove specified files; defaults to no removal
+ 152      '''
+ 153      
+ 154      sessions = list()
+ 155      files    = np.setdiff1d(files, manually_remove)
+ 156      
+ 157      for f in files:
+ 158          dat          = DataStruct(f)
+ 159          valid_blocks = np.copy(dat.blockList)
+ 160          
+ 161          # apply any block subselection
+ 162          if block_constraints is not None and f in block_constraints.keys():
+ 163              valid_blocks = np.intersect1d(valid_blocks, block_constraints[f])
+ 164          
+ 165          # todo: subselect blocks that have click activity
+ 166          if getClick:
+ 167              if dat.decClick_continuous.max() > 0 and len(valid_blocks) >= min_nblocks:
+ 168                  sessions.append(f)
+ 169          else:
+ 170              if len(valid_blocks) >= min_nblocks:
+ 171                  sessions.append(f)
+ 172              
+ 173      return sessions
+ 174  
+ 175  
+ 176  
+ 177  def get_SessionPairs(sessions, max_ndays, manually_remove = []):
+ 178      '''Generate pairs of sessions for recalibration analyses with user-specified restrictions
+ 179         on session characteristics. Inputs are:
+ 180         
+ 181             sessions (list of str) - list containing paths to each session's data
+ 182             max_ndays (int)        - maximum number of days that sessions can be apart
+ 183      '''
+ 184      
+ 185      # remove manually specified by sessions:
+ 186      n_blocks   = np.zeros(( len(sessions), ))
+ 187          
+ 188      # keep pairs of sessions that are at most max_ndays apart
+ 189      pairs   = list()
+ 190      for i, A in enumerate(sessions):
+ 191          for j, B in enumerate(sessions):
+ 192              if i < j:
+ 193                  date_A = A.split('t5.')[1].split('.mat')[0]
+ 194                  date_B = B.split('t5.')[1].split('.mat')[0]
+ 195                  if daysBetween(date_A, date_B) <= max_ndays:
+ 196                      pairs.append([A, B])
+ 197      return pairs
+ 198    
+ 199  
+ 200  def getPairTasks(dayA, dayB, task):
+ 201      '''Try to get same task type on separate days, and default to all task types 
+ 202      if requested task not available on a given day. Inputs are:
+ 203  
+ 204      dayA, dayB (DataStruct) - sessions to use 
+ 205      task (str)              - task to try to use; use all if None
+ 206  
+ 207      Returns:
+ 208      dayA_task, dayB_task (str) - task; defaults to None if not available
+ 209      isSuccessful (int)         - 1 if both days have task type; 0 else 
+ 210      '''
+ 211  
+ 212      if task is not None:
+ 213          dayA_Has = sum(dayA.trialType == task) != 0 
+ 214          dayB_Has = sum(dayB.trialType == task) != 0 
+ 215  
+ 216          isSuccessful = dayA_Has * dayB_Has
+ 217          dayA_task    = [task if dayA_Has else None][0]
+ 218          dayB_task    = [task if dayB_Has else None][0]
+ 219  
+ 220      else:
+ 221          dayA_task    = None
+ 222          dayB_task    = None
+ 223          isSuccessful = 1
+ 224  
+ 225      return dayA_task, dayB_task, isSuccessful
+ 226    
+ 227  
+ 228  def get_StrongTransferPairs(pairs, min_R2, train_size, sigma = None, block_constraints = None, task = None):
+ 229      ''' Subselect session-pairs for those where a mean-adapted linear decoder transfers
+ 230          with some required threshold performance for a new day. Inputs are:
+ 231  
+ 232          pairs (list of tuples) - each tuple contains reference and new days' data file paths (str)
+ 233          min_R2 (float)         - minimum required performance of reference decoder on new day
+ 234          train_size (float)     - portion of training data to use; between 0 and 1
+ 235          sigma (float)          - variance of gaussian filter to smooth neural data; default no smoothing
+ 236  
+ 237          Also requires "block_constraints" dictionary which encodes which blocks to use in the following
+ 238          key-value pairs:
+ 239  
+ 240            <filename> (str) : (list of ints; block to use)
+ 241  
+ 242          If a filename is not contained in the key set, then all blocks from that session are okay to use.'''
+ 243      
+ 244      thresh_sessions = list()
+ 245      scores          = list()
+ 246  
+ 247      for i, (A_file, B_file) in enumerate(pairs):
+ 248          dayA      = DataStruct(A_file, causal_filter = sigma)
+ 249          dayB      = DataStruct(B_file, causal_filter = sigma)
+ 250          
+ 251          Adate     = 't5.' + dayA.date
+ 252          Bdate     = 't5.' + dayB.date
+ 253  
+ 254          if block_constraints is not None:
+ 255              dayA_blocks = [block_constraints[Adate] if Adate in block_constraints.keys() else None][0]
+ 256              dayB_blocks = [block_constraints[Bdate] if Bdate in block_constraints.keys() else None][0]  
+ 257          else:
+ 258              dayA_blocks, dayB_blocks = None, None
+ 259              
+ 260          Atrain_x, Atest_x, Atrain_y, Atest_y = getTrainTest(dayA, train_size = train_size, task = task, blocks = dayA_blocks, shuffle = False, returnFlattened = True)
+ 261          Atrain_x, Atest_x                    = subtractMeans(Atrain_x, Atest_x, method = 'blockwise', concatenate = True)
+ 262          Atrain_y                             = np.concatenate(Atrain_y)
+ 263          Atest_y                              = np.concatenate(Atest_y)
+ 264          
+ 265          Btrain_x, Btest_x, Btrain_y, Btest_y = getTrainTest(dayB, train_size = train_size, task = task, blocks = dayB_blocks, shuffle = False, returnFlattened = True)
+ 266          Btrain_x, Btest_x                    = subtractMeans(Btrain_x, Btest_x, method = 'blockwise', concatenate = True)
+ 267          Btrain_y                             = np.concatenate(Btrain_y)
+ 268          Btest_y                              = np.concatenate(Btest_y)
+ 269          
+ 270          lm        = LinearRegression(fit_intercept = False, normalize = False).fit(Atrain_x, Atrain_y)
+ 271          score     = lm.score(Btest_x, Btest_y)
+ 272         # score     = scipy.stats.pearsonr(lm.predict(Btest_x).flatten(), Btest_y.flatten())[0]
+ 273  
+ 274          if score >= min_R2:
+ 275              thresh_sessions.append([A_file, B_file])
+ 276              scores.append(score)
+ 277  
+ 278      return np.asarray(thresh_sessions), np.asarray(scores)
+ 279  
+ 280  
+ 281  def getNeuralCursorTarget(struct, sigma = None, causal_filter = True, task = None, blocks = None):
+ 282      '''
+ 283      Code for getting training and test data. Inputs are:
+ 284  
+ 285        struct (DataStruct)      - session to train on
+ 286        sigma (float)            - variance of gaussian filter to smooth neural data; default no smoothing
+ 287        causal_filter (Bool)     - whether or not to use half-gaussian causal filter (default: False)
+ 288        task (str)               - task type to train and test on; defaults to all data   
+ 289        blocks (list of int)     - blocks to pull data from; default to all
+ 290  
+ 291      Returns:
+ 292  
+ 293      neural (list of lists) - one entry per block; sub-entries are time x channels arrays of neural data per trial
+ 294      cursorPos (list)       - one entry per block; sub-entries are time x 2 arrays of cursor positions per trial
+ 295      targPos (list)         - one entry per block; sub-entries are tuples containing target locations for each trial 
+ 296      
+ 297      TODO: 
+ 298          - enable subselection of time for each trial (wrt trial start)
+ 299      '''
+ 300  
+ 301      if task == None:
+ 302          valid      = np.copy(struct.blockList)
+ 303      else:
+ 304          valid      = struct.blockList[np.where(struct.gameName == task)[0]]
+ 305          
+ 306      if blocks is not None:
+ 307          valid      = np.intersect1d(valid, blocks)
+ 308          
+ 309      assert len(valid) > 0, "No blocks selected!"
+ 310      neural, cursorPos, targPos = list(), list(), list()
+ 311      
+ 312      for block in valid:
+ 313          neural_block    = list()
+ 314          cursorPos_block = list()
+ 315          targPos_block   = list()
+ 316          
+ 317          trls            = np.where(struct.blockNums == block)[0]
+ 318          for trl in trls:
+ 319              if sigma is not None:
+ 320                  neural_block.append(firingrate.gaussian_filter1d(struct.TX[trl].astype('float'), sigma, axis = 0, causal = causal_filter))
+ 321              else:
+ 322                  neural_block.append(struct.TX[trl].astype('float'))
+ 323              
+ 324              cursorPos_block.append(struct.cursorPos[trl])
+ 325              targPos_block.append(struct.targetPos[trl][-1])
+ 326              
+ 327          neural.append(neural_block)
+ 328          cursorPos.append(cursorPos_block)
+ 329          targPos.append(targPos_block)
+ 330  
+ 331      assert len(neural) == len(cursorPos), "Mismatch between number of trials for neural and cursor feature"
+ 332  
+ 333      return neural, cursorPos, targPos
+ 334  
+ 335  
+ 336  
+ 337  def getFields(struct, fields, task = None, blocks = None):
+ 338      '''
+ 339      Code for getting training and test data. Inputs are:
+ 340  
+ 341        struct (DataStruct)      - session to train on
+ 342        task (str)               - task type to train and test on; defaults to all data   
+ 343        blocks (list of int)     - blocks to pull data from; default to all
+ 344  
+ 345      Returns dictionary with key strings corresponding to entries of <fields>:
+ 346      
+ 347          fields[i] (str) : (list of lists) - entry [i][j] is block i, trial j 
+ 348      '''
+ 349  
+ 350      if task == None:
+ 351          valid      = np.copy(struct.blockList)
+ 352      else:
+ 353          valid      = struct.blockList[np.where(struct.gameName == task)[0]]
+ 354          
+ 355      if blocks is not None:
+ 356          valid      = np.intersect1d(valid, blocks)
+ 357          
+ 358      assert len(valid) > 0, "No blocks selected!"
+ 359      
+ 360      results_dict = dict()
+ 361      for field in fields:
+ 362          results_dict[field] = list()
+ 363      
+ 364      for block in valid:
+ 365          trls        = np.where(struct.blockNums == block)[0]
+ 366          
+ 367          blocks_dict = dict()
+ 368          for field in fields:
+ 369              blocks_dict[field + '_block'] = list()
+ 370          
+ 371          for trl in trls:
+ 372              for field in fields:
+ 373                  attr     = getattr(struct, field)
+ 374                  attr_trl = attr[trl]
+ 375                  
+ 376                  if field == 'TX':
+ 377                      attr_trl = attr_trl.astype(float)
+ 378                  
+ 379                  if len(attr_trl.shape) == 1:
+ 380                      attr_trl = attr_trl[:, None]
+ 381                  
+ 382                  blocks_dict[field + '_block'].append(attr_trl)
+ 383          
+ 384          for field in fields:
+ 385              results_dict[field].append(blocks_dict[field + '_block'])
+ 386  
+ 387      return results_dict
+ 388  
+ 389  
+ 390  def getTrainTest(struct, fields, train_size = 0.67, task = None, blocks = None, shuffle = False, returnFlattened = False):
+ 391      '''
+ 392      Code for getting training and test data. Inputs are:
+ 393  
+ 394        struct (DataStruct)      - session to train on
+ 395        train_size (float)       - fraction of blocks to use on training 
+ 396        sigma (float)            - variance of gaussian filter to smooth neural data; default no smoothing
+ 397        task (str)               - task type to train and test on; defaults to all data   
+ 398        blocks (list of int)     - blocks to pull data from; default to all
+ 399        shuffle (bool)           - whether or not to shuffle blocks before splitting into train/test
+ 400        returnFlattened (bool)   - if True, concatenate returned lists into 2D arrays
+ 401        
+ 402      Returns:
+ 403  
+ 404      train_x, test_x (list of 2D arrays) - entries are time x channels arrays of neural data 
+ 405      train_y, test_y (list of 2D arrays) - entries are time x 2 arrays of cursor position error data
+ 406      train_c, test_c (list of 2D arrays) - entries are time x 2 arrays of cursor position data (optional)
+ 407  
+ 408      if returnFlattened = True, then the above are concatenated in the time/samples dimension.
+ 409      '''
+ 410      
+ 411  
+ 412      results   = getFields(struct, fields, task = task, blocks = blocks)
+ 413  
+ 414      n_blocks                   = len(results[list(results.keys())[0]])
+ 415      train_blocks, test_blocks  = train_test_split(np.arange(n_blocks), train_size = train_size, shuffle = shuffle)
+ 416      
+ 417      # generate cursor error signal for regressing FRs against:
+ 418      traintest_dict = dict()
+ 419      for field in fields:
+ 420          traintest_dict['train_' + field] = list()
+ 421          traintest_dict['test_' + field] = list()
+ 422      
+ 423  
+ 424      # sort training data into output lists:
+ 425      for i in train_blocks:
+ 426          for field in fields:
+ 427              if returnFlattened:
+ 428                  traintest_dict['train_' + field].append(np.vstack(results[field][i]))
+ 429              else:
+ 430                  traintest_dict['train_' + field].append(results[field][i])
+ 431              
+ 432      # same code - maybe not as elegant but more readable for me at least
+ 433      for i in test_blocks:
+ 434          for field in fields:
+ 435              if returnFlattened:
+ 436                  traintest_dict['test_' + field].append(np.vstack(results[field][i]))
+ 437              else:
+ 438                  traintest_dict['test_' + field].append(results[field][i])
+ 439          
+ 440      return traintest_dict
+ 441    
+ 442    
+ 443  
+
+=================== class/def index of utils/preprocessing/preprocess.py ===================
+  11  DATA_DIR = "/oak/stanford/groups/henderj/fwillett/PRITpaper2025/"
+  12  FIG_DIR = "/oak/stanford/groups/henderj/fwillett/PRITpaper2025_figures/"
+  14  def daysBetween(date_a, date_b):
+  36  class DataStruct(object):
+  40      def __init__(self, file, alignScreens = False, free_use = False, causal_filter = 0):
+ 133      def alignTaskScreens(self):

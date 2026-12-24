@@ -1,0 +1,13 @@
+design,sigma,minus_irregular_paper,ci_lo,ci_hi
+regular,0.25,-0.708,-0.838,-0.570
+regular,0.5,-0.293,-0.482,-0.113
+regular,1.0,-0.182,-0.340,-0.055
+optimized: nominal H2min,0.25,-0.033,-0.275,0.182
+optimized: nominal H2min,0.5,0.030,-0.140,0.215
+optimized: nominal H2min,1.0,-0.020,-0.233,0.178
+optimized: worst-case H2min,0.25,0.067,-0.163,0.283
+optimized: worst-case H2min,0.5,0.008,-0.215,0.235
+optimized: worst-case H2min,1.0,0.010,-0.177,0.200
+optimized: mismatch margin,0.25,0.043,-0.063,0.172
+optimized: mismatch margin,0.5,0.075,-0.100,0.260
+optimized: mismatch margin,1.0,-0.078,-0.220,0.048

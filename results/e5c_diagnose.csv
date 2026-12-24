@@ -1,0 +1,13 @@
+sigma_f,case,success
+0.25,"1 own-whitening, fixed weights",0.8
+0.25,"2 design-whitening, fixed weights",1.0
+0.25,"3 design-whitening, weight-free",1.0
+0.25,"4 own-whitening, oracle density",1.0
+0.5,"1 own-whitening, fixed weights",0.417
+0.5,"2 design-whitening, fixed weights",1.0
+0.5,"3 design-whitening, weight-free",1.0
+0.5,"4 own-whitening, oracle density",1.0
+1.0,"1 own-whitening, fixed weights",0.217
+1.0,"2 design-whitening, fixed weights",0.967
+1.0,"3 design-whitening, weight-free",0.983
+1.0,"4 own-whitening, oracle density",1.0

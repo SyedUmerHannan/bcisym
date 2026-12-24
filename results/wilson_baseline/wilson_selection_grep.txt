@@ -1,0 +1,29 @@
+/content/drive/MyDrive/Research/Physics/BCI/data/wilson_code/notebooks/.ipynb_checkpoints/make_T5_optimization_dataset-checkpoint.ipynb:39:    "min_r       = -1 * np.inf  # subselect days where mean r
+/content/drive/MyDrive/Research/Physics/BCI/data/wilson_code/notebooks/.ipynb_checkpoints/make_T5_optimization_dataset-checkpoint.ipynb:166:    "        if meanrecal_pearson_r >= min_r:\n",
+/content/drive/MyDrive/Research/Physics/BCI/data/wilson_code/notebooks/make_T5_optimization_dataset.ipynb:39:    "min_r       = -1 * np.inf  # subselect days where mean recalibration alone works okayi
+/content/drive/MyDrive/Research/Physics/BCI/data/wilson_code/notebooks/make_T5_optimization_dataset.ipynb:166:    "        if meanrecal_pearson_r >= min_r:\n",
+/content/drive/MyDrive/Research/Physics/BCI/data/wilson_code/utils/.ipynb_checkpoints/DEVELOPMENT-checkpoint.ipynb:34:    "min_R2         = 0.1     # subselect days with good decoder transfer performa
+/content/drive/MyDrive/Research/Physics/BCI/data/wilson_code/utils/.ipynb_checkpoints/DecodingClick_T5-checkpoint.ipynb:441:    "min_R2         = 0.1\n",
+/content/drive/MyDrive/Research/Physics/BCI/data/wilson_code/utils/.ipynb_checkpoints/DecodingClick_T5-checkpoint.ipynb:446:    "pairs, scores  = get_StrongTransferPairs(init_pairs, min_R2 = min_R2, t
+/content/drive/MyDrive/Research/Physics/BCI/data/wilson_code/utils/.ipynb_checkpoints/click_HMM_T5-checkpoint.ipynb:44:    "min_R2         = 0.1     # subselect days with good decoder performance \n",
+/content/drive/MyDrive/Research/Physics/BCI/data/wilson_code/utils/.ipynb_checkpoints/click_HMM_T5-checkpoint.ipynb:51:    "pairs, scores = get_StrongTransferPairs(init_pairs, min_R2 = min_R2, train_f
+/content/drive/MyDrive/Research/Physics/BCI/data/wilson_code/utils/.ipynb_checkpoints/comparisons_All-checkpoint.ipynb:53:    "min_R2         = -1\n",
+/content/drive/MyDrive/Research/Physics/BCI/data/wilson_code/utils/.ipynb_checkpoints/comparisons_All-checkpoint.ipynb:67:    "pairs, scores  = get_StrongTransferPairs(init_pairs, min_R2 = min_R2, tra
+/content/drive/MyDrive/Research/Physics/BCI/data/wilson_code/utils/.ipynb_checkpoints/comparisons_All-checkpoint.ipynb:88:    "min_R2            = -30\n",
+/content/drive/MyDrive/Research/Physics/BCI/data/wilson_code/utils/.ipynb_checkpoints/comparisons_All-checkpoint.ipynb:110:    "    if score > min_R2:\n",
+/content/drive/MyDrive/Research/Physics/BCI/data/wilson_code/utils/.ipynb_checkpoints/optimize_SubspaceRealignment-checkpoint.ipynb:47:    "#min_R2         = 0.1\n",
+/content/drive/MyDrive/Research/Physics/BCI/data/wilson_code/utils/.ipynb_checkpoints/optimize_SubspaceRealignment-checkpoint.ipynb:53:    "#pairs, scores = get_StrongTransferPairs(init_pairs, min_R2 
+/content/drive/MyDrive/Research/Physics/BCI/data/wilson_code/utils/.ipynb_checkpoints/optimize_vanillaHMM-checkpoint.ipynb:58:    "#min_R2         = 0.1     # subselect days with good decoder transfer
+/content/drive/MyDrive/Research/Physics/BCI/data/wilson_code/utils/.ipynb_checkpoints/optimize_vanillaHMM-checkpoint.ipynb:67:    "#pairs, scores = get_StrongTransferPairs(init_pairs, min_R2 = min_R2,
+/content/drive/MyDrive/Research/Physics/BCI/data/wilson_code/utils/.ipynb_checkpoints/preprocessing_FindBadSessions-checkpoint.ipynb:203:    "pairs, scores1 = get_StrongTransferPairs(init_pairs, min_R
+/content/drive/MyDrive/Research/Physics/BCI/data/wilson_code/utils/.ipynb_checkpoints/preprocessing_FindBadSessions-checkpoint.ipynb:204:    "pairs, scores2 = get_StrongTransferPairs(init_pairs, min_R
+/content/drive/MyDrive/Research/Physics/BCI/data/wilson_code/utils/.ipynb_checkpoints/prob_weighting_HMM-checkpoint.ipynb:54:    "min_R2         = 0.1\n",
+/content/drive/MyDrive/Research/Physics/BCI/data/wilson_code/utils/.ipynb_checkpoints/prob_weighting_HMM-checkpoint.ipynb:68:    "pairs, scores  = get_StrongTransferPairs(init_pairs, min_R2 = min_R2, 
+/content/drive/MyDrive/Research/Physics/BCI/data/wilson_code/utils/preprocessing/.ipynb_checkpoints/session_utils-checkpoint.py:96:def get_StrongTransferPairs(pairs, min_R2, train_size, sigma = None, 
+/content/drive/MyDrive/Research/Physics/BCI/data/wilson_code/utils/preprocessing/.ipynb_checkpoints/session_utils-checkpoint.py:101:        min_R2 (float)         - minimum required performance of ref
+/content/drive/MyDrive/Research/Physics/BCI/data/wilson_code/utils/preprocessing/.ipynb_checkpoints/session_utils-checkpoint.py:144:        if score > min_R2:
+/content/drive/MyDrive/Research/Physics/BCI/data/wilson_code/utils/preprocessing/session_utils.py:228:def get_StrongTransferPairs(pairs, min_R2, train_size, sigma = None, block_constraints = None, tas
+/content/drive/MyDrive/Research/Physics/BCI/data/wilson_code/utils/preprocessing/session_utils.py:233:        min_R2 (float)         - minimum required performance of reference decoder on new day
+/content/drive/MyDrive/Research/Physics/BCI/data/wilson_code/utils/preprocessing/session_utils.py:274:        if score >= min_R2:
+/content/drive/MyDrive/Research/Physics/BCI/data/wilson_code/utils/recalibration/.ipynb_checkpoints/click_utils-checkpoint.py:8:from session_utils import get_StrongTransferPairs, get_SessionPairs
+/content/drive/MyDrive/Research/Physics/BCI/data/wilson_code/utils/recalibration/click_utils.py:8:from session_utils import get_StrongTransferPairs, get_SessionPairs

@@ -1,0 +1,55 @@
+[cell 0] running (0s elapsed)
+[cell 2] running (74s elapsed)
+<__array_function__ internals>:180: VisibleDeprecationWarning: Creating an ndarray from ragged nested sequences (which is a list-or-tuple of lists-or-tuples-or ndarrays with different lengths or shapes) is deprecated. If you meant to do this, you must specify 'dtype=object' when creating the ndarray.
+[cell 3] running (133s elapsed)
+[cell 5] running (134s elapsed)
+[cell 6] running (134s elapsed)
+[cell 7] running (134s elapsed)
+[Parallel(n_jobs=-1)]: Using backend LokyBackend with 2 concurrent workers.
+[Parallel(n_jobs=-1)]: Done  14 tasks      | elapsed:  2.0min
+[Parallel(n_jobs=-1)]: Done  68 tasks      | elapsed:  8.6min
+[Parallel(n_jobs=-1)]: Done  73 out of  73 | elapsed:  9.0min finished
+<cell 7>:30: MatplotlibDeprecationWarning: Auto-removal of overlapping axes is deprecated since 3.6 and will be removed two minor releases later; explicitly call ax.remove() as needed.
+<cell 7>:35: MatplotlibDeprecationWarning: Auto-removal of overlapping axes is deprecated since 3.6 and will be removed two minor releases later; explicitly call ax.remove() as needed.
+[cell 8] running (672s elapsed)
+-------- Within-session ---------
+Normalized bias index (control): 0.118 +- 0.154
+Normalized bias index (test): 0.241 +- 0.259
+Wilcoxon test of differences: p = 1.644E-07
+[cell 10] running (673s elapsed)
+[cell 11] running (673s elapsed)
+[Parallel(n_jobs=-1)]: Using backend LokyBackend with 2 concurrent workers.
+[Parallel(n_jobs=-1)]: Done  46 tasks      | elapsed:   56.9s
+/content/wil39/lib/python3.9/site-packages/joblib/externals/loky/process_executor.py:700: UserWarning: A worker stopped while some jobs were given to the executor. This can be caused by a too short worker timeout or by a memory leak.
+  warnings.warn(
+[Parallel(n_jobs=-1)]: Done 196 tasks      | elapsed:  3.7min
+[Parallel(n_jobs=-1)]: Done 446 tasks      | elapsed:  8.1min
+[Parallel(n_jobs=-1)]: Done 796 tasks      | elapsed: 14.5min
+[Parallel(n_jobs=-1)]: Done 1246 tasks      | elapsed: 23.0min
+[Parallel(n_jobs=-1)]: Done 1796 tasks      | elapsed: 34.0min
+[Parallel(n_jobs=-1)]: Done 2446 tasks      | elapsed: 44.8min
+[Parallel(n_jobs=-1)]: Done 2628 out of 2628 | elapsed: 46.8min finished
+[cell 12] running (3483s elapsed)
+<cell 12>:18: MatplotlibDeprecationWarning: Auto-removal of overlapping axes is deprecated since 3.6 and will be removed two minor releases later; explicitly call ax.remove() as needed.
+<cell 12>:26: MatplotlibDeprecationWarning: Auto-removal of overlapping axes is deprecated since 3.6 and will be removed two minor releases later; explicitly call ax.remove() as needed.
+No artists with labels found to put in legend.  Note that artists whose label start with an underscore are ignored when legend() is called with no argument.
+<cell 12>:51: MatplotlibDeprecationWarning: Unable to determine Axes to steal space for Colorbar. Using gca(), but will raise in the future. Either provide the *cax* argument to use as the Axes for the Colorbar, provide the *ax* argument to steal space from it, or add *mappable* to an Axes.
+<cell 12>:99: MatplotlibDeprecationWarning: Unable to determine Axes to steal space for Colorbar. Using gca(), but will raise in the future. Either provide the *cax* argument to use as the Axes for the Colorbar, provide the *ax* argument to steal space from it, or add *mappable* to an Axes.
+[cell 13] running (3485s elapsed)
+Within-day:
+R2 values: 0.3856711415471383
+Angle values: 41.29616841618585
+R2 values: 0.3856711415471383
+
+Bias index values in 7-14 days range: 0.7783078543028498
+Angle values in 7-14 days range: 70.61600437902237
+R2 values in 7-14 days range: 0.20785853911461594
+[cell 14] running (3485s elapsed)
+<cell 14>:35: MatplotlibDeprecationWarning: Auto-removal of overlapping axes is deprecated since 3.6 and will be removed two minor releases later; explicitly call ax.remove() as needed.
+<cell 14>:35: MatplotlibDeprecationWarning: Auto-removal of overlapping axes is deprecated since 3.6 and will be removed two minor releases later; explicitly call ax.remove() as needed.
+[cell 16] running (3487s elapsed)
+[cell 17] running (3487s elapsed)
+[cell 19] running (3490s elapsed)
+Base alpha =  0.9127546639283498
+Base alpha =  0.9250748939988905
+FINISHED Figure1_NeuralDriftCharacteristics.ipynb: 0 cell errors in 3492s

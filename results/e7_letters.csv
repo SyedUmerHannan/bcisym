@@ -1,0 +1,7 @@
+arrangement,A_G_nats,H2_min,n_necessary,n_sufficient,entropy_bits,n,success
+alphabetical order,0.3279,0.04697,17,144,4.177,200,1.0
+alphabetical order,0.3279,0.04697,17,144,4.177,800,1.0
+alphabetical order,0.3279,0.04697,17,144,4.177,3200,1.0
+random order (seed 1),0.4378,0.04141,20,164,4.177,200,1.0
+random order (seed 1),0.4378,0.04141,20,164,4.177,800,1.0
+random order (seed 1),0.4378,0.04141,20,164,4.177,3200,1.0

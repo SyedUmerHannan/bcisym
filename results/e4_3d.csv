@@ -1,0 +1,4 @@
+design,n,success,mean_err,median_err
+octahedron uniform,400,0.033,2.544,2.646
+octahedron freq-skewed,400,0.567,0.890,0.063
+irregular 6 directions,400,1.000,0.033,0.031
